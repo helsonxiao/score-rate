@@ -1,1 +1,25 @@
-{"msg":"","status":0,"trace":"d1825e9460f91c38d942dfec45d8ff4d","data":{"content":"import { HelmetProvider, Helmet } from \"react-helmet-async\";\nimport { TooltipProvider } from \"@/components/ui/tooltip\";\n\nconst PageMeta = ({\n  title,\n  description,\n}: {\n  title: string;\n  description: string;\n}) => (\n  <Helmet>\n    <title>{title}</title>\n    <meta name=\"description\" content={description} />\n  </Helmet>\n);\n\nexport const AppWrapper = ({ children }: { children: React.ReactNode }) => (\n  <HelmetProvider>\n    <TooltipProvider>\n      {children}\n    </TooltipProvider>\n  </HelmetProvider>\n);\n\nexport default PageMeta;\n","size":533}}
+import { HelmetProvider, Helmet } from "react-helmet-async";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+const PageMeta = ({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) => (
+  <Helmet>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </Helmet>
+);
+
+export const AppWrapper = ({ children }: { children: React.ReactNode }) => (
+  <HelmetProvider>
+    <TooltipProvider>
+      {children}
+    </TooltipProvider>
+  </HelmetProvider>
+);
+
+export default PageMeta;

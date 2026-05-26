@@ -1,1 +1,131 @@
-{"msg":"","status":0,"trace":"600aa844f17e984d44314edc1f934df6","data":{"content":"import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';\n// @ts-ignore\nimport { supabase } from '@/db/supabase';\nimport type { User } from '@supabase/supabase-js';\n// @ts-ignore\nimport type { Profile } from '@/types/types';\nimport { toast } from 'sonner';\n\nexport async function getProfile(userId: string): Promise<Profile | null> {\n  const { data, error } = await supabase\n    .from('profiles')\n    .select('*')\n    .eq('id', userId)\n    .maybeSingle();\n\n  if (error) {\n    console.error('获取用户信息失败:', error);\n    return null;\n  }\n  return data;\n}\ninterface AuthContextType {\n  user: User | null;\n  profile: Profile | null;\n  loading: boolean;\n  signInWithUsername: (username: string, password: string) => Promise<{ error: Error | null }>;\n  signUpWithUsername: (username: string, password: string) => Promise<{ error: Error | null }>;\n  signOut: () => Promise<void>;\n  refreshProfile: () => Promise<void>;\n}\n\nconst AuthContext = createContext<AuthContextType | undefined>(undefined);\n\nexport function AuthProvider({ children }: { children: ReactNode }) {\n  const [user, setUser] = useState<User | null>(null);\n  const [profile, setProfile] = useState<Profile | null>(null);\n  const [loading, setLoading] = useState(true);\n\n  const refreshProfile = async () => {\n    if (!user) {\n      setProfile(null);\n      return;\n    }\n\n    const profileData = await getProfile(user.id);\n    setProfile(profileData);\n  };\n\n  useEffect(() => {\n    supabase\n      .auth\n      .getSession()\n      // @ts-ignore\n      .then(({ data: { session } }) => {\n        setUser(session?.user ?? null);\n        if (session?.user) {\n          getProfile(session.user.id).then(setProfile);\n        }\n      })\n      // @ts-ignore\n      .catch(error => {\n        toast.error(`获取用户信息失败: ${error.message}`);\n      })\n      .finally(() => {\n        setLoading(false);\n      });\n\n    // @ts-ignore\n    // In this function, do NOT use any await calls. Use `.then()` instead to avoid deadlocks.\n    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {\n      setUser(session?.user ?? null);\n      if (session?.user) {\n        getProfile(session.user.id).then(setProfile);\n      } else {\n        setProfile(null);\n      }\n    });\n\n    return () => subscription.unsubscribe();\n  }, []);\n\n  const signInWithUsername = async (username: string, password: string) => {\n    try {\n      const email = `${username}@miaoda.com`;\n      const { error } = await supabase.auth.signInWithPassword({\n        email,\n        password,\n      });\n\n      if (error) throw error;\n      return { error: null };\n    } catch (error) {\n      return { error: error as Error };\n    }\n  };\n\n  const signUpWithUsername = async (username: string, password: string) => {\n    try {\n      const email = `${username}@miaoda.com`;\n      const { error } = await supabase.auth.signUp({\n        email,\n        password,\n      });\n\n      if (error) throw error;\n      return { error: null };\n    } catch (error) {\n      return { error: error as Error };\n    }\n  };\n\n  const signOut = async () => {\n    await supabase.auth.signOut();\n    setUser(null);\n    setProfile(null);\n  };\n\n  return (\n    <AuthContext.Provider value={{ user, profile, loading, signInWithUsername, signUpWithUsername, signOut, refreshProfile }}>\n      {children}\n    </AuthContext.Provider>\n  );\n}\n\nexport function useAuth() {\n  const context = useContext(AuthContext);\n  if (context === undefined) {\n    throw new Error('useAuth must be used within an AuthProvider');\n  }\n  return context;\n}\n","size":3588}}
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+// @ts-ignore
+import { supabase } from '@/db/supabase';
+import type { User } from '@supabase/supabase-js';
+// @ts-ignore
+import type { Profile } from '@/types/types';
+import { toast } from 'sonner';
+
+export async function getProfile(userId: string): Promise<Profile | null> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', userId)
+    .maybeSingle();
+
+  if (error) {
+    console.error('获取用户信息失败:', error);
+    return null;
+  }
+  return data;
+}
+interface AuthContextType {
+  user: User | null;
+  profile: Profile | null;
+  loading: boolean;
+  signInWithUsername: (username: string, password: string) => Promise<{ error: Error | null }>;
+  signUpWithUsername: (username: string, password: string) => Promise<{ error: Error | null }>;
+  signOut: () => Promise<void>;
+  refreshProfile: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const refreshProfile = async () => {
+    if (!user) {
+      setProfile(null);
+      return;
+    }
+
+    const profileData = await getProfile(user.id);
+    setProfile(profileData);
+  };
+
+  useEffect(() => {
+    supabase
+      .auth
+      .getSession()
+      // @ts-ignore
+      .then(({ data: { session } }) => {
+        setUser(session?.user ?? null);
+        if (session?.user) {
+          getProfile(session.user.id).then(setProfile);
+        }
+      })
+      // @ts-ignore
+      .catch(error => {
+        toast.error(`获取用户信息失败: ${error.message}`);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+
+    // @ts-ignore
+    // In this function, do NOT use any await calls. Use `.then()` instead to avoid deadlocks.
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        getProfile(session.user.id).then(setProfile);
+      } else {
+        setProfile(null);
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const signInWithUsername = async (username: string, password: string) => {
+    try {
+      const email = `${username}@miaoda.com`;
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (error) throw error;
+      return { error: null };
+    } catch (error) {
+      return { error: error as Error };
+    }
+  };
+
+  const signUpWithUsername = async (username: string, password: string) => {
+    try {
+      const email = `${username}@miaoda.com`;
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+      });
+
+      if (error) throw error;
+      return { error: null };
+    } catch (error) {
+      return { error: error as Error };
+    }
+  };
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    setUser(null);
+    setProfile(null);
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, profile, loading, signInWithUsername, signUpWithUsername, signOut, refreshProfile }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+}

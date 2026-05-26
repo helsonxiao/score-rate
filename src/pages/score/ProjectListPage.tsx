@@ -1,1 +1,387 @@
-{"msg":"","status":0,"trace":"bde6f752c7fdd98c01280c776c251eea","data":{"content":"import { useState, useEffect, useCallback } from 'react';\nimport { useNavigate, useSearchParams } from 'react-router-dom';\nimport ScoreLayout from '@/components/layouts/ScoreLayout';\nimport { Button } from '@/components/ui/button';\nimport { Progress } from '@/components/ui/progress';\nimport {\n  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,\n} from '@/components/ui/select';\nimport { supabase } from '@/db/supabase';\nimport { toast } from 'sonner';\nimport type { ScoringEvent, Project, Score, ScorerIdentity } from '@/types/index';\nimport { EVENT_TYPE_LABEL } from '@/types/index';\nimport {\n  CheckCircle2, Circle, ChevronRight, ThumbsUp,\n} from 'lucide-react';\n\nfunction getScorerIdentity(): ScorerIdentity | null {\n  try {\n    const raw = localStorage.getItem('scorer_identity');\n    return raw ? JSON.parse(raw) : null;\n  } catch { return null; }\n}\n\nfunction getSessionId(): string | null {\n  return localStorage.getItem('score_session_id');\n}\n\ninterface ProjectWithScore extends Project {\n  event?: ScoringEvent;\n  myVotes?: number;        // 评委票数（0-10）\n  audienceVoted?: boolean; // 观众是否已投票\n  scored: boolean;\n}\n\n// 评委票数下拉选项将在运行时根据 max_votes 动态生成（最少 1 票，不含 0）\nfunction buildJudgeVoteOptions(maxVotes: number) {\n  return Array.from({ length: maxVotes }, (_, i) => i + 1); // 1~maxVotes\n}\n\nexport default function ProjectListPage() {\n  const navigate = useNavigate();\n  const [searchParams, setSearchParams] = useSearchParams();\n  const [items, setItems] = useState<ProjectWithScore[]>([]);\n  const [identity, setIdentity] = useState<ScorerIdentity | null>(null);\n  const [judgeMaxVotes, setJudgeMaxVotes] = useState<number>(5); // 当前评委的票数上限\n  const [loading, setLoading] = useState(true);\n  // URL 参数 tab=team|individual 持久化分类，返回时自动恢复\n  const tabParam = searchParams.get('tab') as 'team' | 'individual' | null;\n  const [filterType, setFilterType] = useState<'team' | 'individual'>(tabParam === 'individual' ? 'individual' : 'team');\n  const [scoringClosed, setScoringClosed] = useState(false);\n  const [submittingIds, setSubmittingIds] = useState<Set<string>>(new Set());\n\n  const sessionId = getSessionId();\n\n  // 切换分类时同步写入 URL\n  const switchTab = (tab: 'team' | 'individual') => {\n    setFilterType(tab);\n    setSearchParams({ tab }, { replace: true });\n  };\n\n  const loadData = useCallback(async () => {\n    const currentIdentity = getScorerIdentity();\n    setIdentity(currentIdentity);\n\n    const [eventsRes, projectsRes, statusRes] = await Promise.all([\n      supabase.from('events').select('*'),\n      supabase.from('projects').select('*').order('number'),\n      supabase.from('settings').select('value').eq('key', 'scoring_status').maybeSingle(),\n    ]);\n\n    setScoringClosed(statusRes.data?.value === 'closed');\n\n    const events: ScoringEvent[] = eventsRes.data ?? [];\n    // 客户端进行数字排序，防止 \"10\" 排在 \"2\" 前面\n    const projects: Project[] = (projectsRes.data ?? []).sort((a, b) => {\n      const numA = parseInt(a.number) || 0;\n      const numB = parseInt(b.number) || 0;\n      return numA - numB;\n    });\n    const eventMap = new Map(events.map((e) => [e.id, e]));\n\n    // 若当前身份是评委，加载该评委的 max_votes\n    if (currentIdentity?.type === 'judge' && currentIdentity.judgeId) {\n      const { data: judgeData } = await supabase\n        .from('judges')\n        .select('max_votes')\n        .eq('id', currentIdentity.judgeId)\n        .maybeSingle();\n      setJudgeMaxVotes(judgeData?.max_votes ?? 5);\n    }\n\n    let scores: Score[] = [];\n    if (sessionId) {\n      const scorerType = currentIdentity?.type === 'judge' ? 'judge' : 'audience';\n      if (scorerType === 'judge' && currentIdentity?.judgeId) {\n        // 评委：按 judge_id 加载，实现跨设备同步\n        const { data } = await supabase\n          .from('scores')\n          .select('*')\n          .eq('judge_id', currentIdentity.judgeId)\n          .eq('scorer_type', 'judge');\n        scores = data ?? [];\n      } else {\n        // 观众：按 session_id 加载，绑定设备\n        const { data } = await supabase\n          .from('scores')\n          .select('*')\n          .eq('session_id', sessionId)\n          .eq('scorer_type', 'audience');\n        scores = data ?? [];\n      }\n    }\n    const scoreMap = new Map(scores.map((s) => [s.project_id, s]));\n\n    const enriched: ProjectWithScore[] = projects.map((p) => {\n      const scoreRecord = scoreMap.get(p.id);\n      const isAudience = currentIdentity?.type === 'audience';\n      const myVotes = !isAudience ? scoreRecord?.score : undefined;\n      return {\n        ...p,\n        event: eventMap.get(p.event_id),\n        myVotes,\n        audienceVoted: isAudience ? (scoreRecord?.score === 1) : undefined,\n        // 评委：已投且票数 >= 1 才算完成；观众：已投 score=1\n        scored: isAudience\n          ? (scoreMap.has(p.id) && scoreRecord?.score === 1)\n          : (myVotes !== undefined && myVotes >= 1),\n      };\n    });\n\n    setItems(enriched);\n    setLoading(false);\n  }, [sessionId]);\n\n  useEffect(() => { loadData(); }, [loadData]);\n\n  // 观众：点击切换投票状态\n  const handleAudienceToggle = async (project: ProjectWithScore) => {\n    if (!sessionId || scoringClosed || submittingIds.has(project.id)) return;\n    const newVote = !project.audienceVoted;\n    // 乐观更新\n    setItems((prev) => prev.map((p) =>\n      p.id === project.id\n        ? { ...p, audienceVoted: newVote, scored: newVote }\n        : p\n    ));\n    setSubmittingIds((s) => new Set(s).add(project.id));\n    try {\n      const { error } = await supabase.from('scores').upsert(\n        {\n          project_id: project.id,\n          scorer_type: 'audience',\n          judge_id: null,\n          session_id: sessionId,\n          score: newVote ? 1 : 0,\n          submitted_at: new Date().toISOString(),\n          updated_at: new Date().toISOString(),\n        },\n        { onConflict: 'project_id,session_id' },\n      );\n      if (error) {\n        // 回滚\n        setItems((prev) => prev.map((p) =>\n          p.id === project.id\n            ? { ...p, audienceVoted: !newVote, scored: !newVote }\n            : p\n        ));\n        toast.error('操作失败，请重试');\n      }\n    } finally {\n      setSubmittingIds((s) => { const ns = new Set(s); ns.delete(project.id); return ns; });\n    }\n  };\n\n  // 评委：选择票数后立即提交（按 judge_id upsert，跨设备同步）\n  // session_id 固定为 judge_{judgeId}，与设备 session 完全隔离，\n  // 避免与同设备的观众记录在 (project_id, session_id) 唯一索引上产生冲突\n  const handleJudgeVote = async (project: ProjectWithScore, votes: number) => {\n    if (!identity || identity.type !== 'judge' || scoringClosed) return;\n    const prevVotes = project.myVotes;\n    // 乐观更新\n    setItems((prev) => prev.map((p) =>\n      p.id === project.id\n        ? { ...p, myVotes: votes, scored: votes >= 1 }\n        : p\n    ));\n    setSubmittingIds((s) => new Set(s).add(project.id));\n    try {\n      const { error } = await supabase.from('scores').upsert(\n        {\n          project_id: project.id,\n          scorer_type: 'judge',\n          judge_id: identity.judgeId ?? null,\n          session_id: `judge_${identity.judgeId}`, // 固定值，与设备 session 无关\n          score: votes,\n          submitted_at: new Date().toISOString(),\n          updated_at: new Date().toISOString(),\n        },\n        { onConflict: 'project_id,judge_id' },\n      );\n      if (error) {\n        setItems((prev) => prev.map((p) =>\n          p.id === project.id\n            ? { ...p, myVotes: prevVotes, scored: prevVotes !== undefined && prevVotes >= 1 }\n            : p\n        ));\n        toast.error('提交失败，请重试');\n      } else {\n        toast.success(`《${project.name}》已投 ${votes} 票`);\n      }\n    } finally {\n      setSubmittingIds((s) => { const ns = new Set(s); ns.delete(project.id); return ns; });\n    }\n  };\n\n  const filtered = items.filter((p) => p.event?.type === filterType);\n\n  // 数据加载后，若 URL 无 tab 参数则自动选中有数据的第一个分类\n  useEffect(() => {\n    if (items.length === 0 || tabParam) return;\n    const hasTeam = items.some((p) => p.event?.type === 'team');\n    switchTab(hasTeam ? 'team' : 'individual');\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [items]);\n\n  // 当前分类进度\n  const filteredScoredCount = filtered.filter((p) => p.scored).length;\n  const filteredProgress = filtered.length > 0 ? (filteredScoredCount / filtered.length) * 100 : 0;\n\n  // 全局总进度（团队+个人合并）\n  const totalScoredCount = items.filter((p) => p.scored).length;\n  const totalProgress = items.length > 0 ? (totalScoredCount / items.length) * 100 : 0;\n  const isJudge = identity?.type === 'judge';\n  const isAudience = identity?.type === 'audience';\n\n  if (loading) {\n    return (\n      <ScoreLayout>\n        <div className=\"flex items-center justify-center flex-1 p-6\">\n          <div className=\"text-muted-foreground text-sm\">加载中…</div>\n        </div>\n      </ScoreLayout>\n    );\n  }\n\n  return (\n    <ScoreLayout>\n      <div className=\"flex flex-col flex-1 p-4 gap-4 max-w-md mx-auto w-full\">\n        <div>\n          <h1 className=\"text-base font-semibold text-foreground\">项目投票列表</h1>\n          {identity && (\n            <p className=\"text-xs text-muted-foreground mt-0.5\">\n              当前身份：\n              <span className=\"font-medium text-foreground\">\n                {isJudge ? `评委 · ${identity.judgeName}` : '观众'}\n              </span>\n              {isJudge && (\n                <span className=\"ml-1 text-muted-foreground\">· 选择票数后即时提交，多设备同步</span>\n              )}\n            </p>\n          )}\n          {!identity && (\n            <p className=\"text-xs text-muted-foreground mt-0.5\">请扫描二维码后选择身份开始投票</p>\n          )}\n        </div>\n\n        {/* 全局总进度 */}\n        {!!identity && items.length > 0 && (\n          <div className=\"bg-card border border-border rounded-sm p-3 shadow-card space-y-2\">\n            <div className=\"flex items-center justify-between text-xs\">\n              <span className=\"text-muted-foreground\">全部投票进度（团队赛 + 个人赛）</span>\n              <span className=\"font-medium text-foreground\">{totalScoredCount} / {items.length}</span>\n            </div>\n            <Progress value={totalProgress} className=\"h-1.5 bg-muted\" />\n          </div>\n        )}\n\n        {/* 分类筛选：团队赛 / 个人赛 */}\n        <div className=\"flex gap-2\">\n          {(['team', 'individual'] as const).map((f) => (\n            <Button\n              key={f}\n              variant={filterType === f ? 'default' : 'outline'}\n              size=\"sm\"\n              className=\"h-7 text-xs\"\n              onClick={() => switchTab(f)}\n            >\n              {EVENT_TYPE_LABEL[f]}\n              {/* 当前分类小进度角标 */}\n              {(() => {\n                const cnt = items.filter((p) => p.event?.type === f);\n                const done = cnt.filter((p) => p.scored).length;\n                return cnt.length > 0 ? (\n                  <span className={`ml-1.5 text-xs font-normal ${filterType === f ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>\n                    {done}/{cnt.length}\n                  </span>\n                ) : null;\n              })()}\n            </Button>\n          ))}\n        </div>\n\n        {/* 项目列表 */}\n        {filtered.length === 0 ? (\n          <div className=\"flex-1 flex items-center justify-center\">\n            <p className=\"text-sm text-muted-foreground\">暂无项目</p>\n          </div>\n        ) : (\n          <div className=\"space-y-2 pb-4\">\n            {filtered.map((project) => {\n              const busy = submittingIds.has(project.id);\n              return (\n                <div\n                  key={project.id}\n                  className=\"w-full flex flex-col bg-card border border-border rounded-sm shadow-card overflow-hidden\"\n                >\n                  {/* 第一行：状态图标 + 项目信息（点击进详情） */}\n                  <button\n                    type=\"button\"\n                    onClick={() => navigate(`/score/${project.id}`)}\n                    className=\"flex items-center gap-3 px-3.5 pt-3.5 pb-2 text-left active:opacity-70 transition-opacity\"\n                  >\n                    {project.scored\n                      ? <CheckCircle2 className=\"w-4 h-4 text-primary shrink-0\" />\n                      : <Circle className=\"w-4 h-4 text-muted-foreground shrink-0\" />\n                    }\n                    <p className=\"text-sm font-medium text-foreground flex-1 min-w-0 truncate\">\n                      {project.name}\n                    </p>\n                    <ChevronRight className=\"w-4 h-4 text-muted-foreground shrink-0\" />\n                  </button>\n\n                  {/* 第二行：编号 + 投票控件 */}\n                  <div className=\"flex items-center gap-2 px-3.5 pb-3 pl-[calc(0.875rem+1rem+0.75rem)]\">\n                    <span className=\"text-xs text-muted-foreground shrink-0\">编号 {project.number}</span>\n                    <div className=\"flex-1\" />\n\n                    {/* 观众：点赞按钮 */}\n                    {isAudience && (\n                      <button\n                        type=\"button\"\n                        disabled={busy || scoringClosed}\n                        onClick={() => handleAudienceToggle(project)}\n                        className={`shrink-0 flex items-center gap-1.5 px-2.5 h-7 rounded-sm border text-xs font-medium transition-all active:scale-95 disabled:opacity-40\n                          ${project.audienceVoted\n                            ? 'border-primary bg-primary text-primary-foreground'\n                            : 'border-border bg-background text-muted-foreground hover:border-primary/50'\n                          }`}\n                        title={project.audienceVoted ? '取消投票' : '投票支持'}\n                      >\n                        <ThumbsUp className=\"w-3.5 h-3.5\" />\n                        {project.audienceVoted ? '已投票' : '投票'}\n                      </button>\n                    )}\n\n                    {/* 评委：票数下拉（0 ~ max_votes） */}\n                    {isJudge && (\n                      <Select\n                        disabled={busy || scoringClosed}\n                        value={project.myVotes !== undefined ? String(project.myVotes) : ''}\n                        onValueChange={(val) => handleJudgeVote(project, Number(val))}\n                      >\n                        <SelectTrigger\n                          className={`shrink-0 w-[72px] h-7 text-xs font-bold font-mono px-2\n                            ${project.scored ? 'border-primary text-primary' : ''}`}\n                        >\n                          <SelectValue placeholder=\"评分\" />\n                        </SelectTrigger>\n                        <SelectContent>\n                          {buildJudgeVoteOptions(judgeMaxVotes).map((v) => (\n                            <SelectItem key={v} value={String(v)} className=\"font-mono\">\n                              {v} 票\n                            </SelectItem>\n                          ))}\n                        </SelectContent>\n                      </Select>\n                    )}\n                  </div>\n                </div>\n              );\n            })}\n          </div>\n        )}\n      </div>\n    </ScoreLayout>\n  );\n}\n","size":15721}}
+import { useState, useEffect, useCallback } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import ScoreLayout from '@/components/layouts/ScoreLayout';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from '@/components/ui/select';
+import { supabase } from '@/db/supabase';
+import { toast } from 'sonner';
+import type { ScoringEvent, Project, Score, ScorerIdentity } from '@/types/index';
+import { EVENT_TYPE_LABEL } from '@/types/index';
+import {
+  CheckCircle2, Circle, ChevronRight, ThumbsUp,
+} from 'lucide-react';
+
+function getScorerIdentity(): ScorerIdentity | null {
+  try {
+    const raw = localStorage.getItem('scorer_identity');
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
+function getSessionId(): string | null {
+  return localStorage.getItem('score_session_id');
+}
+
+interface ProjectWithScore extends Project {
+  event?: ScoringEvent;
+  myVotes?: number;        // 评委票数（0-10）
+  audienceVoted?: boolean; // 观众是否已投票
+  scored: boolean;
+}
+
+// 评委票数下拉选项将在运行时根据 max_votes 动态生成（最少 1 票，不含 0）
+function buildJudgeVoteOptions(maxVotes: number) {
+  return Array.from({ length: maxVotes }, (_, i) => i + 1); // 1~maxVotes
+}
+
+export default function ProjectListPage() {
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [items, setItems] = useState<ProjectWithScore[]>([]);
+  const [identity, setIdentity] = useState<ScorerIdentity | null>(null);
+  const [judgeMaxVotes, setJudgeMaxVotes] = useState<number>(5); // 当前评委的票数上限
+  const [loading, setLoading] = useState(true);
+  // URL 参数 tab=team|individual 持久化分类，返回时自动恢复
+  const tabParam = searchParams.get('tab') as 'team' | 'individual' | null;
+  const [filterType, setFilterType] = useState<'team' | 'individual'>(tabParam === 'individual' ? 'individual' : 'team');
+  const [scoringClosed, setScoringClosed] = useState(false);
+  const [submittingIds, setSubmittingIds] = useState<Set<string>>(new Set());
+
+  const sessionId = getSessionId();
+
+  // 切换分类时同步写入 URL
+  const switchTab = (tab: 'team' | 'individual') => {
+    setFilterType(tab);
+    setSearchParams({ tab }, { replace: true });
+  };
+
+  const loadData = useCallback(async () => {
+    const currentIdentity = getScorerIdentity();
+    setIdentity(currentIdentity);
+
+    const [eventsRes, projectsRes, statusRes] = await Promise.all([
+      supabase.from('events').select('*'),
+      supabase.from('projects').select('*').order('number'),
+      supabase.from('settings').select('value').eq('key', 'scoring_status').maybeSingle(),
+    ]);
+
+    setScoringClosed(statusRes.data?.value === 'closed');
+
+    const events: ScoringEvent[] = eventsRes.data ?? [];
+    // 客户端进行数字排序，防止 "10" 排在 "2" 前面
+    const projects: Project[] = (projectsRes.data ?? []).sort((a, b) => {
+      const numA = parseInt(a.number) || 0;
+      const numB = parseInt(b.number) || 0;
+      return numA - numB;
+    });
+    const eventMap = new Map(events.map((e) => [e.id, e]));
+
+    // 若当前身份是评委，加载该评委的 max_votes
+    if (currentIdentity?.type === 'judge' && currentIdentity.judgeId) {
+      const { data: judgeData } = await supabase
+        .from('judges')
+        .select('max_votes')
+        .eq('id', currentIdentity.judgeId)
+        .maybeSingle();
+      setJudgeMaxVotes(judgeData?.max_votes ?? 5);
+    }
+
+    let scores: Score[] = [];
+    if (sessionId) {
+      const scorerType = currentIdentity?.type === 'judge' ? 'judge' : 'audience';
+      if (scorerType === 'judge' && currentIdentity?.judgeId) {
+        // 评委：按 judge_id 加载，实现跨设备同步
+        const { data } = await supabase
+          .from('scores')
+          .select('*')
+          .eq('judge_id', currentIdentity.judgeId)
+          .eq('scorer_type', 'judge');
+        scores = data ?? [];
+      } else {
+        // 观众：按 session_id 加载，绑定设备
+        const { data } = await supabase
+          .from('scores')
+          .select('*')
+          .eq('session_id', sessionId)
+          .eq('scorer_type', 'audience');
+        scores = data ?? [];
+      }
+    }
+    const scoreMap = new Map(scores.map((s) => [s.project_id, s]));
+
+    const enriched: ProjectWithScore[] = projects.map((p) => {
+      const scoreRecord = scoreMap.get(p.id);
+      const isAudience = currentIdentity?.type === 'audience';
+      const myVotes = !isAudience ? scoreRecord?.score : undefined;
+      return {
+        ...p,
+        event: eventMap.get(p.event_id),
+        myVotes,
+        audienceVoted: isAudience ? (scoreRecord?.score === 1) : undefined,
+        // 评委：已投且票数 >= 1 才算完成；观众：已投 score=1
+        scored: isAudience
+          ? (scoreMap.has(p.id) && scoreRecord?.score === 1)
+          : (myVotes !== undefined && myVotes >= 1),
+      };
+    });
+
+    setItems(enriched);
+    setLoading(false);
+  }, [sessionId]);
+
+  useEffect(() => { loadData(); }, [loadData]);
+
+  // 观众：点击切换投票状态
+  const handleAudienceToggle = async (project: ProjectWithScore) => {
+    if (!sessionId || scoringClosed || submittingIds.has(project.id)) return;
+    const newVote = !project.audienceVoted;
+    // 乐观更新
+    setItems((prev) => prev.map((p) =>
+      p.id === project.id
+        ? { ...p, audienceVoted: newVote, scored: newVote }
+        : p
+    ));
+    setSubmittingIds((s) => new Set(s).add(project.id));
+    try {
+      const { error } = await supabase.from('scores').upsert(
+        {
+          project_id: project.id,
+          scorer_type: 'audience',
+          judge_id: null,
+          session_id: sessionId,
+          score: newVote ? 1 : 0,
+          submitted_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'project_id,session_id' },
+      );
+      if (error) {
+        // 回滚
+        setItems((prev) => prev.map((p) =>
+          p.id === project.id
+            ? { ...p, audienceVoted: !newVote, scored: !newVote }
+            : p
+        ));
+        toast.error('操作失败，请重试');
+      }
+    } finally {
+      setSubmittingIds((s) => { const ns = new Set(s); ns.delete(project.id); return ns; });
+    }
+  };
+
+  // 评委：选择票数后立即提交（按 judge_id upsert，跨设备同步）
+  // session_id 固定为 judge_{judgeId}，与设备 session 完全隔离，
+  // 避免与同设备的观众记录在 (project_id, session_id) 唯一索引上产生冲突
+  const handleJudgeVote = async (project: ProjectWithScore, votes: number) => {
+    if (!identity || identity.type !== 'judge' || scoringClosed) return;
+    const prevVotes = project.myVotes;
+    // 乐观更新
+    setItems((prev) => prev.map((p) =>
+      p.id === project.id
+        ? { ...p, myVotes: votes, scored: votes >= 1 }
+        : p
+    ));
+    setSubmittingIds((s) => new Set(s).add(project.id));
+    try {
+      const { error } = await supabase.from('scores').upsert(
+        {
+          project_id: project.id,
+          scorer_type: 'judge',
+          judge_id: identity.judgeId ?? null,
+          session_id: `judge_${identity.judgeId}`, // 固定值，与设备 session 无关
+          score: votes,
+          submitted_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'project_id,judge_id' },
+      );
+      if (error) {
+        setItems((prev) => prev.map((p) =>
+          p.id === project.id
+            ? { ...p, myVotes: prevVotes, scored: prevVotes !== undefined && prevVotes >= 1 }
+            : p
+        ));
+        toast.error('提交失败，请重试');
+      } else {
+        toast.success(`《${project.name}》已投 ${votes} 票`);
+      }
+    } finally {
+      setSubmittingIds((s) => { const ns = new Set(s); ns.delete(project.id); return ns; });
+    }
+  };
+
+  const filtered = items.filter((p) => p.event?.type === filterType);
+
+  // 数据加载后，若 URL 无 tab 参数则自动选中有数据的第一个分类
+  useEffect(() => {
+    if (items.length === 0 || tabParam) return;
+    const hasTeam = items.some((p) => p.event?.type === 'team');
+    switchTab(hasTeam ? 'team' : 'individual');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items]);
+
+  // 当前分类进度
+  const filteredScoredCount = filtered.filter((p) => p.scored).length;
+  const filteredProgress = filtered.length > 0 ? (filteredScoredCount / filtered.length) * 100 : 0;
+
+  // 全局总进度（团队+个人合并）
+  const totalScoredCount = items.filter((p) => p.scored).length;
+  const totalProgress = items.length > 0 ? (totalScoredCount / items.length) * 100 : 0;
+  const isJudge = identity?.type === 'judge';
+  const isAudience = identity?.type === 'audience';
+
+  if (loading) {
+    return (
+      <ScoreLayout>
+        <div className="flex items-center justify-center flex-1 p-6">
+          <div className="text-muted-foreground text-sm">加载中…</div>
+        </div>
+      </ScoreLayout>
+    );
+  }
+
+  return (
+    <ScoreLayout>
+      <div className="flex flex-col flex-1 p-4 gap-4 max-w-md mx-auto w-full">
+        <div>
+          <h1 className="text-base font-semibold text-foreground">项目投票列表</h1>
+          {identity && (
+            <p className="text-xs text-muted-foreground mt-0.5">
+              当前身份：
+              <span className="font-medium text-foreground">
+                {isJudge ? `评委 · ${identity.judgeName}` : '观众'}
+              </span>
+              {isJudge && (
+                <span className="ml-1 text-muted-foreground">· 选择票数后即时提交，多设备同步</span>
+              )}
+            </p>
+          )}
+          {!identity && (
+            <p className="text-xs text-muted-foreground mt-0.5">请扫描二维码后选择身份开始投票</p>
+          )}
+        </div>
+
+        {/* 全局总进度 */}
+        {!!identity && items.length > 0 && (
+          <div className="bg-card border border-border rounded-sm p-3 shadow-card space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-muted-foreground">全部投票进度（团队赛 + 个人赛）</span>
+              <span className="font-medium text-foreground">{totalScoredCount} / {items.length}</span>
+            </div>
+            <Progress value={totalProgress} className="h-1.5 bg-muted" />
+          </div>
+        )}
+
+        {/* 分类筛选：团队赛 / 个人赛 */}
+        <div className="flex gap-2">
+          {(['team', 'individual'] as const).map((f) => (
+            <Button
+              key={f}
+              variant={filterType === f ? 'default' : 'outline'}
+              size="sm"
+              className="h-7 text-xs"
+              onClick={() => switchTab(f)}
+            >
+              {EVENT_TYPE_LABEL[f]}
+              {/* 当前分类小进度角标 */}
+              {(() => {
+                const cnt = items.filter((p) => p.event?.type === f);
+                const done = cnt.filter((p) => p.scored).length;
+                return cnt.length > 0 ? (
+                  <span className={`ml-1.5 text-xs font-normal ${filterType === f ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>
+                    {done}/{cnt.length}
+                  </span>
+                ) : null;
+              })()}
+            </Button>
+          ))}
+        </div>
+
+        {/* 项目列表 */}
+        {filtered.length === 0 ? (
+          <div className="flex-1 flex items-center justify-center">
+            <p className="text-sm text-muted-foreground">暂无项目</p>
+          </div>
+        ) : (
+          <div className="space-y-2 pb-4">
+            {filtered.map((project) => {
+              const busy = submittingIds.has(project.id);
+              return (
+                <div
+                  key={project.id}
+                  className="w-full flex flex-col bg-card border border-border rounded-sm shadow-card overflow-hidden"
+                >
+                  {/* 第一行：状态图标 + 项目信息（点击进详情） */}
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/score/${project.id}`)}
+                    className="flex items-center gap-3 px-3.5 pt-3.5 pb-2 text-left active:opacity-70 transition-opacity"
+                  >
+                    {project.scored
+                      ? <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                      : <Circle className="w-4 h-4 text-muted-foreground shrink-0" />
+                    }
+                    <p className="text-sm font-medium text-foreground flex-1 min-w-0 truncate">
+                      {project.name}
+                    </p>
+                    <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
+                  </button>
+
+                  {/* 第二行：编号 + 投票控件 */}
+                  <div className="flex items-center gap-2 px-3.5 pb-3 pl-[calc(0.875rem+1rem+0.75rem)]">
+                    <span className="text-xs text-muted-foreground shrink-0">编号 {project.number}</span>
+                    <div className="flex-1" />
+
+                    {/* 观众：点赞按钮 */}
+                    {isAudience && (
+                      <button
+                        type="button"
+                        disabled={busy || scoringClosed}
+                        onClick={() => handleAudienceToggle(project)}
+                        className={`shrink-0 flex items-center gap-1.5 px-2.5 h-7 rounded-sm border text-xs font-medium transition-all active:scale-95 disabled:opacity-40
+                          ${project.audienceVoted
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'border-border bg-background text-muted-foreground hover:border-primary/50'
+                          }`}
+                        title={project.audienceVoted ? '取消投票' : '投票支持'}
+                      >
+                        <ThumbsUp className="w-3.5 h-3.5" />
+                        {project.audienceVoted ? '已投票' : '投票'}
+                      </button>
+                    )}
+
+                    {/* 评委：票数下拉（0 ~ max_votes） */}
+                    {isJudge && (
+                      <Select
+                        disabled={busy || scoringClosed}
+                        value={project.myVotes !== undefined ? String(project.myVotes) : ''}
+                        onValueChange={(val) => handleJudgeVote(project, Number(val))}
+                      >
+                        <SelectTrigger
+                          className={`shrink-0 w-[72px] h-7 text-xs font-bold font-mono px-2
+                            ${project.scored ? 'border-primary text-primary' : ''}`}
+                        >
+                          <SelectValue placeholder="评分" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {buildJudgeVoteOptions(judgeMaxVotes).map((v) => (
+                            <SelectItem key={v} value={String(v)} className="font-mono">
+                              {v} 票
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </ScoreLayout>
+  );
+}

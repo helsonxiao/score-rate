@@ -1,1 +1,73 @@
-{"msg":"","status":0,"trace":"4857f3de549c8d445dd4969fe948c09f","data":{"content":"export interface Option {\n  label: string;\n  value: string;\n  icon?: React.ComponentType<{ className?: string }>;\n  withCount?: boolean;\n}\n\n// AI大赛打分系统类型定义\n\nexport type EventType = 'team' | 'individual';\nexport type ScorerType = 'judge' | 'audience';\n\nexport interface ScoringEvent {\n  id: string;\n  name: string;\n  type: EventType;\n  created_at: string;\n}\n\nexport interface Project {\n  id: string;\n  event_id: string;\n  name: string;\n  number: string;\n  created_at: string;\n  event?: ScoringEvent;\n}\n\nexport interface Judge {\n  id: string;\n  name: string;\n  weight: number;\n  max_votes: number; // 该评委最多可投票数（0~max_votes）\n  created_at: string;\n}\n\nexport interface Score {\n  id: string;\n  project_id: string;\n  scorer_type: ScorerType;\n  judge_id: string | null;\n  session_id: string;\n  score: number;\n  submitted_at: string;\n  updated_at: string;\n  judge?: Judge;\n  project?: Project;\n}\n\nexport interface Setting {\n  id: string;\n  key: string;\n  value: string;\n  updated_at: string;\n}\n\n// 评分者在本地会话中的身份信息\nexport interface ScorerIdentity {\n  type: ScorerType;\n  judgeId?: string;\n  judgeName?: string;\n  sessionId: string;\n}\n\nexport const EVENT_TYPE_LABEL: Record<EventType, string> = {\n  team: '团队赛',\n  individual: '个人赛',\n};\n\nexport const SCORER_TYPE_LABEL: Record<ScorerType, string> = {\n  judge: '评委',\n  audience: '观众',\n};\n","size":1414}}
+export interface Option {
+  label: string;
+  value: string;
+  icon?: React.ComponentType<{ className?: string }>;
+  withCount?: boolean;
+}
+
+// AI大赛打分系统类型定义
+
+export type EventType = 'team' | 'individual';
+export type ScorerType = 'judge' | 'audience';
+
+export interface ScoringEvent {
+  id: string;
+  name: string;
+  type: EventType;
+  created_at: string;
+}
+
+export interface Project {
+  id: string;
+  event_id: string;
+  name: string;
+  number: string;
+  created_at: string;
+  event?: ScoringEvent;
+}
+
+export interface Judge {
+  id: string;
+  name: string;
+  weight: number;
+  max_votes: number; // 该评委最多可投票数（0~max_votes）
+  created_at: string;
+}
+
+export interface Score {
+  id: string;
+  project_id: string;
+  scorer_type: ScorerType;
+  judge_id: string | null;
+  session_id: string;
+  score: number;
+  submitted_at: string;
+  updated_at: string;
+  judge?: Judge;
+  project?: Project;
+}
+
+export interface Setting {
+  id: string;
+  key: string;
+  value: string;
+  updated_at: string;
+}
+
+// 评分者在本地会话中的身份信息
+export interface ScorerIdentity {
+  type: ScorerType;
+  judgeId?: string;
+  judgeName?: string;
+  sessionId: string;
+}
+
+export const EVENT_TYPE_LABEL: Record<EventType, string> = {
+  team: '团队赛',
+  individual: '个人赛',
+};
+
+export const SCORER_TYPE_LABEL: Record<ScorerType, string> = {
+  judge: '评委',
+  audience: '观众',
+};

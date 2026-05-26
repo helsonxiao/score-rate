@@ -1,1 +1,22 @@
-{"msg":"","status":0,"trace":"af41103969b7cab85b56962bcfacf9f0","data":{"content":"import { useEffect } from 'react';\nimport { useLocation } from 'react-router-dom';\nimport { Observer } from 'tailwindcss-intersect';\n\nconst IntersectObserver = () => {\n  const location = useLocation();\n\n  useEffect(() => {\n    // When the location changes, we need to restart the observer\n    // to pick up new elements on the page.\n    // We use a small timeout to ensure the DOM has updated.\n    const timer = setTimeout(() => {\n        Observer.restart();\n    }, 100);\n\n    return () => clearTimeout(timer);\n  }, [location]);\n\n  return null;\n};\n\nexport default IntersectObserver;\n","size":583}}
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { Observer } from 'tailwindcss-intersect';
+
+const IntersectObserver = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    // When the location changes, we need to restart the observer
+    // to pick up new elements on the page.
+    // We use a small timeout to ensure the DOM has updated.
+    const timer = setTimeout(() => {
+        Observer.restart();
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [location]);
+
+  return null;
+};
+
+export default IntersectObserver;

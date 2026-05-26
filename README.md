@@ -1,1 +1,98 @@
-{"msg":"","status":0,"trace":"ed544452a6f16ec0fdf341d80bc6a182","data":{"content":"## 介绍\n\n项目介绍\n\n## 目录结构\n\n```\n├── README.md # 说明文档\n├── components.json # 组件库配置\n├── index.html # 入口文件\n├── package.json # 包管理\n├── postcss.config.js # postcss 配置\n├── public # 静态资源目录\n│   ├── favicon.png # 图标\n│   └── images # 图片资源\n├── src # 源码目录\n│   ├── App.tsx # 入口文件\n│   ├── components # 组件目录\n│   ├── contexts # 上下文目录\n│   ├── db # 数据库配置目录\n│   ├── hooks # 通用钩子函数目录\n│   ├── index.css # 全局样式\n│   ├── layout # 布局目录\n│   ├── lib # 工具库目录\n│   ├── main.tsx # 入口文件\n│   ├── routes.tsx # 路由配置\n│   ├── pages # 页面目录\n│   ├── services  # 数据库交互目录\n│   ├── types   # 类型定义目录\n├── tsconfig.app.json  # ts 前端配置文件\n├── tsconfig.json # ts 配置文件\n├── tsconfig.node.json # ts node端配置文件\n└── vite.config.ts # vite 配置文件\n```\n\n## 技术栈\n\nVite、TypeScript、React、Supabase\n\n## 本地开发\n\n### 如何在本地编辑代码？\n\n您可以选择 [VSCode](https://code.visualstudio.com/Download) 或者您常用的任何 IDE 编辑器，唯一的要求是安装 Node.js 和 npm.\n\n### 环境要求\n\n```\n# Node.js ≥ 20\n# npm ≥ 10\n例如：\n# node -v   # v20.18.3\n# npm -v    # 10.8.2\n```\n\n具体安装步骤如下：\n\n### 在 Windows 上安装 Node.js\n\n```\n# Step 1: 访问Node.js官网：https://nodejs.org/，点击下载后，会根据你的系统自动选择合适的版本（32位或64位）。\n# Step 2: 运行安装程序：下载完成后，双击运行安装程序。\n# Step 3: 完成安装：按照安装向导完成安装过程。\n# Step 4: 验证安装：在命令提示符（cmd）或IDE终端（terminal）中输入 node -v 和 npm -v 来检查 Node.js 和 npm 是否正确安装。\n```\n\n### 在 macOS 上安装 Node.js\n\n```\n# Step 1: 使用Homebrew安装（推荐方法）：打开终端。输入命令brew install node并回车。如果尚未安装Homebrew，需要先安装Homebrew，\n可以通过在终端中运行如下命令来安装：\n/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"\n或者使用官网安装程序：访问Node.js官网。下载macOS的.pkg安装包。打开下载的.pkg文件，按照提示完成安装。\n# Step 2: 验证安装：在命令提示符（cmd）或IDE终端（terminal）中输入 node -v 和 npm -v 来检查 Node.js 和 npm 是否正确安装。\n```\n\n### 安装完后按照如下步骤操作：\n\n```\n# Step 1: 下载代码包\n# Step 2: 解压代码包\n# Step 3: 用IDE打开代码包，进入代码目录\n# Step 4: IDE终端输入命令行，安装依赖：npm i\n# Step 5: IDE终端输入命令行，启动开发服务器：npm run dev -- --host 127.0.0.1\n```\n\n### 如何开发后端服务？\n\n配置环境变量，安装相关依赖\n如需使用数据库，请使用 supabase 官方版本或自行部署开源版本的 Supabase\n\n### 如何配置应用中的三方 API？\n\n具体三方 API 调用方法，请参考帮助文档：[源码导出](https://cloud.baidu.com/doc/MIAODA/s/Xmewgmsq7)，了解更多详细内容。\n\n## 了解更多\n\n您也可以查看帮助文档：[源码导出](https://cloud.baidu.com/doc/MIAODA/s/Xmewgmsq7)，了解更多详细内容。\n","size":3504}}
+## 介绍
+
+项目介绍
+
+## 目录结构
+
+```
+├── README.md # 说明文档
+├── components.json # 组件库配置
+├── index.html # 入口文件
+├── package.json # 包管理
+├── postcss.config.js # postcss 配置
+├── public # 静态资源目录
+│   ├── favicon.png # 图标
+│   └── images # 图片资源
+├── src # 源码目录
+│   ├── App.tsx # 入口文件
+│   ├── components # 组件目录
+│   ├── contexts # 上下文目录
+│   ├── db # 数据库配置目录
+│   ├── hooks # 通用钩子函数目录
+│   ├── index.css # 全局样式
+│   ├── layout # 布局目录
+│   ├── lib # 工具库目录
+│   ├── main.tsx # 入口文件
+│   ├── routes.tsx # 路由配置
+│   ├── pages # 页面目录
+│   ├── services  # 数据库交互目录
+│   ├── types   # 类型定义目录
+├── tsconfig.app.json  # ts 前端配置文件
+├── tsconfig.json # ts 配置文件
+├── tsconfig.node.json # ts node端配置文件
+└── vite.config.ts # vite 配置文件
+```
+
+## 技术栈
+
+Vite、TypeScript、React、Supabase
+
+## 本地开发
+
+### 如何在本地编辑代码？
+
+您可以选择 [VSCode](https://code.visualstudio.com/Download) 或者您常用的任何 IDE 编辑器，唯一的要求是安装 Node.js 和 npm.
+
+### 环境要求
+
+```
+# Node.js ≥ 20
+# npm ≥ 10
+例如：
+# node -v   # v20.18.3
+# npm -v    # 10.8.2
+```
+
+具体安装步骤如下：
+
+### 在 Windows 上安装 Node.js
+
+```
+# Step 1: 访问Node.js官网：https://nodejs.org/，点击下载后，会根据你的系统自动选择合适的版本（32位或64位）。
+# Step 2: 运行安装程序：下载完成后，双击运行安装程序。
+# Step 3: 完成安装：按照安装向导完成安装过程。
+# Step 4: 验证安装：在命令提示符（cmd）或IDE终端（terminal）中输入 node -v 和 npm -v 来检查 Node.js 和 npm 是否正确安装。
+```
+
+### 在 macOS 上安装 Node.js
+
+```
+# Step 1: 使用Homebrew安装（推荐方法）：打开终端。输入命令brew install node并回车。如果尚未安装Homebrew，需要先安装Homebrew，
+可以通过在终端中运行如下命令来安装：
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+或者使用官网安装程序：访问Node.js官网。下载macOS的.pkg安装包。打开下载的.pkg文件，按照提示完成安装。
+# Step 2: 验证安装：在命令提示符（cmd）或IDE终端（terminal）中输入 node -v 和 npm -v 来检查 Node.js 和 npm 是否正确安装。
+```
+
+### 安装完后按照如下步骤操作：
+
+```
+# Step 1: 下载代码包
+# Step 2: 解压代码包
+# Step 3: 用IDE打开代码包，进入代码目录
+# Step 4: IDE终端输入命令行，安装依赖：npm i
+# Step 5: IDE终端输入命令行，启动开发服务器：npm run dev -- --host 127.0.0.1
+```
+
+### 如何开发后端服务？
+
+配置环境变量，安装相关依赖
+如需使用数据库，请使用 supabase 官方版本或自行部署开源版本的 Supabase
+
+### 如何配置应用中的三方 API？
+
+具体三方 API 调用方法，请参考帮助文档：[源码导出](https://cloud.baidu.com/doc/MIAODA/s/Xmewgmsq7)，了解更多详细内容。
+
+## 了解更多
+
+您也可以查看帮助文档：[源码导出](https://cloud.baidu.com/doc/MIAODA/s/Xmewgmsq7)，了解更多详细内容。

@@ -1,1 +1,103 @@
-{"msg":"","status":0,"trace":"1cc80b5de6061124791ba61ea0b00b26","data":{"content":"import { Navigate } from 'react-router-dom';\nimport EventsPage from './pages/admin/EventsPage';\nimport WeightsPage from './pages/admin/WeightsPage';\nimport ScoringControlPage from './pages/admin/ScoringControlPage';\nimport StatsPage from './pages/admin/StatsPage';\nimport ExportPage from './pages/admin/ExportPage';\nimport ScorePage from './pages/score/ScorePage';\nimport ProjectListPage from './pages/score/ProjectListPage';\nimport AudienceEntryPage from './pages/score/AudienceEntryPage';\nimport JudgeEntryPage from './pages/score/JudgeEntryPage';\nimport PrintAudiencePage from './pages/admin/PrintAudiencePage';\nimport PrintJudgePage from './pages/admin/PrintJudgePage';\nimport type { ReactNode } from 'react';\n\nexport interface RouteConfig {\n  name: string;\n  path: string;\n  element: ReactNode;\n  visible?: boolean;\n  public?: boolean;\n}\n\nexport const routes: RouteConfig[] = [\n  // 根路径重定向到管理端赛事管理\n  {\n    name: '首页',\n    path: '/',\n    element: <Navigate to=\"/admin/events\" replace />,\n    public: true,\n  },\n  // 管理端\n  {\n    name: '赛事管理',\n    path: '/admin/events',\n    element: <EventsPage />,\n    public: true,\n  },\n  {\n    name: '投票配置',\n    path: '/admin/weights',\n    element: <WeightsPage />,\n    public: true,\n  },\n  {\n    name: '打分控制',\n    path: '/admin/scoring-control',\n    element: <ScoringControlPage />,\n    public: true,\n  },\n  {\n    name: '实时统计',\n    path: '/admin/stats',\n    element: <StatsPage />,\n    public: true,\n  },\n  {\n    name: '数据导出',\n    path: '/admin/export',\n    element: <ExportPage />,\n    public: true,\n  },\n  // 打印页（无侧边栏）\n  {\n    name: '观众投票打印页',\n    path: '/admin/print/audience',\n    element: <PrintAudiencePage />,\n    public: true,\n    visible: false,\n  },\n  {\n    name: '评委投票打印页',\n    path: '/admin/print/judge',\n    element: <PrintJudgePage />,\n    public: true,\n    visible: false,\n  },\n  // 投票端入口（通用二维码）\n  {\n    name: '观众投票入口',\n    path: '/enter/audience',\n    element: <AudienceEntryPage />,\n    public: true,\n  },\n  {\n    name: '评委投票入口',\n    path: '/enter/judge',\n    element: <JudgeEntryPage />,\n    public: true,\n  },\n  // 评分端（列表路由要放在动态路由前面）\n  {\n    name: '评分列表',\n    path: '/score/list',\n    element: <ProjectListPage />,\n    public: true,\n  },\n  {\n    name: '项目打分',\n    path: '/score/:projectId',\n    element: <ScorePage />,\n    public: true,\n  },\n];\n","size":2528}}
+import { Navigate } from 'react-router-dom';
+import EventsPage from './pages/admin/EventsPage';
+import WeightsPage from './pages/admin/WeightsPage';
+import ScoringControlPage from './pages/admin/ScoringControlPage';
+import StatsPage from './pages/admin/StatsPage';
+import ExportPage from './pages/admin/ExportPage';
+import ScorePage from './pages/score/ScorePage';
+import ProjectListPage from './pages/score/ProjectListPage';
+import AudienceEntryPage from './pages/score/AudienceEntryPage';
+import JudgeEntryPage from './pages/score/JudgeEntryPage';
+import PrintAudiencePage from './pages/admin/PrintAudiencePage';
+import PrintJudgePage from './pages/admin/PrintJudgePage';
+import type { ReactNode } from 'react';
+
+export interface RouteConfig {
+  name: string;
+  path: string;
+  element: ReactNode;
+  visible?: boolean;
+  public?: boolean;
+}
+
+export const routes: RouteConfig[] = [
+  // 根路径重定向到管理端赛事管理
+  {
+    name: '首页',
+    path: '/',
+    element: <Navigate to="/admin/events" replace />,
+    public: true,
+  },
+  // 管理端
+  {
+    name: '赛事管理',
+    path: '/admin/events',
+    element: <EventsPage />,
+    public: true,
+  },
+  {
+    name: '投票配置',
+    path: '/admin/weights',
+    element: <WeightsPage />,
+    public: true,
+  },
+  {
+    name: '打分控制',
+    path: '/admin/scoring-control',
+    element: <ScoringControlPage />,
+    public: true,
+  },
+  {
+    name: '实时统计',
+    path: '/admin/stats',
+    element: <StatsPage />,
+    public: true,
+  },
+  {
+    name: '数据导出',
+    path: '/admin/export',
+    element: <ExportPage />,
+    public: true,
+  },
+  // 打印页（无侧边栏）
+  {
+    name: '观众投票打印页',
+    path: '/admin/print/audience',
+    element: <PrintAudiencePage />,
+    public: true,
+    visible: false,
+  },
+  {
+    name: '评委投票打印页',
+    path: '/admin/print/judge',
+    element: <PrintJudgePage />,
+    public: true,
+    visible: false,
+  },
+  // 投票端入口（通用二维码）
+  {
+    name: '观众投票入口',
+    path: '/enter/audience',
+    element: <AudienceEntryPage />,
+    public: true,
+  },
+  {
+    name: '评委投票入口',
+    path: '/enter/judge',
+    element: <JudgeEntryPage />,
+    public: true,
+  },
+  // 评分端（列表路由要放在动态路由前面）
+  {
+    name: '评分列表',
+    path: '/score/list',
+    element: <ProjectListPage />,
+    public: true,
+  },
+  {
+    name: '项目打分',
+    path: '/score/:projectId',
+    element: <ScorePage />,
+    public: true,
+  },
+];

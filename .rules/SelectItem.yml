@@ -1,1 +1,28 @@
-{"msg":"","status":0,"trace":"edfb4e57692f25897e56e3dc3dd16ade","data":{"content":"id: selectItemWithEmptyValue\nlanguage: Tsx\nfiles:\n  - src/**/*.tsx\nrule:\n  kind: jsx_opening_element\n  all:\n    - has:\n        kind: identifier\n        regex: '^SelectItem$'\n    - has:\n        kind: jsx_attribute\n        all:\n          - has:\n              kind: property_identifier\n              regex: '^value$'\n          - any:\n              - has:\n                  kind: string\n                  regex: '^\"\"$'\n              - has:\n                  kind: jsx_expression\n                  has:\n                    kind: string\n                    regex: '^\"\"$'\n\nmessage: \"检测到 SelectItem 组件使用空字符串 value: $MATCH， 这是错误用法， 运行时会报错， 请修改， 如果想实现全选，建议使用all代替空字符串\"\nseverity: error\n","size":771}}
+id: selectItemWithEmptyValue
+language: Tsx
+files:
+  - src/**/*.tsx
+rule:
+  kind: jsx_opening_element
+  all:
+    - has:
+        kind: identifier
+        regex: '^SelectItem$'
+    - has:
+        kind: jsx_attribute
+        all:
+          - has:
+              kind: property_identifier
+              regex: '^value$'
+          - any:
+              - has:
+                  kind: string
+                  regex: '^""$'
+              - has:
+                  kind: jsx_expression
+                  has:
+                    kind: string
+                    regex: '^""$'
+
+message: "检测到 SelectItem 组件使用空字符串 value: $MATCH， 这是错误用法， 运行时会报错， 请修改， 如果想实现全选，建议使用all代替空字符串"
+severity: error

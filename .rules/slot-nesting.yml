@@ -1,1 +1,52 @@
-{"msg":"","status":0,"trace":"300bbb98b3b0c5db4408d6593a45cadc","data":{"content":"---\nid: radix-trigger-formcontrol-nesting\nlanguage: tsx\nfiles:\n  - src/**/*.tsx\nmessage: |\n  ❌ 检测到危险的 Slot 嵌套：Radix UI Trigger (asChild) 内包裹 FormControl\n\n  问题代码：\n  <PopoverTrigger asChild>\n    <FormControl>      ← 会导致点击事件失效\n      <Button>...</Button>\n    </FormControl>\n  </PopoverTrigger>\n\n  正确写法：\n  <PopoverTrigger asChild>\n    <Button>...</Button>   ← 直接使用 Button\n  </PopoverTrigger>\n\n  原因：FormControl 和 Trigger 都使用 Radix UI 的 Slot 机制，双层嵌套会导致：\n  - ref 传递链断裂\n  - 点击事件丢失\n  - 内部组件无法交互\n\n  FormControl 只应该用于原生表单控件（Input, Textarea, Select），不要用于触发器按钮。\nseverity: error\nrule:\n  kind: jsx_element\n  all:\n    # 开始标签需要满足的条件\n    - has:\n        kind: jsx_opening_element\n        all:\n          # 匹配所有 Radix UI 的 Trigger 组件\n          - has:\n              field: name\n              regex: \"^(Popover|Dialog|DropdownMenu|AlertDialog|HoverCard|Menubar|NavigationMenu|ContextMenu|Tooltip)Trigger$\"\n          # 必须有 asChild 属性\n          - has:\n              kind: jsx_attribute\n              has:\n                kind: property_identifier\n                regex: \"^asChild$\"\n    # 直接子元素包含 FormControl\n    - has:\n        kind: jsx_element\n        has:\n          kind: jsx_opening_element\n          has:\n            field: name\n            regex: \"^FormControl$\"\n","size":1502}}
+---
+id: radix-trigger-formcontrol-nesting
+language: tsx
+files:
+  - src/**/*.tsx
+message: |
+  ❌ 检测到危险的 Slot 嵌套：Radix UI Trigger (asChild) 内包裹 FormControl
+
+  问题代码：
+  <PopoverTrigger asChild>
+    <FormControl>      ← 会导致点击事件失效
+      <Button>...</Button>
+    </FormControl>
+  </PopoverTrigger>
+
+  正确写法：
+  <PopoverTrigger asChild>
+    <Button>...</Button>   ← 直接使用 Button
+  </PopoverTrigger>
+
+  原因：FormControl 和 Trigger 都使用 Radix UI 的 Slot 机制，双层嵌套会导致：
+  - ref 传递链断裂
+  - 点击事件丢失
+  - 内部组件无法交互
+
+  FormControl 只应该用于原生表单控件（Input, Textarea, Select），不要用于触发器按钮。
+severity: error
+rule:
+  kind: jsx_element
+  all:
+    # 开始标签需要满足的条件
+    - has:
+        kind: jsx_opening_element
+        all:
+          # 匹配所有 Radix UI 的 Trigger 组件
+          - has:
+              field: name
+              regex: "^(Popover|Dialog|DropdownMenu|AlertDialog|HoverCard|Menubar|NavigationMenu|ContextMenu|Tooltip)Trigger$"
+          # 必须有 asChild 属性
+          - has:
+              kind: jsx_attribute
+              has:
+                kind: property_identifier
+                regex: "^asChild$"
+    # 直接子元素包含 FormControl
+    - has:
+        kind: jsx_element
+        has:
+          kind: jsx_opening_element
+          has:
+            field: name
+            regex: "^FormControl$"

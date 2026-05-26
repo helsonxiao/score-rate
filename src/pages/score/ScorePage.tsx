@@ -1,1 +1,588 @@
-{"msg":"","status":0,"trace":"5610fea443cebb48593b7aed13b47ccc","data":{"content":"import { useState, useEffect, useCallback } from 'react';\nimport { useParams, useNavigate } from 'react-router-dom';\nimport ScoreLayout from '@/components/layouts/ScoreLayout';\nimport { Button } from '@/components/ui/button';\nimport { Input } from '@/components/ui/input';\nimport { Badge } from '@/components/ui/badge';\nimport { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from '@/components/ui/form';\nimport { useForm } from 'react-hook-form';\nimport { zodResolver } from '@hookform/resolvers/zod';\nimport * as z from 'zod';\nimport { supabase } from '@/db/supabase';\nimport { toast } from 'sonner';\nimport type { Project, ScoringEvent, Judge, Score, ScorerIdentity } from '@/types/index';\nimport { EVENT_TYPE_LABEL } from '@/types/index';\nimport { ArrowRight, CheckCircle2, ClipboardList, Info, StopCircle, ThumbsUp, ThumbsDown } from 'lucide-react';\n\n// 生成 sessionId\nfunction getOrCreateSessionId(): string {\n  const key = 'score_session_id';\n  let id = localStorage.getItem(key);\n  if (!id) {\n    id = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;\n    localStorage.setItem(key, id);\n  }\n  return id;\n}\n\n// 持久化身份信息\nfunction getScorerIdentity(): ScorerIdentity | null {\n  try {\n    const raw = localStorage.getItem('scorer_identity');\n    return raw ? JSON.parse(raw) : null;\n  } catch { return null; }\n}\n\nfunction setScorerIdentity(identity: ScorerIdentity) {\n  localStorage.setItem('scorer_identity', JSON.stringify(identity));\n}\n\n// ─── 身份步骤表单 ───────────────────────────────────────────────────\nconst passwordSchema = z.object({\n  password: z.string().min(1, '请输入密码'),\n});\ntype PasswordValues = z.infer<typeof passwordSchema>;\n\nconst judgeNameSchema = z.object({\n  judgeName: z.string().min(1, '请输入您的姓名'),\n});\ntype JudgeNameValues = z.infer<typeof judgeNameSchema>;\n\n// ─── 评委投票表单（1~max_votes 整数票） ─────────────────────────────\nconst judgeVoteSchema = z.object({\n  votes: z.number({ invalid_type_error: '请选择票数' })\n    .int('必须为整数')\n    .min(1, '最少 1 票'),\n});\ntype JudgeVoteValues = z.infer<typeof judgeVoteSchema>;\n\nexport default function ScorePage() {\n  const { projectId } = useParams<{ projectId: string }>();\n  const navigate = useNavigate();\n\n  const [project, setProject] = useState<Project | null>(null);\n  const [event, setEvent] = useState<ScoringEvent | null>(null);\n  const [identity, setIdentity] = useState<ScorerIdentity | null>(getScorerIdentity());\n  const [existingScore, setExistingScore] = useState<Score | null>(null);\n  const [judgeMaxVotes, setJudgeMaxVotes] = useState<number>(5); // 当前评委票数上限\n  const [passwordRequired, setPasswordRequired] = useState(true);\n  const [loading, setLoading] = useState(true);\n  const [submitting, setSubmitting] = useState(false);\n  const [submitted, setSubmitted] = useState(false);\n  const [scoringClosed, setScoringClosed] = useState(false);\n\n  // 观众投票状态：null=未加载, true=已投, false=未投\n  const [audienceVoted, setAudienceVoted] = useState<boolean | null>(null);\n  // 评委当前选中票数（-1 = 未选）\n  const [selectedVotes, setSelectedVotes] = useState<number>(-1);\n\n  const [step, setStep] = useState<'select' | 'password' | 'judge_name' | 'vote'>(() => {\n    const existing = getScorerIdentity();\n    return existing ? 'vote' : 'select';\n  });\n\n  const passwordForm = useForm<PasswordValues>({\n    resolver: zodResolver(passwordSchema),\n    defaultValues: { password: '' },\n  });\n\n  const judgeNameForm = useForm<JudgeNameValues>({\n    resolver: zodResolver(judgeNameSchema),\n    defaultValues: { judgeName: '' },\n  });\n\n  const judgeVoteForm = useForm<JudgeVoteValues>({\n    resolver: zodResolver(judgeVoteSchema),\n  });\n\n  const sessionId = getOrCreateSessionId();\n\n  const loadProjectData = useCallback(async () => {\n    if (!projectId) { setLoading(false); return; }\n    const [projRes, statusRes, pwdRes] = await Promise.all([\n      supabase.from('projects').select('*').eq('id', projectId).maybeSingle(),\n      supabase.from('settings').select('value').eq('key', 'scoring_status').maybeSingle(),\n      supabase.from('settings').select('value').eq('key', 'judge_password').maybeSingle(),\n    ]);\n    if (!projRes.data) { setLoading(false); return; }\n    setProject(projRes.data);\n    setScoringClosed(statusRes.data?.value === 'closed');\n\n    const hasPwd = (pwdRes.data?.value ?? '').trim().length > 0;\n    setPasswordRequired(hasPwd);\n\n    const { data: ev } = await supabase\n      .from('events').select('*').eq('id', projRes.data.event_id).maybeSingle();\n    setEvent(ev);\n\n    // 若当前是评委身份，加载该评委的 max_votes\n    const currentIdentity = getScorerIdentity();\n    if (currentIdentity?.type === 'judge' && currentIdentity.judgeId) {\n      const { data: judgeData } = await supabase\n        .from('judges').select('max_votes').eq('id', currentIdentity.judgeId).maybeSingle();\n      setJudgeMaxVotes(judgeData?.max_votes ?? 5);\n    }\n\n    setLoading(false);\n  }, [projectId]);\n\n  const loadExistingVote = useCallback(async () => {\n    if (!projectId) return;\n    const currentIdentity = getScorerIdentity();\n    if (currentIdentity?.type === 'judge' && currentIdentity.judgeId) {\n      // 评委：按 judge_id 查询，跨设备同步\n      const { data } = await supabase\n        .from('scores').select('*')\n        .eq('project_id', projectId)\n        .eq('judge_id', currentIdentity.judgeId)\n        .eq('scorer_type', 'judge')\n        .maybeSingle();\n      if (data) {\n        setExistingScore(data);\n        setSelectedVotes(data.score);\n        judgeVoteForm.setValue('votes', data.score);\n      } else {\n        setExistingScore(null);\n      }\n    } else if (sessionId) {\n      // 观众：按 session_id 查询，绑定设备\n      const { data } = await supabase\n        .from('scores').select('*')\n        .eq('project_id', projectId)\n        .eq('session_id', sessionId)\n        .eq('scorer_type', 'audience')\n        .maybeSingle();\n      if (data) {\n        setExistingScore(data);\n        setAudienceVoted(data.score === 1);\n      } else {\n        setExistingScore(null);\n        setAudienceVoted(false);\n      }\n    }\n  }, [projectId, sessionId, judgeVoteForm]);\n\n  useEffect(() => { loadProjectData(); }, [loadProjectData]);\n\n  useEffect(() => {\n    if (step === 'vote') loadExistingVote();\n  }, [step, loadExistingVote]);\n\n  // 密码验证\n  const handlePasswordSubmit = async (values: PasswordValues) => {\n    const { data } = await supabase.from('settings').select('value')\n      .eq('key', 'judge_password').maybeSingle();\n    if (data?.value !== values.password) {\n      passwordForm.setError('password', { message: '密码错误，请重试' });\n      return;\n    }\n    setStep('judge_name');\n  };\n\n  // 评委姓名确认\n  const handleJudgeNameSubmit = async (values: JudgeNameValues) => {\n    const { data: judge } = await supabase.from('judges').select('*')\n      .eq('name', values.judgeName).maybeSingle();\n    if (!judge) {\n      judgeNameForm.setError('judgeName', { message: '该姓名未注册为评委，请联系管理员添加' });\n      return;\n    }\n    const newIdentity: ScorerIdentity = { type: 'judge', judgeId: judge.id, judgeName: judge.name, sessionId };\n    setScorerIdentity(newIdentity);\n    setIdentity(newIdentity);\n    setStep('vote');\n  };\n\n  // 观众直接进入\n  const handleAudienceSelect = async () => {\n    const newIdentity: ScorerIdentity = { type: 'audience', sessionId };\n    setScorerIdentity(newIdentity);\n    setIdentity(newIdentity);\n    setStep('vote');\n  };\n\n  // 评委提交票数（按 judge_id upsert，跨设备同步）\n  // session_id 固定为 judge_{judgeId}，与设备 session 完全隔离，\n  // 避免与同设备的观众记录在 (project_id, session_id) 唯一索引上产生冲突\n  const handleJudgeVoteSubmit = async () => {\n    if (!projectId || !identity || identity.type !== 'judge') return;\n    if (scoringClosed) { toast.error('投票已截止，无法提交'); return; }\n    if (selectedVotes < 1) { toast.error('请先选择投票票数'); return; }\n    setSubmitting(true);\n    try {\n      const payload = {\n        project_id: projectId,\n        scorer_type: 'judge' as const,\n        judge_id: identity.judgeId ?? null,\n        session_id: `judge_${identity.judgeId}`, // 固定值，与设备 session 无关\n        score: selectedVotes,\n        submitted_at: new Date().toISOString(),\n        updated_at: new Date().toISOString(),\n      };\n      const { error } = await supabase.from('scores')\n        .upsert(payload, { onConflict: 'project_id,judge_id' });\n      if (error) { toast.error('提交失败，请重试'); return; }\n      toast.success(existingScore ? '票数已更新！' : '投票成功！');\n      setSubmitted(true);\n      await loadExistingVote();\n    } finally {\n      setSubmitting(false);\n    }\n  };\n\n  // 观众投票/取消（upsert 覆盖）\n  const handleAudienceVoteSubmit = async (vote: boolean) => {\n    if (!projectId || !identity || identity.type !== 'audience') return;\n    if (scoringClosed) { toast.error('投票已截止，无法提交'); return; }\n    setSubmitting(true);\n    try {\n      const payload = {\n        project_id: projectId,\n        scorer_type: 'audience' as const,\n        judge_id: null,\n        session_id: sessionId,\n        score: vote ? 1 : 0,\n        submitted_at: new Date().toISOString(),\n        updated_at: new Date().toISOString(),\n      };\n      const { error } = await supabase.from('scores')\n        .upsert(payload, { onConflict: 'project_id,session_id' });\n      if (error) { toast.error('提交失败，请重试'); return; }\n      setAudienceVoted(vote);\n      setExistingScore({ ...payload, id: existingScore?.id ?? '', judge: undefined, project: undefined });\n      toast.success(vote ? '投票成功！' : '已取消投票');\n    } finally {\n      setSubmitting(false);\n    }\n  };\n\n  // ── 加载中 ─────────────────────────────────────────────────────────\n  if (loading) {\n    return (\n      <ScoreLayout>\n        <div className=\"flex flex-col items-center justify-center flex-1 p-6\">\n          <div className=\"text-muted-foreground text-sm\">加载中…</div>\n        </div>\n      </ScoreLayout>\n    );\n  }\n\n  if (!project) {\n    return (\n      <ScoreLayout>\n        <div className=\"flex flex-col items-center justify-center flex-1 p-6 text-center\">\n          <p className=\"text-lg font-semibold text-foreground\">项目不存在</p>\n          <p className=\"text-sm text-muted-foreground mt-2\">二维码无效或项目已删除，请联系管理员</p>\n        </div>\n      </ScoreLayout>\n    );\n  }\n\n  // ── 评委投票成功页 ─────────────────────────────────────────────────\n  if (submitted && identity?.type === 'judge') {\n    return (\n      <ScoreLayout>\n        <div className=\"flex flex-col items-center justify-center flex-1 p-6 text-center gap-4\">\n          <CheckCircle2 className=\"w-16 h-16 text-primary\" />\n          <div>\n            <p className=\"text-lg font-semibold text-foreground\">投票已提交</p>\n            <p className=\"text-sm text-muted-foreground mt-1\">\n              {project.name} · 您投了{' '}\n              <span className=\"text-primary font-bold\">{selectedVotes} 票</span>\n            </p>\n          </div>\n          <div className=\"flex flex-col gap-3 w-full max-w-xs\">\n            <Button onClick={() => setSubmitted(false)} variant=\"outline\" className=\"w-full\">\n              修改票数\n            </Button>\n            <Button onClick={() => navigate(`/score/list${event ? `?tab=${event.type}` : ''}`)} className=\"w-full gap-2\">\n              <ClipboardList className=\"w-4 h-4\" />\n              查看全部项目\n            </Button>\n          </div>\n        </div>\n      </ScoreLayout>\n    );\n  }\n\n  return (\n    <ScoreLayout>\n      <div className=\"flex flex-col flex-1 p-4 gap-4 max-w-md mx-auto w-full\">\n        {/* 项目信息卡 */}\n        <div className=\"bg-card border border-border rounded-sm p-4 shadow-card\">\n          <div className=\"flex items-start gap-3\">\n            <div className=\"min-w-0 flex-1\">\n              <p className=\"text-xs text-muted-foreground mb-1\">当前投票项目</p>\n              <div className=\"flex items-start gap-2\">\n                <p className=\"text-lg font-bold text-foreground leading-snug flex-1 min-w-0\">\n                  {project.name}\n                </p>\n                {event && (\n                  <Badge variant={event.type === 'team' ? 'default' : 'secondary'} className=\"shrink-0 mt-0.5\">\n                    {EVENT_TYPE_LABEL[event.type]}\n                  </Badge>\n                )}\n              </div>\n              <p className=\"text-sm text-muted-foreground mt-0.5\">编号：{project.number}</p>\n            </div>\n          </div>\n          {event && <p className=\"text-xs text-muted-foreground mt-2\">{event.name}</p>}\n        </div>\n\n        {/* 步骤：身份选择 */}\n        {step === 'select' && (\n          <div className=\"flex flex-col gap-4\">\n            <p className=\"text-base font-semibold text-foreground\">请选择您的身份</p>\n            <button\n              type=\"button\"\n              onClick={() => setStep(passwordRequired ? 'password' : 'judge_name')}\n              className=\"flex items-center justify-between p-4 bg-card border-2 border-primary rounded-sm text-left active:scale-[0.98] transition-transform\"\n            >\n              <div>\n                <p className=\"text-sm font-semibold text-foreground\">评委</p>\n                <p className=\"text-xs text-muted-foreground mt-0.5\">\n                  {passwordRequired ? '需要密码验证，支持多设备同步投票' : '输入姓名确认身份，支持多设备同步投票'}\n                </p>\n              </div>\n              <ArrowRight className=\"w-5 h-5 text-primary shrink-0\" />\n            </button>\n            <button\n              type=\"button\"\n              onClick={handleAudienceSelect}\n              className=\"flex items-center justify-between p-4 bg-card border border-border rounded-sm text-left active:scale-[0.98] transition-transform\"\n            >\n              <div>\n                <p className=\"text-sm font-semibold text-foreground\">观众</p>\n                <p className=\"text-xs text-muted-foreground mt-0.5\">无需认证，可投 1 票或不投</p>\n              </div>\n              <ArrowRight className=\"w-5 h-5 text-muted-foreground shrink-0\" />\n            </button>\n          </div>\n        )}\n\n        {/* 步骤：评委密码 */}\n        {step === 'password' && (\n          <div className=\"flex flex-col gap-4\">\n            <div>\n              <p className=\"text-base font-semibold text-foreground\">评委密码验证</p>\n              <p className=\"text-xs text-muted-foreground mt-1\">请输入评委专用密码</p>\n            </div>\n            <Form {...passwordForm}>\n              <form onSubmit={passwordForm.handleSubmit(handlePasswordSubmit)} className=\"space-y-4\">\n                <FormField\n                  control={passwordForm.control}\n                  name=\"password\"\n                  render={({ field }) => (\n                    <FormItem>\n                      <FormLabel>评委密码</FormLabel>\n                      <FormControl>\n                        <Input type=\"password\" placeholder=\"请输入评委密码\" autoFocus {...field} />\n                      </FormControl>\n                      <FormMessage />\n                    </FormItem>\n                  )}\n                />\n                <div className=\"flex gap-2\">\n                  <Button type=\"button\" variant=\"outline\" onClick={() => { setStep('select'); passwordForm.reset(); }} className=\"flex-1\">\n                    返回\n                  </Button>\n                  <Button type=\"submit\" className=\"flex-1\">验证</Button>\n                </div>\n              </form>\n            </Form>\n          </div>\n        )}\n\n        {/* 步骤：评委姓名 */}\n        {step === 'judge_name' && (\n          <div className=\"flex flex-col gap-4\">\n            <div>\n              <p className=\"text-base font-semibold text-foreground\">评委身份确认</p>\n              <p className=\"text-xs text-muted-foreground mt-1\">请输入您在系统中注册的姓名</p>\n            </div>\n            <Form {...judgeNameForm}>\n              <form onSubmit={judgeNameForm.handleSubmit(handleJudgeNameSubmit)} className=\"space-y-4\">\n                <FormField\n                  control={judgeNameForm.control}\n                  name=\"judgeName\"\n                  render={({ field }) => (\n                    <FormItem>\n                      <FormLabel>您的姓名</FormLabel>\n                      <FormControl>\n                        <Input placeholder=\"请输入姓名\" autoFocus {...field} />\n                      </FormControl>\n                      <FormMessage />\n                    </FormItem>\n                  )}\n                />\n                <div className=\"flex gap-2\">\n                  <Button type=\"button\" variant=\"outline\" onClick={() => { setStep(passwordRequired ? 'password' : 'select'); judgeNameForm.reset(); }} className=\"flex-1\">\n                    返回\n                  </Button>\n                  <Button type=\"submit\" className=\"flex-1\">确认</Button>\n                </div>\n              </form>\n            </Form>\n          </div>\n        )}\n\n        {/* 步骤：投票 */}\n        {step === 'vote' && identity && (\n          <div className=\"flex flex-col gap-4\">\n            {/* 身份标识 */}\n            <div className=\"flex items-center bg-accent border border-border rounded-sm px-3 py-2\">\n              <div className=\"text-xs\">\n                <span className=\"text-muted-foreground\">当前身份：</span>\n                <span className=\"font-semibold text-foreground ml-1\">\n                  {identity.type === 'judge' ? `评委 · ${identity.judgeName}` : '观众'}\n                </span>\n              </div>\n            </div>\n\n            {/* 投票截止提示 */}\n            {scoringClosed && (\n              <div className=\"flex items-center gap-2 bg-destructive/10 border border-destructive/30 rounded-sm px-3 py-3 text-sm text-destructive\">\n                <StopCircle className=\"w-4 h-4 shrink-0\" />\n                <span>投票已截止，无法提交或修改</span>\n              </div>\n            )}\n\n            {/* ─── 评委投票区域 ─────────────────────────────────── */}\n            {identity.type === 'judge' && (\n              <>\n                {/* 投票说明 */}\n                <div className=\"bg-card border border-border rounded-sm px-4 py-3 space-y-2\">\n                  <div className=\"flex items-center gap-1.5 text-xs font-semibold text-foreground\">\n                    <Info className=\"w-3.5 h-3.5 text-primary shrink-0\" />\n                    投票说明\n                  </div>\n                  <p className=\"text-xs text-muted-foreground\">\n                    结合以下维度综合评判，1 票最低，{judgeMaxVotes} 票最高\n                  </p>\n                  <div className=\"grid grid-cols-2 gap-x-4 gap-y-1.5 mt-1\">\n                    {[\n                      { label: '业务适配度', desc: '方案与实际业务场景的契合程度' },\n                      { label: 'AI应用实操性', desc: '技术落地的可行性与成熟度' },\n                      { label: '效率提升价值', desc: '对工作效率的实际提升效果' },\n                      { label: '演示表达流畅度', desc: '讲解清晰度与现场表达能力' },\n                    ].map((item) => (\n                      <div key={item.label}>\n                        <p className=\"text-xs font-medium text-foreground\">{item.label}</p>\n                        <p className=\"text-xs text-muted-foreground leading-tight\">{item.desc}</p>\n                      </div>\n                    ))}\n                  </div>\n                </div>\n\n                {existingScore && (\n                  <div className=\"bg-muted/50 border border-border rounded-sm px-3 py-2 text-xs text-muted-foreground\">\n                    您已投票：<span className=\"font-semibold text-foreground\">{existingScore.score} 票</span>，当前为修改模式\n                  </div>\n                )}\n\n                {/* 1~maxVotes 票数选择（动态，不含 0） */}\n                <div className=\"bg-card border border-border rounded-sm p-4 space-y-3\">\n                  <p className=\"text-sm font-medium text-foreground\">\n                    选择票数\n                    {selectedVotes >= 1 && (\n                      <span className=\"ml-2 text-primary font-bold text-lg font-mono\">{selectedVotes}</span>\n                    )}\n                  </p>\n                  <div className=\"grid grid-cols-5 gap-2\">\n                    {Array.from({ length: judgeMaxVotes }, (_, i) => i + 1).map((v) => (\n                      <button\n                        key={v}\n                        type=\"button\"\n                        disabled={scoringClosed}\n                        onClick={() => setSelectedVotes(v)}\n                        className={`h-11 rounded-sm text-sm font-bold font-mono border-2 transition-all active:scale-[0.96] disabled:opacity-40 disabled:cursor-not-allowed\n                          ${selectedVotes === v\n                            ? 'border-primary bg-primary text-primary-foreground'\n                            : 'border-border bg-background text-foreground hover:border-primary/50'\n                          }`}\n                      >\n                        {v}\n                      </button>\n                    ))}\n                  </div>\n                  <div className=\"flex justify-between text-xs text-muted-foreground px-0.5\">\n                    <span>← 较少推荐</span>\n                    <span>强烈推荐 →</span>\n                  </div>\n                </div>\n\n                <Button\n                  onClick={handleJudgeVoteSubmit}\n                  disabled={submitting || scoringClosed || selectedVotes < 1}\n                  className=\"w-full h-12 text-base font-semibold\"\n                >\n                  {submitting ? '提交中…' : existingScore ? '确认修改' : '提交投票'}\n                </Button>\n              </>\n            )}\n\n            {/* ─── 观众投票区域 ─────────────────────────────────── */}\n            {identity.type === 'audience' && (\n              <div className=\"flex flex-col gap-4\">\n                <div className=\"bg-card border border-border rounded-sm px-4 py-3\">\n                  <div className=\"flex items-center gap-1.5 text-xs font-semibold text-foreground mb-1\">\n                    <Info className=\"w-3.5 h-3.5 text-primary shrink-0\" />\n                    投票说明\n                  </div>\n                  <p className=\"text-xs text-muted-foreground\">每位观众可对本项目投 1 票，可随时取消。</p>\n                </div>\n\n                {/* 当前状态 */}\n                <div className={`rounded-sm border-2 p-6 flex flex-col items-center gap-3 transition-colors ${\n                  audienceVoted ? 'border-primary bg-primary/5' : 'border-border bg-card'\n                }`}>\n                  <div className={`w-16 h-16 rounded-full flex items-center justify-center ${\n                    audienceVoted ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'\n                  }`}>\n                    {audienceVoted\n                      ? <ThumbsUp className=\"w-8 h-8\" />\n                      : <ThumbsDown className=\"w-8 h-8\" />\n                    }\n                  </div>\n                  <p className={`text-base font-semibold ${audienceVoted ? 'text-primary' : 'text-muted-foreground'}`}>\n                    {audienceVoted ? '已投票' : '未投票'}\n                  </p>\n                </div>\n\n                <div className=\"flex gap-3\">\n                  <Button\n                    className=\"flex-1 h-12 gap-2\"\n                    disabled={submitting || scoringClosed || audienceVoted === true}\n                    onClick={() => handleAudienceVoteSubmit(true)}\n                  >\n                    <ThumbsUp className=\"w-4 h-4\" />\n                    投票支持\n                  </Button>\n                  <Button\n                    variant=\"outline\"\n                    className=\"flex-1 h-12 gap-2\"\n                    disabled={submitting || scoringClosed || !audienceVoted}\n                    onClick={() => handleAudienceVoteSubmit(false)}\n                  >\n                    <ThumbsDown className=\"w-4 h-4\" />\n                    取消投票\n                  </Button>\n                </div>\n              </div>\n            )}\n\n            <Button\n              variant=\"ghost\"\n              size=\"sm\"\n              className=\"gap-2 text-muted-foreground hover:text-foreground\"\n              onClick={() => navigate(`/score/list${event ? `?tab=${event.type}` : ''}`)}\n            >\n              <ClipboardList className=\"w-4 h-4\" />\n              查看全部项目\n            </Button>\n          </div>\n        )}\n      </div>\n    </ScoreLayout>\n  );\n}\n\n","size":25699}}
+import { useState, useEffect, useCallback } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import ScoreLayout from '@/components/layouts/ScoreLayout';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from '@/components/ui/form';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { supabase } from '@/db/supabase';
+import { toast } from 'sonner';
+import type { Project, ScoringEvent, Judge, Score, ScorerIdentity } from '@/types/index';
+import { EVENT_TYPE_LABEL } from '@/types/index';
+import { ArrowRight, CheckCircle2, ClipboardList, Info, StopCircle, ThumbsUp, ThumbsDown } from 'lucide-react';
+
+// 生成 sessionId
+function getOrCreateSessionId(): string {
+  const key = 'score_session_id';
+  let id = localStorage.getItem(key);
+  if (!id) {
+    id = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+    localStorage.setItem(key, id);
+  }
+  return id;
+}
+
+// 持久化身份信息
+function getScorerIdentity(): ScorerIdentity | null {
+  try {
+    const raw = localStorage.getItem('scorer_identity');
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
+function setScorerIdentity(identity: ScorerIdentity) {
+  localStorage.setItem('scorer_identity', JSON.stringify(identity));
+}
+
+// ─── 身份步骤表单 ───────────────────────────────────────────────────
+const passwordSchema = z.object({
+  password: z.string().min(1, '请输入密码'),
+});
+type PasswordValues = z.infer<typeof passwordSchema>;
+
+const judgeNameSchema = z.object({
+  judgeName: z.string().min(1, '请输入您的姓名'),
+});
+type JudgeNameValues = z.infer<typeof judgeNameSchema>;
+
+// ─── 评委投票表单（1~max_votes 整数票） ─────────────────────────────
+const judgeVoteSchema = z.object({
+  votes: z.number({ invalid_type_error: '请选择票数' })
+    .int('必须为整数')
+    .min(1, '最少 1 票'),
+});
+type JudgeVoteValues = z.infer<typeof judgeVoteSchema>;
+
+export default function ScorePage() {
+  const { projectId } = useParams<{ projectId: string }>();
+  const navigate = useNavigate();
+
+  const [project, setProject] = useState<Project | null>(null);
+  const [event, setEvent] = useState<ScoringEvent | null>(null);
+  const [identity, setIdentity] = useState<ScorerIdentity | null>(getScorerIdentity());
+  const [existingScore, setExistingScore] = useState<Score | null>(null);
+  const [judgeMaxVotes, setJudgeMaxVotes] = useState<number>(5); // 当前评委票数上限
+  const [passwordRequired, setPasswordRequired] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [scoringClosed, setScoringClosed] = useState(false);
+
+  // 观众投票状态：null=未加载, true=已投, false=未投
+  const [audienceVoted, setAudienceVoted] = useState<boolean | null>(null);
+  // 评委当前选中票数（-1 = 未选）
+  const [selectedVotes, setSelectedVotes] = useState<number>(-1);
+
+  const [step, setStep] = useState<'select' | 'password' | 'judge_name' | 'vote'>(() => {
+    const existing = getScorerIdentity();
+    return existing ? 'vote' : 'select';
+  });
+
+  const passwordForm = useForm<PasswordValues>({
+    resolver: zodResolver(passwordSchema),
+    defaultValues: { password: '' },
+  });
+
+  const judgeNameForm = useForm<JudgeNameValues>({
+    resolver: zodResolver(judgeNameSchema),
+    defaultValues: { judgeName: '' },
+  });
+
+  const judgeVoteForm = useForm<JudgeVoteValues>({
+    resolver: zodResolver(judgeVoteSchema),
+  });
+
+  const sessionId = getOrCreateSessionId();
+
+  const loadProjectData = useCallback(async () => {
+    if (!projectId) { setLoading(false); return; }
+    const [projRes, statusRes, pwdRes] = await Promise.all([
+      supabase.from('projects').select('*').eq('id', projectId).maybeSingle(),
+      supabase.from('settings').select('value').eq('key', 'scoring_status').maybeSingle(),
+      supabase.from('settings').select('value').eq('key', 'judge_password').maybeSingle(),
+    ]);
+    if (!projRes.data) { setLoading(false); return; }
+    setProject(projRes.data);
+    setScoringClosed(statusRes.data?.value === 'closed');
+
+    const hasPwd = (pwdRes.data?.value ?? '').trim().length > 0;
+    setPasswordRequired(hasPwd);
+
+    const { data: ev } = await supabase
+      .from('events').select('*').eq('id', projRes.data.event_id).maybeSingle();
+    setEvent(ev);
+
+    // 若当前是评委身份，加载该评委的 max_votes
+    const currentIdentity = getScorerIdentity();
+    if (currentIdentity?.type === 'judge' && currentIdentity.judgeId) {
+      const { data: judgeData } = await supabase
+        .from('judges').select('max_votes').eq('id', currentIdentity.judgeId).maybeSingle();
+      setJudgeMaxVotes(judgeData?.max_votes ?? 5);
+    }
+
+    setLoading(false);
+  }, [projectId]);
+
+  const loadExistingVote = useCallback(async () => {
+    if (!projectId) return;
+    const currentIdentity = getScorerIdentity();
+    if (currentIdentity?.type === 'judge' && currentIdentity.judgeId) {
+      // 评委：按 judge_id 查询，跨设备同步
+      const { data } = await supabase
+        .from('scores').select('*')
+        .eq('project_id', projectId)
+        .eq('judge_id', currentIdentity.judgeId)
+        .eq('scorer_type', 'judge')
+        .maybeSingle();
+      if (data) {
+        setExistingScore(data);
+        setSelectedVotes(data.score);
+        judgeVoteForm.setValue('votes', data.score);
+      } else {
+        setExistingScore(null);
+      }
+    } else if (sessionId) {
+      // 观众：按 session_id 查询，绑定设备
+      const { data } = await supabase
+        .from('scores').select('*')
+        .eq('project_id', projectId)
+        .eq('session_id', sessionId)
+        .eq('scorer_type', 'audience')
+        .maybeSingle();
+      if (data) {
+        setExistingScore(data);
+        setAudienceVoted(data.score === 1);
+      } else {
+        setExistingScore(null);
+        setAudienceVoted(false);
+      }
+    }
+  }, [projectId, sessionId, judgeVoteForm]);
+
+  useEffect(() => { loadProjectData(); }, [loadProjectData]);
+
+  useEffect(() => {
+    if (step === 'vote') loadExistingVote();
+  }, [step, loadExistingVote]);
+
+  // 密码验证
+  const handlePasswordSubmit = async (values: PasswordValues) => {
+    const { data } = await supabase.from('settings').select('value')
+      .eq('key', 'judge_password').maybeSingle();
+    if (data?.value !== values.password) {
+      passwordForm.setError('password', { message: '密码错误，请重试' });
+      return;
+    }
+    setStep('judge_name');
+  };
+
+  // 评委姓名确认
+  const handleJudgeNameSubmit = async (values: JudgeNameValues) => {
+    const { data: judge } = await supabase.from('judges').select('*')
+      .eq('name', values.judgeName).maybeSingle();
+    if (!judge) {
+      judgeNameForm.setError('judgeName', { message: '该姓名未注册为评委，请联系管理员添加' });
+      return;
+    }
+    const newIdentity: ScorerIdentity = { type: 'judge', judgeId: judge.id, judgeName: judge.name, sessionId };
+    setScorerIdentity(newIdentity);
+    setIdentity(newIdentity);
+    setStep('vote');
+  };
+
+  // 观众直接进入
+  const handleAudienceSelect = async () => {
+    const newIdentity: ScorerIdentity = { type: 'audience', sessionId };
+    setScorerIdentity(newIdentity);
+    setIdentity(newIdentity);
+    setStep('vote');
+  };
+
+  // 评委提交票数（按 judge_id upsert，跨设备同步）
+  // session_id 固定为 judge_{judgeId}，与设备 session 完全隔离，
+  // 避免与同设备的观众记录在 (project_id, session_id) 唯一索引上产生冲突
+  const handleJudgeVoteSubmit = async () => {
+    if (!projectId || !identity || identity.type !== 'judge') return;
+    if (scoringClosed) { toast.error('投票已截止，无法提交'); return; }
+    if (selectedVotes < 1) { toast.error('请先选择投票票数'); return; }
+    setSubmitting(true);
+    try {
+      const payload = {
+        project_id: projectId,
+        scorer_type: 'judge' as const,
+        judge_id: identity.judgeId ?? null,
+        session_id: `judge_${identity.judgeId}`, // 固定值，与设备 session 无关
+        score: selectedVotes,
+        submitted_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+      const { error } = await supabase.from('scores')
+        .upsert(payload, { onConflict: 'project_id,judge_id' });
+      if (error) { toast.error('提交失败，请重试'); return; }
+      toast.success(existingScore ? '票数已更新！' : '投票成功！');
+      setSubmitted(true);
+      await loadExistingVote();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  // 观众投票/取消（upsert 覆盖）
+  const handleAudienceVoteSubmit = async (vote: boolean) => {
+    if (!projectId || !identity || identity.type !== 'audience') return;
+    if (scoringClosed) { toast.error('投票已截止，无法提交'); return; }
+    setSubmitting(true);
+    try {
+      const payload = {
+        project_id: projectId,
+        scorer_type: 'audience' as const,
+        judge_id: null,
+        session_id: sessionId,
+        score: vote ? 1 : 0,
+        submitted_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+      const { error } = await supabase.from('scores')
+        .upsert(payload, { onConflict: 'project_id,session_id' });
+      if (error) { toast.error('提交失败，请重试'); return; }
+      setAudienceVoted(vote);
+      setExistingScore({ ...payload, id: existingScore?.id ?? '', judge: undefined, project: undefined });
+      toast.success(vote ? '投票成功！' : '已取消投票');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  // ── 加载中 ─────────────────────────────────────────────────────────
+  if (loading) {
+    return (
+      <ScoreLayout>
+        <div className="flex flex-col items-center justify-center flex-1 p-6">
+          <div className="text-muted-foreground text-sm">加载中…</div>
+        </div>
+      </ScoreLayout>
+    );
+  }
+
+  if (!project) {
+    return (
+      <ScoreLayout>
+        <div className="flex flex-col items-center justify-center flex-1 p-6 text-center">
+          <p className="text-lg font-semibold text-foreground">项目不存在</p>
+          <p className="text-sm text-muted-foreground mt-2">二维码无效或项目已删除，请联系管理员</p>
+        </div>
+      </ScoreLayout>
+    );
+  }
+
+  // ── 评委投票成功页 ─────────────────────────────────────────────────
+  if (submitted && identity?.type === 'judge') {
+    return (
+      <ScoreLayout>
+        <div className="flex flex-col items-center justify-center flex-1 p-6 text-center gap-4">
+          <CheckCircle2 className="w-16 h-16 text-primary" />
+          <div>
+            <p className="text-lg font-semibold text-foreground">投票已提交</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              {project.name} · 您投了{' '}
+              <span className="text-primary font-bold">{selectedVotes} 票</span>
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 w-full max-w-xs">
+            <Button onClick={() => setSubmitted(false)} variant="outline" className="w-full">
+              修改票数
+            </Button>
+            <Button onClick={() => navigate(`/score/list${event ? `?tab=${event.type}` : ''}`)} className="w-full gap-2">
+              <ClipboardList className="w-4 h-4" />
+              查看全部项目
+            </Button>
+          </div>
+        </div>
+      </ScoreLayout>
+    );
+  }
+
+  return (
+    <ScoreLayout>
+      <div className="flex flex-col flex-1 p-4 gap-4 max-w-md mx-auto w-full">
+        {/* 项目信息卡 */}
+        <div className="bg-card border border-border rounded-sm p-4 shadow-card">
+          <div className="flex items-start gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-xs text-muted-foreground mb-1">当前投票项目</p>
+              <div className="flex items-start gap-2">
+                <p className="text-lg font-bold text-foreground leading-snug flex-1 min-w-0">
+                  {project.name}
+                </p>
+                {event && (
+                  <Badge variant={event.type === 'team' ? 'default' : 'secondary'} className="shrink-0 mt-0.5">
+                    {EVENT_TYPE_LABEL[event.type]}
+                  </Badge>
+                )}
+              </div>
+              <p className="text-sm text-muted-foreground mt-0.5">编号：{project.number}</p>
+            </div>
+          </div>
+          {event && <p className="text-xs text-muted-foreground mt-2">{event.name}</p>}
+        </div>
+
+        {/* 步骤：身份选择 */}
+        {step === 'select' && (
+          <div className="flex flex-col gap-4">
+            <p className="text-base font-semibold text-foreground">请选择您的身份</p>
+            <button
+              type="button"
+              onClick={() => setStep(passwordRequired ? 'password' : 'judge_name')}
+              className="flex items-center justify-between p-4 bg-card border-2 border-primary rounded-sm text-left active:scale-[0.98] transition-transform"
+            >
+              <div>
+                <p className="text-sm font-semibold text-foreground">评委</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {passwordRequired ? '需要密码验证，支持多设备同步投票' : '输入姓名确认身份，支持多设备同步投票'}
+                </p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-primary shrink-0" />
+            </button>
+            <button
+              type="button"
+              onClick={handleAudienceSelect}
+              className="flex items-center justify-between p-4 bg-card border border-border rounded-sm text-left active:scale-[0.98] transition-transform"
+            >
+              <div>
+                <p className="text-sm font-semibold text-foreground">观众</p>
+                <p className="text-xs text-muted-foreground mt-0.5">无需认证，可投 1 票或不投</p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-muted-foreground shrink-0" />
+            </button>
+          </div>
+        )}
+
+        {/* 步骤：评委密码 */}
+        {step === 'password' && (
+          <div className="flex flex-col gap-4">
+            <div>
+              <p className="text-base font-semibold text-foreground">评委密码验证</p>
+              <p className="text-xs text-muted-foreground mt-1">请输入评委专用密码</p>
+            </div>
+            <Form {...passwordForm}>
+              <form onSubmit={passwordForm.handleSubmit(handlePasswordSubmit)} className="space-y-4">
+                <FormField
+                  control={passwordForm.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>评委密码</FormLabel>
+                      <FormControl>
+                        <Input type="password" placeholder="请输入评委密码" autoFocus {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <div className="flex gap-2">
+                  <Button type="button" variant="outline" onClick={() => { setStep('select'); passwordForm.reset(); }} className="flex-1">
+                    返回
+                  </Button>
+                  <Button type="submit" className="flex-1">验证</Button>
+                </div>
+              </form>
+            </Form>
+          </div>
+        )}
+
+        {/* 步骤：评委姓名 */}
+        {step === 'judge_name' && (
+          <div className="flex flex-col gap-4">
+            <div>
+              <p className="text-base font-semibold text-foreground">评委身份确认</p>
+              <p className="text-xs text-muted-foreground mt-1">请输入您在系统中注册的姓名</p>
+            </div>
+            <Form {...judgeNameForm}>
+              <form onSubmit={judgeNameForm.handleSubmit(handleJudgeNameSubmit)} className="space-y-4">
+                <FormField
+                  control={judgeNameForm.control}
+                  name="judgeName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>您的姓名</FormLabel>
+                      <FormControl>
+                        <Input placeholder="请输入姓名" autoFocus {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <div className="flex gap-2">
+                  <Button type="button" variant="outline" onClick={() => { setStep(passwordRequired ? 'password' : 'select'); judgeNameForm.reset(); }} className="flex-1">
+                    返回
+                  </Button>
+                  <Button type="submit" className="flex-1">确认</Button>
+                </div>
+              </form>
+            </Form>
+          </div>
+        )}
+
+        {/* 步骤：投票 */}
+        {step === 'vote' && identity && (
+          <div className="flex flex-col gap-4">
+            {/* 身份标识 */}
+            <div className="flex items-center bg-accent border border-border rounded-sm px-3 py-2">
+              <div className="text-xs">
+                <span className="text-muted-foreground">当前身份：</span>
+                <span className="font-semibold text-foreground ml-1">
+                  {identity.type === 'judge' ? `评委 · ${identity.judgeName}` : '观众'}
+                </span>
+              </div>
+            </div>
+
+            {/* 投票截止提示 */}
+            {scoringClosed && (
+              <div className="flex items-center gap-2 bg-destructive/10 border border-destructive/30 rounded-sm px-3 py-3 text-sm text-destructive">
+                <StopCircle className="w-4 h-4 shrink-0" />
+                <span>投票已截止，无法提交或修改</span>
+              </div>
+            )}
+
+            {/* ─── 评委投票区域 ─────────────────────────────────── */}
+            {identity.type === 'judge' && (
+              <>
+                {/* 投票说明 */}
+                <div className="bg-card border border-border rounded-sm px-4 py-3 space-y-2">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+                    <Info className="w-3.5 h-3.5 text-primary shrink-0" />
+                    投票说明
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    结合以下维度综合评判，1 票最低，{judgeMaxVotes} 票最高
+                  </p>
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-1">
+                    {[
+                      { label: '业务适配度', desc: '方案与实际业务场景的契合程度' },
+                      { label: 'AI应用实操性', desc: '技术落地的可行性与成熟度' },
+                      { label: '效率提升价值', desc: '对工作效率的实际提升效果' },
+                      { label: '演示表达流畅度', desc: '讲解清晰度与现场表达能力' },
+                    ].map((item) => (
+                      <div key={item.label}>
+                        <p className="text-xs font-medium text-foreground">{item.label}</p>
+                        <p className="text-xs text-muted-foreground leading-tight">{item.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {existingScore && (
+                  <div className="bg-muted/50 border border-border rounded-sm px-3 py-2 text-xs text-muted-foreground">
+                    您已投票：<span className="font-semibold text-foreground">{existingScore.score} 票</span>，当前为修改模式
+                  </div>
+                )}
+
+                {/* 1~maxVotes 票数选择（动态，不含 0） */}
+                <div className="bg-card border border-border rounded-sm p-4 space-y-3">
+                  <p className="text-sm font-medium text-foreground">
+                    选择票数
+                    {selectedVotes >= 1 && (
+                      <span className="ml-2 text-primary font-bold text-lg font-mono">{selectedVotes}</span>
+                    )}
+                  </p>
+                  <div className="grid grid-cols-5 gap-2">
+                    {Array.from({ length: judgeMaxVotes }, (_, i) => i + 1).map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        disabled={scoringClosed}
+                        onClick={() => setSelectedVotes(v)}
+                        className={`h-11 rounded-sm text-sm font-bold font-mono border-2 transition-all active:scale-[0.96] disabled:opacity-40 disabled:cursor-not-allowed
+                          ${selectedVotes === v
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'border-border bg-background text-foreground hover:border-primary/50'
+                          }`}
+                      >
+                        {v}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex justify-between text-xs text-muted-foreground px-0.5">
+                    <span>← 较少推荐</span>
+                    <span>强烈推荐 →</span>
+                  </div>
+                </div>
+
+                <Button
+                  onClick={handleJudgeVoteSubmit}
+                  disabled={submitting || scoringClosed || selectedVotes < 1}
+                  className="w-full h-12 text-base font-semibold"
+                >
+                  {submitting ? '提交中…' : existingScore ? '确认修改' : '提交投票'}
+                </Button>
+              </>
+            )}
+
+            {/* ─── 观众投票区域 ─────────────────────────────────── */}
+            {identity.type === 'audience' && (
+              <div className="flex flex-col gap-4">
+                <div className="bg-card border border-border rounded-sm px-4 py-3">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground mb-1">
+                    <Info className="w-3.5 h-3.5 text-primary shrink-0" />
+                    投票说明
+                  </div>
+                  <p className="text-xs text-muted-foreground">每位观众可对本项目投 1 票，可随时取消。</p>
+                </div>
+
+                {/* 当前状态 */}
+                <div className={`rounded-sm border-2 p-6 flex flex-col items-center gap-3 transition-colors ${
+                  audienceVoted ? 'border-primary bg-primary/5' : 'border-border bg-card'
+                }`}>
+                  <div className={`w-16 h-16 rounded-full flex items-center justify-center ${
+                    audienceVoted ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
+                  }`}>
+                    {audienceVoted
+                      ? <ThumbsUp className="w-8 h-8" />
+                      : <ThumbsDown className="w-8 h-8" />
+                    }
+                  </div>
+                  <p className={`text-base font-semibold ${audienceVoted ? 'text-primary' : 'text-muted-foreground'}`}>
+                    {audienceVoted ? '已投票' : '未投票'}
+                  </p>
+                </div>
+
+                <div className="flex gap-3">
+                  <Button
+                    className="flex-1 h-12 gap-2"
+                    disabled={submitting || scoringClosed || audienceVoted === true}
+                    onClick={() => handleAudienceVoteSubmit(true)}
+                  >
+                    <ThumbsUp className="w-4 h-4" />
+                    投票支持
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="flex-1 h-12 gap-2"
+                    disabled={submitting || scoringClosed || !audienceVoted}
+                    onClick={() => handleAudienceVoteSubmit(false)}
+                  >
+                    <ThumbsDown className="w-4 h-4" />
+                    取消投票
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            <Button
+              variant="ghost"
+              size="sm"
+              className="gap-2 text-muted-foreground hover:text-foreground"
+              onClick={() => navigate(`/score/list${event ? `?tab=${event.type}` : ''}`)}
+            >
+              <ClipboardList className="w-4 h-4" />
+              查看全部项目
+            </Button>
+          </div>
+        )}
+      </div>
+    </ScoreLayout>
+  );
+}

@@ -1,1 +1,16 @@
-{"msg":"","status":0,"trace":"342ee7c10815a81048571ae9623b494f","data":{"content":"/**\n * Sample Page\n */\n\nimport PageMeta from \"../components/common/PageMeta\";\n\nexport default function SamplePage() {\n  return (\n    <>\n      <PageMeta title=\"Home\" description=\"Home Page Introduction\" />\n      <div>\n        <h3>This is a sample page</h3>\n      </div>\n    </>\n  );\n}\n","size":284}}
+/**
+ * Sample Page
+ */
+
+import PageMeta from "../components/common/PageMeta";
+
+export default function SamplePage() {
+  return (
+    <>
+      <PageMeta title="Home" description="Home Page Introduction" />
+      <div>
+        <h3>This is a sample page</h3>
+      </div>
+    </>
+  );
+}

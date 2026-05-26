@@ -1,1 +1,8 @@
-{"msg":"","status":0,"trace":"c3f75215798b4e44570cd9c697fec117","data":{"content":"\n            import { createClient } from \"@supabase/supabase-js\";\n\n            const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;\n            const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;\n\n            export const supabase = createClient(supabaseUrl, supabaseAnonKey);\n            ","size":304}}
+
+            import { createClient } from "@supabase/supabase-js";
+
+            const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+            const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+            export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+            

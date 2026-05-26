@@ -1,1 +1,17 @@
-{"msg":"","status":0,"trace":"8c0013457944e7145a0053a881f2c902","data":{"content":"import { useNavigate } from \"react-router-dom\";\n\nconst useGoBack = () => {\n  const navigate = useNavigate();\n\n  const goBack = () => {\n    if (window.history.state && window.history.state.idx > 0) {\n      navigate(-1); // Go back to the previous page\n    } else {\n      navigate(\"/\"); // Redirect to home if no history exists\n    }\n  };\n\n  return goBack;\n};\n\nexport default useGoBack;\n","size":385}}
+import { useNavigate } from "react-router-dom";
+
+const useGoBack = () => {
+  const navigate = useNavigate();
+
+  const goBack = () => {
+    if (window.history.state && window.history.state.idx > 0) {
+      navigate(-1); // Go back to the previous page
+    } else {
+      navigate("/"); // Redirect to home if no history exists
+    }
+  };
+
+  return goBack;
+};
+
+export default useGoBack;

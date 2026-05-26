@@ -1,1 +1,69 @@
-{"msg":"","status":0,"trace":"aa8fd62983beb868bd2fbf84f6024982","data":{"content":"\n-- 赛事表\nCREATE TABLE events (\n  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  name text NOT NULL,\n  type text NOT NULL CHECK (type IN ('team', 'individual')),\n  created_at timestamptz NOT NULL DEFAULT now()\n);\n\n-- 项目表\nCREATE TABLE projects (\n  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  event_id uuid NOT NULL REFERENCES events(id) ON DELETE CASCADE,\n  name text NOT NULL,\n  number text NOT NULL,\n  created_at timestamptz NOT NULL DEFAULT now()\n);\n\n-- 评委表\nCREATE TABLE judges (\n  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  name text NOT NULL UNIQUE,\n  weight numeric NOT NULL DEFAULT 1 CHECK (weight > 0),\n  created_at timestamptz NOT NULL DEFAULT now()\n);\n\n-- 评分表\nCREATE TABLE scores (\n  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  project_id uuid NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n  scorer_type text NOT NULL CHECK (scorer_type IN ('judge', 'audience')),\n  judge_id uuid REFERENCES judges(id) ON DELETE SET NULL,\n  session_id text NOT NULL,\n  score numeric NOT NULL CHECK (score >= 0 AND score <= 100),\n  submitted_at timestamptz NOT NULL DEFAULT now(),\n  updated_at timestamptz NOT NULL DEFAULT now(),\n  UNIQUE(project_id, session_id)\n);\n\n-- 系统设置表\nCREATE TABLE settings (\n  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  key text NOT NULL UNIQUE,\n  value text NOT NULL,\n  updated_at timestamptz NOT NULL DEFAULT now()\n);\n\n-- 插入默认设置\nINSERT INTO settings (key, value) VALUES\n  ('judge_password', 'judge2024'),\n  ('audience_weight', '1');\n\n-- 开启Realtime\nALTER PUBLICATION supabase_realtime ADD TABLE scores;\nALTER PUBLICATION supabase_realtime ADD TABLE judges;\nALTER PUBLICATION supabase_realtime ADD TABLE settings;\n\n-- RLS策略（无需登录，全部公开）\nALTER TABLE events ENABLE ROW LEVEL SECURITY;\nALTER TABLE projects ENABLE ROW LEVEL SECURITY;\nALTER TABLE judges ENABLE ROW LEVEL SECURITY;\nALTER TABLE scores ENABLE ROW LEVEL SECURITY;\nALTER TABLE settings ENABLE ROW LEVEL SECURITY;\n\nCREATE POLICY \"allow_all_events\" ON events FOR ALL TO anon USING (true) WITH CHECK (true);\nCREATE POLICY \"allow_all_projects\" ON projects FOR ALL TO anon USING (true) WITH CHECK (true);\nCREATE POLICY \"allow_all_judges\" ON judges FOR ALL TO anon USING (true) WITH CHECK (true);\nCREATE POLICY \"allow_all_scores\" ON scores FOR ALL TO anon USING (true) WITH CHECK (true);\nCREATE POLICY \"allow_all_settings\" ON settings FOR ALL TO anon USING (true) WITH CHECK (true);\n","size":2453}}
+
+-- 赛事表
+CREATE TABLE events (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL,
+  type text NOT NULL CHECK (type IN ('team', 'individual')),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 项目表
+CREATE TABLE projects (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  event_id uuid NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+  name text NOT NULL,
+  number text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 评委表
+CREATE TABLE judges (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL UNIQUE,
+  weight numeric NOT NULL DEFAULT 1 CHECK (weight > 0),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 评分表
+CREATE TABLE scores (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id uuid NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  scorer_type text NOT NULL CHECK (scorer_type IN ('judge', 'audience')),
+  judge_id uuid REFERENCES judges(id) ON DELETE SET NULL,
+  session_id text NOT NULL,
+  score numeric NOT NULL CHECK (score >= 0 AND score <= 100),
+  submitted_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE(project_id, session_id)
+);
+
+-- 系统设置表
+CREATE TABLE settings (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  key text NOT NULL UNIQUE,
+  value text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 插入默认设置
+INSERT INTO settings (key, value) VALUES
+  ('judge_password', 'judge2024'),
+  ('audience_weight', '1');
+
+-- 开启Realtime
+ALTER PUBLICATION supabase_realtime ADD TABLE scores;
+ALTER PUBLICATION supabase_realtime ADD TABLE judges;
+ALTER PUBLICATION supabase_realtime ADD TABLE settings;
+
+-- RLS策略（无需登录，全部公开）
+ALTER TABLE events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE judges ENABLE ROW LEVEL SECURITY;
+ALTER TABLE scores ENABLE ROW LEVEL SECURITY;
+ALTER TABLE settings ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "allow_all_events" ON events FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_projects" ON projects FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_judges" ON judges FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_scores" ON scores FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_settings" ON settings FOR ALL TO anon USING (true) WITH CHECK (true);

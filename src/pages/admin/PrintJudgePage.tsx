@@ -1,1 +1,124 @@
-{"msg":"","status":0,"trace":"f484e23763082997297ae759730eee46","data":{"content":"import { useState, useEffect } from 'react';\nimport QRCodeDataUrl from '@/components/ui/qrcodedataurl';\nimport { Button } from '@/components/ui/button';\nimport { supabase } from '@/db/supabase';\nimport { Printer, ShieldCheck } from 'lucide-react';\n\nconst judgeUrl = `${window.location.origin}/enter/judge`;\n\nexport default function PrintJudgePage() {\n  const [judgePassword, setJudgePassword] = useState<string | null>(null);\n  const [loaded, setLoaded] = useState(false);\n\n  useEffect(() => {\n    supabase.from('settings').select('value').eq('key', 'judge_password').maybeSingle()\n      .then((settingsRes) => {\n        const pwd = settingsRes.data?.value?.trim() ?? '';\n        setJudgePassword(pwd || null);\n        setLoaded(true);\n      });\n  }, []);\n\n  if (!loaded) return null;\n\n  // 根据是否设置了密码，决定步骤编号\n  const nameStep = judgePassword ? 2 : 1;\n  const voteStep = judgePassword ? 3 : 2;\n\n  return (\n    <div className=\"min-h-screen bg-white flex flex-col\">\n      {/* 打印时隐藏的操作栏 */}\n      <div className=\"no-print flex items-center justify-between px-6 py-3 border-b border-border bg-background\">\n        <p className=\"text-sm text-muted-foreground\">评委投票入口 · 打印预览</p>\n        <Button size=\"sm\" className=\"gap-2\" onClick={() => window.print()}>\n          <Printer className=\"w-4 h-4\" />\n          打印此页面\n        </Button>\n      </div>\n\n      {/* 打印内容区 */}\n      <div className=\"flex-1 flex items-center justify-center p-8 print-area\">\n        <div className=\"w-full max-w-sm flex flex-col items-center gap-6 text-center\">\n          {/* 标题 */}\n          <div className=\"flex flex-col items-center gap-2\">\n            <div className=\"w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center\">\n              <ShieldCheck className=\"w-6 h-6 text-primary\" />\n            </div>\n            <h1 className=\"text-2xl font-bold text-foreground tracking-tight\">评委投票入口</h1>\n            <p className=\"text-sm text-muted-foreground\">AI大赛现场投票 · 评委专用</p>\n          </div>\n\n          {/* 分隔线 */}\n          <div className=\"w-full border-t border-dashed border-border\" />\n\n          {/* 二维码 */}\n          <div className=\"flex flex-col items-center gap-3\">\n            <div className=\"bg-white border-2 border-foreground/10 rounded-sm p-3\">\n              <QRCodeDataUrl text={judgeUrl} width={200} />\n            </div>\n            <p className=\"text-xs text-muted-foreground break-all font-mono\">{judgeUrl}</p>\n          </div>\n\n          {/* 分隔线 */}\n          <div className=\"w-full border-t border-dashed border-border\" />\n\n          {/* 验证流程 */}\n          <div className=\"w-full text-left space-y-4\">\n            <p className=\"text-sm font-semibold text-foreground text-center\">验证流程</p>\n\n            {/* 第一步：密码（仅有密码时展示） */}\n            {judgePassword && (\n              <div className=\"border border-border rounded-sm p-4 space-y-2\">\n                <div className=\"flex items-center gap-2\">\n                  <span className=\"w-5 h-5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center shrink-0\">1</span>\n                  <span className=\"text-sm font-semibold text-foreground\">评委密码验证</span>\n                </div>\n                <p className=\"text-xs text-muted-foreground pl-7\">扫码进入后，输入以下密码：</p>\n                <div className=\"ml-7 bg-muted rounded-sm px-3 py-2 flex items-center justify-between\">\n                  <span className=\"text-sm font-mono font-bold text-foreground tracking-widest\">\n                    {judgePassword}\n                  </span>\n                  <span className=\"text-xs text-muted-foreground\">评委密码</span>\n                </div>\n              </div>\n            )}\n\n            {/* 姓名确认步骤 */}\n            <div className=\"border border-border rounded-sm p-4 space-y-2\">\n              <div className=\"flex items-center gap-2\">\n                <span className=\"w-5 h-5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center shrink-0\">{nameStep}</span>\n                <span className=\"text-sm font-semibold text-foreground\">评委身份确认</span>\n              </div>\n              <p className=\"text-xs text-muted-foreground pl-7\">\n                {judgePassword\n                  ? <>密码验证通过后，输入您在系统中注册的<span className=\"font-medium text-foreground mx-0.5\">真实姓名</span>完成认证。</>\n                  : <>扫码进入后，直接输入您在系统中注册的<span className=\"font-medium text-foreground mx-0.5\">真实姓名</span>即可完成认证。</>\n                }\n              </p>\n            </div>\n\n            {/* 投票步骤 */}\n            <div className=\"border border-border rounded-sm p-4 space-y-2\">\n              <div className=\"flex items-center gap-2\">\n                <span className=\"w-5 h-5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center shrink-0\">{voteStep}</span>\n                <span className=\"text-sm font-semibold text-foreground\">投票</span>\n              </div>\n              <p className=\"text-xs text-muted-foreground pl-7\">\n                认证成功后，在项目列表<span className=\"font-medium text-foreground\">为每个项目投票</span>，综合评估业务适配度、AI 应用实操性、效率提升价值、演示流畅度。\n              </p>\n            </div>\n          </div>\n\n          {/* 底部提示 */}\n          <div className=\"w-full border-t border-dashed border-border pt-4\">\n            <p className=\"text-xs text-muted-foreground text-center\">\n              {judgePassword\n                ? '请妥善保管此页面，评委密码仅供评委使用'\n                : '评委专用入口，请勿分享给观众'}\n            </p>\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n}\n","size":6043}}
+import { useState, useEffect } from 'react';
+import QRCodeDataUrl from '@/components/ui/qrcodedataurl';
+import { Button } from '@/components/ui/button';
+import { supabase } from '@/db/supabase';
+import { Printer, ShieldCheck } from 'lucide-react';
+
+const judgeUrl = `${window.location.origin}/enter/judge`;
+
+export default function PrintJudgePage() {
+  const [judgePassword, setJudgePassword] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    supabase.from('settings').select('value').eq('key', 'judge_password').maybeSingle()
+      .then((settingsRes) => {
+        const pwd = settingsRes.data?.value?.trim() ?? '';
+        setJudgePassword(pwd || null);
+        setLoaded(true);
+      });
+  }, []);
+
+  if (!loaded) return null;
+
+  // 根据是否设置了密码，决定步骤编号
+  const nameStep = judgePassword ? 2 : 1;
+  const voteStep = judgePassword ? 3 : 2;
+
+  return (
+    <div className="min-h-screen bg-white flex flex-col">
+      {/* 打印时隐藏的操作栏 */}
+      <div className="no-print flex items-center justify-between px-6 py-3 border-b border-border bg-background">
+        <p className="text-sm text-muted-foreground">评委投票入口 · 打印预览</p>
+        <Button size="sm" className="gap-2" onClick={() => window.print()}>
+          <Printer className="w-4 h-4" />
+          打印此页面
+        </Button>
+      </div>
+
+      {/* 打印内容区 */}
+      <div className="flex-1 flex items-center justify-center p-8 print-area">
+        <div className="w-full max-w-sm flex flex-col items-center gap-6 text-center">
+          {/* 标题 */}
+          <div className="flex flex-col items-center gap-2">
+            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+              <ShieldCheck className="w-6 h-6 text-primary" />
+            </div>
+            <h1 className="text-2xl font-bold text-foreground tracking-tight">评委投票入口</h1>
+            <p className="text-sm text-muted-foreground">AI大赛现场投票 · 评委专用</p>
+          </div>
+
+          {/* 分隔线 */}
+          <div className="w-full border-t border-dashed border-border" />
+
+          {/* 二维码 */}
+          <div className="flex flex-col items-center gap-3">
+            <div className="bg-white border-2 border-foreground/10 rounded-sm p-3">
+              <QRCodeDataUrl text={judgeUrl} width={200} />
+            </div>
+            <p className="text-xs text-muted-foreground break-all font-mono">{judgeUrl}</p>
+          </div>
+
+          {/* 分隔线 */}
+          <div className="w-full border-t border-dashed border-border" />
+
+          {/* 验证流程 */}
+          <div className="w-full text-left space-y-4">
+            <p className="text-sm font-semibold text-foreground text-center">验证流程</p>
+
+            {/* 第一步：密码（仅有密码时展示） */}
+            {judgePassword && (
+              <div className="border border-border rounded-sm p-4 space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                  <span className="text-sm font-semibold text-foreground">评委密码验证</span>
+                </div>
+                <p className="text-xs text-muted-foreground pl-7">扫码进入后，输入以下密码：</p>
+                <div className="ml-7 bg-muted rounded-sm px-3 py-2 flex items-center justify-between">
+                  <span className="text-sm font-mono font-bold text-foreground tracking-widest">
+                    {judgePassword}
+                  </span>
+                  <span className="text-xs text-muted-foreground">评委密码</span>
+                </div>
+              </div>
+            )}
+
+            {/* 姓名确认步骤 */}
+            <div className="border border-border rounded-sm p-4 space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center shrink-0">{nameStep}</span>
+                <span className="text-sm font-semibold text-foreground">评委身份确认</span>
+              </div>
+              <p className="text-xs text-muted-foreground pl-7">
+                {judgePassword
+                  ? <>密码验证通过后，输入您在系统中注册的<span className="font-medium text-foreground mx-0.5">真实姓名</span>完成认证。</>
+                  : <>扫码进入后，直接输入您在系统中注册的<span className="font-medium text-foreground mx-0.5">真实姓名</span>即可完成认证。</>
+                }
+              </p>
+            </div>
+
+            {/* 投票步骤 */}
+            <div className="border border-border rounded-sm p-4 space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center shrink-0">{voteStep}</span>
+                <span className="text-sm font-semibold text-foreground">投票</span>
+              </div>
+              <p className="text-xs text-muted-foreground pl-7">
+                认证成功后，在项目列表<span className="font-medium text-foreground">为每个项目投票</span>，综合评估业务适配度、AI 应用实操性、效率提升价值、演示流畅度。
+              </p>
+            </div>
+          </div>
+
+          {/* 底部提示 */}
+          <div className="w-full border-t border-dashed border-border pt-4">
+            <p className="text-xs text-muted-foreground text-center">
+              {judgePassword
+                ? '请妥善保管此页面，评委密码仅供评委使用'
+                : '评委专用入口，请勿分享给观众'}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,1 +1,2 @@
-{"msg":"","status":0,"trace":"38176eabe08d84c1fec8f7aabcd67925","data":{"content":"ALTER TABLE judges ADD COLUMN max_votes integer NOT NULL DEFAULT 5;\nUPDATE judges SET max_votes = 5 WHERE max_votes IS NULL;","size":124}}
+ALTER TABLE judges ADD COLUMN max_votes integer NOT NULL DEFAULT 5;
+UPDATE judges SET max_votes = 5 WHERE max_votes IS NULL;

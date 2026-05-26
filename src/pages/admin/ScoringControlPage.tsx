@@ -1,1 +1,254 @@
-{"msg":"","status":0,"trace":"0ce0bda9ab96fc6135ec10ae70d82dbb","data":{"content":"import { useState, useEffect, useCallback } from 'react';\nimport AdminLayout from '@/components/layouts/AdminLayout';\nimport { Button } from '@/components/ui/button';\nimport { supabase } from '@/db/supabase';\nimport { toast } from 'sonner';\nimport QRCodeDataUrl from '@/components/ui/qrcodedataurl';\nimport { PlayCircle, StopCircle, Clock, RefreshCw, Users, ShieldCheck, Printer } from 'lucide-react';\n\ntype ScoringStatus = 'open' | 'closed';\n\ninterface StatusRecord {\n  status: ScoringStatus;\n  changedAt: string;\n}\n\nexport default function ScoringControlPage() {\n  const [status, setStatus] = useState<ScoringStatus>('closed');\n  const [loading, setLoading] = useState(true);\n  const [switching, setSwitching] = useState(false);\n  const [history, setHistory] = useState<StatusRecord[]>([]);\n\n  const loadStatus = useCallback(async () => {\n    const { data } = await supabase\n      .from('settings')\n      .select('value, updated_at')\n      .eq('key', 'scoring_status')\n      .maybeSingle();\n    if (data) {\n      const s = data.value as ScoringStatus;\n      setStatus(s);\n      // 用 updated_at 构建简单历史\n      setHistory((prev) => {\n        const newEntry: StatusRecord = { status: s, changedAt: data.updated_at };\n        if (prev.length === 0 || prev[0].changedAt !== data.updated_at) {\n          return [newEntry, ...prev.slice(0, 9)];\n        }\n        return prev;\n      });\n    }\n    setLoading(false);\n  }, []);\n\n  useEffect(() => {\n    loadStatus();\n  }, [loadStatus]);\n\n  const handleSwitch = async (newStatus: ScoringStatus) => {\n    if (newStatus === status) {\n      toast.info(newStatus === 'open' ? '投票已处于开启状态' : '投票已处于截止状态');\n      return;\n    }\n    setSwitching(true);\n    try {\n      const now = new Date().toISOString();\n      const { error } = await supabase\n        .from('settings')\n        .update({ value: newStatus, updated_at: now })\n        .eq('key', 'scoring_status');\n      if (error) { toast.error('操作失败，请重试'); return; }\n      setStatus(newStatus);\n      setHistory((prev) => [\n        { status: newStatus, changedAt: now },\n        ...prev.slice(0, 9),\n      ]);\n      toast.success(newStatus === 'open' ? '投票已开启，参与者可以开始投票' : '投票已截止，参与者无法继续提交');\n    } finally {\n      setSwitching(false);\n    }\n  };\n\n  const isOpen = status === 'open';\n\n  const audienceEntryUrl = `${window.location.origin}/enter/audience`;\n  const judgeEntryUrl = `${window.location.origin}/enter/judge`;\n\n  return (\n    <AdminLayout>\n      <div className=\"max-w-xl mx-auto space-y-6\">\n        {/* 页头 */}\n        <div>\n          <h1 className=\"text-xl font-bold text-foreground\">投票控制</h1>\n          <p className=\"text-sm text-muted-foreground mt-1\">手动控制比赛投票的开启与截止</p>\n        </div>\n\n        {/* 状态卡片 */}\n        <div\n          className={`rounded-sm border-2 p-6 flex flex-col items-center gap-4 transition-colors ${\n            loading\n              ? 'border-border bg-muted/30'\n              : isOpen\n              ? 'border-primary bg-primary/5'\n              : 'border-border bg-card'\n          }`}\n        >\n          {loading ? (\n            <div className=\"flex items-center gap-2 text-muted-foreground\">\n              <RefreshCw className=\"w-5 h-5 animate-spin\" />\n              <span className=\"text-sm\">加载中…</span>\n            </div>\n          ) : (\n            <>\n              {/* 状态指示 */}\n              <div className=\"flex items-center gap-3\">\n                <span\n                  className={`inline-block w-3 h-3 rounded-full ${\n                    isOpen ? 'bg-primary animate-pulse' : 'bg-muted-foreground'\n                  }`}\n                />\n                <span className={`text-2xl font-bold ${isOpen ? 'text-primary' : 'text-muted-foreground'}`}>\n                  {isOpen ? '投票进行中' : '投票已截止'}\n                </span>\n              </div>\n\n              <p className=\"text-sm text-muted-foreground text-center text-pretty\">\n                {isOpen\n                  ? '评委和观众现在可以通过扫描二维码进行投票，提交后实时生效。'\n                  : '投票通道已关闭，参与者无法提交或修改任何投票。管理员仍可查看统计与导出数据。'}\n              </p>\n\n              {/* 操作按钮 */}\n              <div className=\"flex gap-3 w-full\">\n                <Button\n                  className=\"flex-1 h-11 gap-2\"\n                  disabled={switching || isOpen}\n                  onClick={() => handleSwitch('open')}\n                >\n                  <PlayCircle className=\"w-4 h-4\" />\n                  开启投票\n                </Button>\n                <Button\n                  variant=\"outline\"\n                  className=\"flex-1 h-11 gap-2\"\n                  disabled={switching || !isOpen}\n                  onClick={() => handleSwitch('closed')}\n                >\n                  <StopCircle className=\"w-4 h-4\" />\n                  截止投票\n                </Button>\n              </div>\n            </>\n          )}\n        </div>\n\n        {/* 状态变更记录 */}\n        {history.length > 0 && (\n          <div className=\"bg-card border border-border rounded-sm p-4 space-y-3\">\n            <p className=\"text-xs font-semibold text-muted-foreground uppercase tracking-wide\">状态变更记录</p>\n            <div className=\"space-y-2\">\n              {history.map((entry, i) => (\n                <div key={i} className=\"flex items-center gap-3 text-sm\">\n                  <Clock className=\"w-3.5 h-3.5 text-muted-foreground shrink-0\" />\n                  <span\n                    className={`font-medium shrink-0 ${\n                      entry.status === 'open' ? 'text-primary' : 'text-muted-foreground'\n                    }`}\n                  >\n                    {entry.status === 'open' ? '开启投票' : '截止投票'}\n                  </span>\n                  <span className=\"text-muted-foreground text-xs\">\n                    {new Date(entry.changedAt).toLocaleString('zh-CN', {\n                      month: '2-digit',\n                      day: '2-digit',\n                      hour: '2-digit',\n                      minute: '2-digit',\n                      second: '2-digit',\n                    })}\n                  </span>\n                  {i === 0 && (\n                    <span className=\"ml-auto text-xs bg-muted text-muted-foreground px-1.5 py-0.5 rounded-sm shrink-0\">\n                      当前\n                    </span>\n                  )}\n                </div>\n              ))}\n            </div>\n          </div>\n        )}\n\n        {/* 投票入口二维码 */}\n        <div className=\"bg-card border border-border rounded-sm p-5 space-y-4\">\n          <div>\n            <p className=\"text-sm font-semibold text-foreground\">投票入口二维码</p>\n            <p className=\"text-xs text-muted-foreground mt-0.5\">投屏或打印后供现场人员扫码进入投票</p>\n          </div>\n          <div className=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n            {/* 观众入口 */}\n            <div className=\"flex flex-col items-center gap-3 p-4 bg-background border border-border rounded-sm\">\n              <div className=\"flex items-center gap-2 text-sm font-semibold text-foreground\">\n                <Users className=\"w-4 h-4 text-primary\" />\n                观众投票入口\n              </div>\n              <div className=\"bg-white p-2 rounded-sm border border-border\">\n                <QRCodeDataUrl text={audienceEntryUrl} width={160} />\n              </div>\n              <p className=\"text-xs text-muted-foreground text-center break-all\">{audienceEntryUrl}</p>\n              <Button\n                variant=\"outline\"\n                size=\"sm\"\n                className=\"w-full\"\n                onClick={() => {\n                  navigator.clipboard.writeText(audienceEntryUrl);\n                  toast.success('观众投票链接已复制');\n                }}\n              >\n                复制链接\n              </Button>\n              <Button\n                variant=\"ghost\"\n                size=\"sm\"\n                className=\"w-full gap-1.5 text-muted-foreground hover:text-foreground\"\n                onClick={() => window.open('/admin/print/audience', '_blank')}\n              >\n                <Printer className=\"w-3.5 h-3.5\" />\n                打开打印页\n              </Button>\n            </div>\n\n            {/* 评委入口 */}\n            <div className=\"flex flex-col items-center gap-3 p-4 bg-background border border-border rounded-sm\">\n              <div className=\"flex items-center gap-2 text-sm font-semibold text-foreground\">\n                <ShieldCheck className=\"w-4 h-4 text-primary\" />\n                评委投票入口\n              </div>\n              <div className=\"bg-white p-2 rounded-sm border border-border\">\n                <QRCodeDataUrl text={judgeEntryUrl} width={160} />\n              </div>\n              <p className=\"text-xs text-muted-foreground text-center break-all\">{judgeEntryUrl}</p>\n              <Button\n                variant=\"outline\"\n                size=\"sm\"\n                className=\"w-full\"\n                onClick={() => {\n                  navigator.clipboard.writeText(judgeEntryUrl);\n                  toast.success('评委投票链接已复制');\n                }}\n              >\n                复制链接\n              </Button>\n              <Button\n                variant=\"ghost\"\n                size=\"sm\"\n                className=\"w-full gap-1.5 text-muted-foreground hover:text-foreground\"\n                onClick={() => window.open('/admin/print/judge', '_blank')}\n              >\n                <Printer className=\"w-3.5 h-3.5\" />\n                打开打印页\n              </Button>\n            </div>\n          </div>\n        </div>\n      </div>\n    </AdminLayout>\n  );\n}\n","size":9953}}
+import { useState, useEffect, useCallback } from 'react';
+import AdminLayout from '@/components/layouts/AdminLayout';
+import { Button } from '@/components/ui/button';
+import { supabase } from '@/db/supabase';
+import { toast } from 'sonner';
+import QRCodeDataUrl from '@/components/ui/qrcodedataurl';
+import { PlayCircle, StopCircle, Clock, RefreshCw, Users, ShieldCheck, Printer } from 'lucide-react';
+
+type ScoringStatus = 'open' | 'closed';
+
+interface StatusRecord {
+  status: ScoringStatus;
+  changedAt: string;
+}
+
+export default function ScoringControlPage() {
+  const [status, setStatus] = useState<ScoringStatus>('closed');
+  const [loading, setLoading] = useState(true);
+  const [switching, setSwitching] = useState(false);
+  const [history, setHistory] = useState<StatusRecord[]>([]);
+
+  const loadStatus = useCallback(async () => {
+    const { data } = await supabase
+      .from('settings')
+      .select('value, updated_at')
+      .eq('key', 'scoring_status')
+      .maybeSingle();
+    if (data) {
+      const s = data.value as ScoringStatus;
+      setStatus(s);
+      // 用 updated_at 构建简单历史
+      setHistory((prev) => {
+        const newEntry: StatusRecord = { status: s, changedAt: data.updated_at };
+        if (prev.length === 0 || prev[0].changedAt !== data.updated_at) {
+          return [newEntry, ...prev.slice(0, 9)];
+        }
+        return prev;
+      });
+    }
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    loadStatus();
+  }, [loadStatus]);
+
+  const handleSwitch = async (newStatus: ScoringStatus) => {
+    if (newStatus === status) {
+      toast.info(newStatus === 'open' ? '投票已处于开启状态' : '投票已处于截止状态');
+      return;
+    }
+    setSwitching(true);
+    try {
+      const now = new Date().toISOString();
+      const { error } = await supabase
+        .from('settings')
+        .update({ value: newStatus, updated_at: now })
+        .eq('key', 'scoring_status');
+      if (error) { toast.error('操作失败，请重试'); return; }
+      setStatus(newStatus);
+      setHistory((prev) => [
+        { status: newStatus, changedAt: now },
+        ...prev.slice(0, 9),
+      ]);
+      toast.success(newStatus === 'open' ? '投票已开启，参与者可以开始投票' : '投票已截止，参与者无法继续提交');
+    } finally {
+      setSwitching(false);
+    }
+  };
+
+  const isOpen = status === 'open';
+
+  const audienceEntryUrl = `${window.location.origin}/enter/audience`;
+  const judgeEntryUrl = `${window.location.origin}/enter/judge`;
+
+  return (
+    <AdminLayout>
+      <div className="max-w-xl mx-auto space-y-6">
+        {/* 页头 */}
+        <div>
+          <h1 className="text-xl font-bold text-foreground">投票控制</h1>
+          <p className="text-sm text-muted-foreground mt-1">手动控制比赛投票的开启与截止</p>
+        </div>
+
+        {/* 状态卡片 */}
+        <div
+          className={`rounded-sm border-2 p-6 flex flex-col items-center gap-4 transition-colors ${
+            loading
+              ? 'border-border bg-muted/30'
+              : isOpen
+              ? 'border-primary bg-primary/5'
+              : 'border-border bg-card'
+          }`}
+        >
+          {loading ? (
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <RefreshCw className="w-5 h-5 animate-spin" />
+              <span className="text-sm">加载中…</span>
+            </div>
+          ) : (
+            <>
+              {/* 状态指示 */}
+              <div className="flex items-center gap-3">
+                <span
+                  className={`inline-block w-3 h-3 rounded-full ${
+                    isOpen ? 'bg-primary animate-pulse' : 'bg-muted-foreground'
+                  }`}
+                />
+                <span className={`text-2xl font-bold ${isOpen ? 'text-primary' : 'text-muted-foreground'}`}>
+                  {isOpen ? '投票进行中' : '投票已截止'}
+                </span>
+              </div>
+
+              <p className="text-sm text-muted-foreground text-center text-pretty">
+                {isOpen
+                  ? '评委和观众现在可以通过扫描二维码进行投票，提交后实时生效。'
+                  : '投票通道已关闭，参与者无法提交或修改任何投票。管理员仍可查看统计与导出数据。'}
+              </p>
+
+              {/* 操作按钮 */}
+              <div className="flex gap-3 w-full">
+                <Button
+                  className="flex-1 h-11 gap-2"
+                  disabled={switching || isOpen}
+                  onClick={() => handleSwitch('open')}
+                >
+                  <PlayCircle className="w-4 h-4" />
+                  开启投票
+                </Button>
+                <Button
+                  variant="outline"
+                  className="flex-1 h-11 gap-2"
+                  disabled={switching || !isOpen}
+                  onClick={() => handleSwitch('closed')}
+                >
+                  <StopCircle className="w-4 h-4" />
+                  截止投票
+                </Button>
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* 状态变更记录 */}
+        {history.length > 0 && (
+          <div className="bg-card border border-border rounded-sm p-4 space-y-3">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">状态变更记录</p>
+            <div className="space-y-2">
+              {history.map((entry, i) => (
+                <div key={i} className="flex items-center gap-3 text-sm">
+                  <Clock className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                  <span
+                    className={`font-medium shrink-0 ${
+                      entry.status === 'open' ? 'text-primary' : 'text-muted-foreground'
+                    }`}
+                  >
+                    {entry.status === 'open' ? '开启投票' : '截止投票'}
+                  </span>
+                  <span className="text-muted-foreground text-xs">
+                    {new Date(entry.changedAt).toLocaleString('zh-CN', {
+                      month: '2-digit',
+                      day: '2-digit',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      second: '2-digit',
+                    })}
+                  </span>
+                  {i === 0 && (
+                    <span className="ml-auto text-xs bg-muted text-muted-foreground px-1.5 py-0.5 rounded-sm shrink-0">
+                      当前
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 投票入口二维码 */}
+        <div className="bg-card border border-border rounded-sm p-5 space-y-4">
+          <div>
+            <p className="text-sm font-semibold text-foreground">投票入口二维码</p>
+            <p className="text-xs text-muted-foreground mt-0.5">投屏或打印后供现场人员扫码进入投票</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* 观众入口 */}
+            <div className="flex flex-col items-center gap-3 p-4 bg-background border border-border rounded-sm">
+              <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                <Users className="w-4 h-4 text-primary" />
+                观众投票入口
+              </div>
+              <div className="bg-white p-2 rounded-sm border border-border">
+                <QRCodeDataUrl text={audienceEntryUrl} width={160} />
+              </div>
+              <p className="text-xs text-muted-foreground text-center break-all">{audienceEntryUrl}</p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full"
+                onClick={() => {
+                  navigator.clipboard.writeText(audienceEntryUrl);
+                  toast.success('观众投票链接已复制');
+                }}
+              >
+                复制链接
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="w-full gap-1.5 text-muted-foreground hover:text-foreground"
+                onClick={() => window.open('/admin/print/audience', '_blank')}
+              >
+                <Printer className="w-3.5 h-3.5" />
+                打开打印页
+              </Button>
+            </div>
+
+            {/* 评委入口 */}
+            <div className="flex flex-col items-center gap-3 p-4 bg-background border border-border rounded-sm">
+              <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                <ShieldCheck className="w-4 h-4 text-primary" />
+                评委投票入口
+              </div>
+              <div className="bg-white p-2 rounded-sm border border-border">
+                <QRCodeDataUrl text={judgeEntryUrl} width={160} />
+              </div>
+              <p className="text-xs text-muted-foreground text-center break-all">{judgeEntryUrl}</p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full"
+                onClick={() => {
+                  navigator.clipboard.writeText(judgeEntryUrl);
+                  toast.success('评委投票链接已复制');
+                }}
+              >
+                复制链接
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="w-full gap-1.5 text-muted-foreground hover:text-foreground"
+                onClick={() => window.open('/admin/print/judge', '_blank')}
+              >
+                <Printer className="w-3.5 h-3.5" />
+                打开打印页
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </AdminLayout>
+  );
+}

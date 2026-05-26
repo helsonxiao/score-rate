@@ -1,1 +1,39 @@
-{"msg":"","status":0,"trace":"d369b246b592e11fd72e6e7c08f3eec2","data":{"content":"import { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\nexport type Params = Partial<\n  Record<keyof URLSearchParams, string | number | null | undefined>\n>;\n\nexport function createQueryString(\n  params: Params,\n  searchParams: URLSearchParams\n) {\n  const newSearchParams = new URLSearchParams(searchParams?.toString());\n\n  for (const [key, value] of Object.entries(params)) {\n    if (value === null || value === undefined) {\n      newSearchParams.delete(key);\n    } else {\n      newSearchParams.set(key, String(value));\n    }\n  }\n\n  return newSearchParams.toString();\n}\n\nexport function formatDate(\n  date: Date | string | number,\n  opts: Intl.DateTimeFormatOptions = {}\n) {\n  return new Intl.DateTimeFormat(\"zh-CN\", {\n    month: opts.month ?? \"long\",\n    day: opts.day ?? \"numeric\",\n    year: opts.year ?? \"numeric\",\n    ...opts,\n  }).format(new Date(date));\n}\n","size":974}}
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export type Params = Partial<
+  Record<keyof URLSearchParams, string | number | null | undefined>
+>;
+
+export function createQueryString(
+  params: Params,
+  searchParams: URLSearchParams
+) {
+  const newSearchParams = new URLSearchParams(searchParams?.toString());
+
+  for (const [key, value] of Object.entries(params)) {
+    if (value === null || value === undefined) {
+      newSearchParams.delete(key);
+    } else {
+      newSearchParams.set(key, String(value));
+    }
+  }
+
+  return newSearchParams.toString();
+}
+
+export function formatDate(
+  date: Date | string | number,
+  opts: Intl.DateTimeFormatOptions = {}
+) {
+  return new Intl.DateTimeFormat("zh-CN", {
+    month: opts.month ?? "long",
+    day: opts.day ?? "numeric",
+    year: opts.year ?? "numeric",
+    ...opts,
+  }).format(new Date(date));
+}

@@ -1,1 +1,1 @@
-{"msg":"","status":0,"trace":"6e837eb4eca18a66c33e6ccac5b7d99e","data":{"content":"/// <reference types=\"vite/client\" />\n","size":38}}
+/// <reference types="vite/client" />

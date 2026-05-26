@@ -1,1 +1,4 @@
-{"msg":"","status":0,"trace":"731eea052083d65d19f919ff05a6aa30","data":{"content":"// global types\n\n// 百度地图GL版本全局类型声明\n/// <reference types=\"bmapgl\" />\n","size":92}}
+// global types
+
+// 百度地图GL版本全局类型声明
+/// <reference types="bmapgl" />

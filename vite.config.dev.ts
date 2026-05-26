@@ -1,1 +1,146 @@
-{"msg":"","status":0,"trace":"354fcdfcaf60815c7f5a921b795870bd","data":{"content":"\n    import * as vite from 'vite';\n    import { defineConfig, loadConfigFromFile } from \"vite\";\n    import type { Plugin, ConfigEnv } from \"vite\";\n    import tailwindcss from \"tailwindcss\";\n    import autoprefixer from \"autoprefixer\";\n    import fs from \"fs/promises\";\n    import path from \"path\";\n    import {\n      makeTagger,\n      injectedGuiListenerPlugin,\n      injectOnErrorPlugin,\n      monitorPlugin\n    } from \"miaoda-sc-plugin\";\n\n    export default defineConfig(async () => {\n      const env: ConfigEnv = { command: \"serve\", mode: \"development\" };\n      const configFile = path.resolve(__dirname, \"vite.config.ts\");\n      const result = await loadConfigFromFile(env, configFile);\n      const userConfig = result?.config;\n\n      const viteVersionInfo = {\n        version: vite.version,\n        rollupVersion: (vite as any).rollupVersion ?? null,\n        rolldownVersion: (vite as any).rolldownVersion ?? null,\n        isRolldownVite: 'rolldownVersion' in vite\n      };\n\n      return {\n        ...userConfig,\n        define: {\n          __VITE_INFO__: JSON.stringify(viteVersionInfo),\n          ...(userConfig?.define || {})\n        },\n        // 将 Vite 缓存目录设置为项目本地目录，避免在 /workspace/node_modules/ 下创建\n        cacheDir: path.resolve(__dirname, \"node_modules/.vite\"),\n        server: {\n          ...(userConfig?.server || {}),\n          warmup: { clientFiles: [\"./src/main.tsx\"] }\n        },\n        plugins: [\n          makeTagger(),\n          injectedGuiListenerPlugin({\n            path: 'https://resource-static.cdn.bcebos.com/common/v2/injected.js'\n          }),\n          injectOnErrorPlugin(),\n          ...(userConfig?.plugins || []),\n          \n{\n  name: 'hmr-toggle',\n  configureServer(server) {\n    let hmrEnabled = true;\n\n    // 包装原来的 send 方法\n    const _send = server.ws.send;\n    server.ws.send = (payload) => {\n      if (hmrEnabled) {\n        return _send.call(server.ws, payload);\n      } else {\n        console.log('[HMR disabled] skipped payload:', payload.type);\n      }\n    };\n\n    // 提供接口切换 HMR\n    server.middlewares.use('/innerapi/v1/sourcecode/__hmr_off', (req, res) => {\n      hmrEnabled = false;\n      let body = {\n          status: 0,\n          msg: 'HMR disabled'\n      };\n      res.setHeader('Content-Type', 'application/json');\n      res.end(JSON.stringify(body));\n    });\n\n    server.middlewares.use('/innerapi/v1/sourcecode/__hmr_on', (req, res) => {\n      hmrEnabled = true;\n      let body = {\n          status: 0,\n          msg: 'HMR enabled'\n      };\n      res.setHeader('Content-Type', 'application/json');\n      res.end(JSON.stringify(body));\n    });\n\n    // 注册一个 HTTP API，用来手动触发一次整体刷新\n    server.middlewares.use('/innerapi/v1/sourcecode/__hmr_reload', (req, res) => {\n      if (hmrEnabled) {\n        server.ws.send({\n          type: 'full-reload',\n          path: '*', // 整页刷新\n        });\n      }\n      res.statusCode = 200;\n      let body = {\n          status: 0,\n          msg: 'Manual full reload triggered'\n      };\n      res.setHeader('Content-Type', 'application/json');\n      res.end(JSON.stringify(body));\n    });\n  },\n  load(id) {\n    if (id === 'virtual:after-update') {\n      return `\n        if (import.meta.hot) {\n          import.meta.hot.on('vite:afterUpdate', () => {\n            window.postMessage(\n              {\n                type: 'editor-update'\n              },\n              '*'\n            );\n          });\n        }\n      `;\n    }\n  },\n  transformIndexHtml(html) {\n    return {\n      html,\n      tags: [\n        {\n          tag: 'script',\n          attrs: {\n            type: 'module',\n            src: '/@id/virtual:after-update'\n          },\n          injectTo: 'body'\n        }\n      ]\n    };\n  }\n},\n,\n          monitorPlugin(\n            {\n              scriptSrc: 'https://resource-static.cdn.bcebos.com/sentry/browser.sentry.min.js',\n              sentryDsn: 'https://e3c07b90fcb5207f333d50ac24a99d3e@sentry.miaoda.cn/233',\n              environment: 'undefined',\n              appId: 'app-bah7gvt5qznl'\n            }\n          )\n        ]\n      };\n    });\n    ","size":4149}}
+
+    import * as vite from 'vite';
+    import { defineConfig, loadConfigFromFile } from "vite";
+    import type { Plugin, ConfigEnv } from "vite";
+    import tailwindcss from "tailwindcss";
+    import autoprefixer from "autoprefixer";
+    import fs from "fs/promises";
+    import path from "path";
+    import {
+      makeTagger,
+      injectedGuiListenerPlugin,
+      injectOnErrorPlugin,
+      monitorPlugin
+    } from "miaoda-sc-plugin";
+
+    export default defineConfig(async () => {
+      const env: ConfigEnv = { command: "serve", mode: "development" };
+      const configFile = path.resolve(__dirname, "vite.config.ts");
+      const result = await loadConfigFromFile(env, configFile);
+      const userConfig = result?.config;
+
+      const viteVersionInfo = {
+        version: vite.version,
+        rollupVersion: (vite as any).rollupVersion ?? null,
+        rolldownVersion: (vite as any).rolldownVersion ?? null,
+        isRolldownVite: 'rolldownVersion' in vite
+      };
+
+      return {
+        ...userConfig,
+        define: {
+          __VITE_INFO__: JSON.stringify(viteVersionInfo),
+          ...(userConfig?.define || {})
+        },
+        // 将 Vite 缓存目录设置为项目本地目录，避免在 /workspace/node_modules/ 下创建
+        cacheDir: path.resolve(__dirname, "node_modules/.vite"),
+        server: {
+          ...(userConfig?.server || {}),
+          warmup: { clientFiles: ["./src/main.tsx"] }
+        },
+        plugins: [
+          makeTagger(),
+          injectedGuiListenerPlugin({
+            path: 'https://resource-static.cdn.bcebos.com/common/v2/injected.js'
+          }),
+          injectOnErrorPlugin(),
+          ...(userConfig?.plugins || []),
+          
+{
+  name: 'hmr-toggle',
+  configureServer(server) {
+    let hmrEnabled = true;
+
+    // 包装原来的 send 方法
+    const _send = server.ws.send;
+    server.ws.send = (payload) => {
+      if (hmrEnabled) {
+        return _send.call(server.ws, payload);
+      } else {
+        console.log('[HMR disabled] skipped payload:', payload.type);
+      }
+    };
+
+    // 提供接口切换 HMR
+    server.middlewares.use('/innerapi/v1/sourcecode/__hmr_off', (req, res) => {
+      hmrEnabled = false;
+      let body = {
+          status: 0,
+          msg: 'HMR disabled'
+      };
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify(body));
+    });
+
+    server.middlewares.use('/innerapi/v1/sourcecode/__hmr_on', (req, res) => {
+      hmrEnabled = true;
+      let body = {
+          status: 0,
+          msg: 'HMR enabled'
+      };
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify(body));
+    });
+
+    // 注册一个 HTTP API，用来手动触发一次整体刷新
+    server.middlewares.use('/innerapi/v1/sourcecode/__hmr_reload', (req, res) => {
+      if (hmrEnabled) {
+        server.ws.send({
+          type: 'full-reload',
+          path: '*', // 整页刷新
+        });
+      }
+      res.statusCode = 200;
+      let body = {
+          status: 0,
+          msg: 'Manual full reload triggered'
+      };
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify(body));
+    });
+  },
+  load(id) {
+    if (id === 'virtual:after-update') {
+      return `
+        if (import.meta.hot) {
+          import.meta.hot.on('vite:afterUpdate', () => {
+            window.postMessage(
+              {
+                type: 'editor-update'
+              },
+              '*'
+            );
+          });
+        }
+      `;
+    }
+  },
+  transformIndexHtml(html) {
+    return {
+      html,
+      tags: [
+        {
+          tag: 'script',
+          attrs: {
+            type: 'module',
+            src: '/@id/virtual:after-update'
+          },
+          injectTo: 'body'
+        }
+      ]
+    };
+  }
+},
+,
+          monitorPlugin(
+            {
+              scriptSrc: 'https://resource-static.cdn.bcebos.com/sentry/browser.sentry.min.js',
+              sentryDsn: 'https://e3c07b90fcb5207f333d50ac24a99d3e@sentry.miaoda.cn/233',
+              environment: 'undefined',
+              appId: 'app-bah7gvt5qznl'
+            }
+          )
+        ]
+      };
+    });
+    

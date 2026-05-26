@@ -1,1 +1,18 @@
-{"msg":"","status":0,"trace":"2bff0dbafcf4cb64a2e63df18eed7fd7","data":{"content":"#!/bin/bash\n\nVITE_TEMP=\"node_modules/.vite-temp\"\nif [ -L \"$VITE_TEMP\" ]; then\n    rm \"$VITE_TEMP\"\n    mkdir -p \"$VITE_TEMP\"\nelif [ ! -e \"$VITE_TEMP\" ]; then\n    mkdir -p \"$VITE_TEMP\"\nfi\n\nOUTPUT=$(npx vite build --minify false --logLevel error --outDir /workspace/.dist 2>&1)\nEXIT_CODE=$?\n\nif [ $EXIT_CODE -ne 0 ]; then\n    echo \"$OUTPUT\"\nfi\n\nexit $EXIT_CODE\n","size":358}}
+#!/bin/bash
+
+VITE_TEMP="node_modules/.vite-temp"
+if [ -L "$VITE_TEMP" ]; then
+    rm "$VITE_TEMP"
+    mkdir -p "$VITE_TEMP"
+elif [ ! -e "$VITE_TEMP" ]; then
+    mkdir -p "$VITE_TEMP"
+fi
+
+OUTPUT=$(npx vite build --minify false --logLevel error --outDir /workspace/.dist 2>&1)
+EXIT_CODE=$?
+
+if [ $EXIT_CODE -ne 0 ]; then
+    echo "$OUTPUT"
+fi
+
+exit $EXIT_CODE

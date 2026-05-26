@@ -1,1 +1,20 @@
-{"msg":"","status":0,"trace":"60e201db623218cf4d21a5f0d73a59df","data":{"content":"id: supabase-google-sso\nlanguage: Tsx\nfiles:\n  - src/**/*.tsx\nrule:\n  pattern: |\n    $AUTH.signInWithOAuth({ provider: 'google', $$$ })\nmessage: |\n  Replace `signInWithOAuth` with `signInWithSSO` for Google authentication (Supabase).\n\n  Refactor to:\n  ```typescript\n  const { data, error } = await supabase.auth.signInWithSSO({\n    domain: 'miaoda-gg.com',\n    options: { redirectTo: window.location.origin },\n  });\n  if (data?.url) window.open(data.url, '_self');\n  ```\n  Ensure `window.open` uses `_self` target.\nseverity: warning\n","size":533}}
+id: supabase-google-sso
+language: Tsx
+files:
+  - src/**/*.tsx
+rule:
+  pattern: |
+    $AUTH.signInWithOAuth({ provider: 'google', $$$ })
+message: |
+  Replace `signInWithOAuth` with `signInWithSSO` for Google authentication (Supabase).
+
+  Refactor to:
+  ```typescript
+  const { data, error } = await supabase.auth.signInWithSSO({
+    domain: 'miaoda-gg.com',
+    options: { redirectTo: window.location.origin },
+  });
+  if (data?.url) window.open(data.url, '_self');
+  ```
+  Ensure `window.open` uses `_self` target.
+severity: warning

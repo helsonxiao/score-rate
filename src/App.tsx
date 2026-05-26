@@ -1,1 +1,27 @@
-{"msg":"","status":0,"trace":"10761b986a106a6b836bd2aba1f0ee00","data":{"content":"import React from 'react';\nimport { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';\nimport IntersectObserver from '@/components/common/IntersectObserver';\nimport { Toaster } from '@/components/ui/sonner';\n\nimport { routes } from './routes';\n\nconst App: React.FC = () => {\n  return (\n    <Router>\n      <IntersectObserver />\n      <Routes>\n        {routes.map((route, index) => (\n          <Route\n            key={index}\n            path={route.path}\n            element={route.element}\n          />\n        ))}\n        <Route path=\"*\" element={<Navigate to=\"/\" replace />} />\n      </Routes>\n      <Toaster richColors position=\"top-center\" />\n    </Router>\n  );\n};\n\nexport default App;\n","size":714}}
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import IntersectObserver from '@/components/common/IntersectObserver';
+import { Toaster } from '@/components/ui/sonner';
+
+import { routes } from './routes';
+
+const App: React.FC = () => {
+  return (
+    <Router>
+      <IntersectObserver />
+      <Routes>
+        {routes.map((route, index) => (
+          <Route
+            key={index}
+            path={route.path}
+            element={route.element}
+          />
+        ))}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <Toaster richColors position="top-center" />
+    </Router>
+  );
+};
+
+export default App;

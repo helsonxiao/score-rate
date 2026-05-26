@@ -1,1 +1,2 @@
-{"msg":"","status":0,"trace":"a1c76c29a51453f31827979476ea1ac0","data":{"content":"DROP INDEX IF EXISTS scores_project_judge_unique;\nCREATE UNIQUE INDEX scores_project_judge_unique ON public.scores (project_id, judge_id);","size":138}}
+DROP INDEX IF EXISTS scores_project_judge_unique;
+CREATE UNIQUE INDEX scores_project_judge_unique ON public.scores (project_id, judge_id);

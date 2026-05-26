@@ -1,1 +1,52 @@
-{"msg":"","status":0,"trace":"17c1d846b28fcadbc425d7690ed281ec","data":{"content":"import { useEffect } from 'react';\nimport { useNavigate, useLocation } from 'react-router-dom';\nimport { useAuth } from '@/contexts/AuthContext';\nimport { routes } from '@/routes';\n\ninterface RouteGuardProps {\n  children: React.ReactNode;\n}\n\n// System-level public routes (no need to register in routes.tsx)\nconst SYSTEM_PUBLIC_ROUTES = ['/login', '/403', '/404'];\n\n// Derived from routes.tsx: all routes marked with public: true\nconst routePublicPaths = routes.filter(r => r.public).map(r => r.path);\n\nconst PUBLIC_ROUTES = [...SYSTEM_PUBLIC_ROUTES, ...routePublicPaths];\n\nfunction matchPublicRoute(path: string, patterns: string[]) {\n  return patterns.some(pattern => {\n    if (pattern.includes('*')) {\n      const regex = new RegExp('^' + pattern.replace('*', '.*') + '$');\n      return regex.test(path);\n    }\n    return path === pattern;\n  });\n}\n\nexport function RouteGuard({ children }: RouteGuardProps) {\n  const { user, loading } = useAuth();\n  const navigate = useNavigate();\n  const location = useLocation();\n\n  useEffect(() => {\n    if (loading) return;\n\n    const isPublic = matchPublicRoute(location.pathname, PUBLIC_ROUTES);\n\n    if (!user && !isPublic) {\n      navigate('/login', { state: { from: location.pathname }, replace: true });\n    }\n  }, [user, loading, location.pathname, navigate]);\n\n  if (loading) {\n    return (\n      <div className=\"flex items-center justify-center min-h-screen\">\n        <div className=\"animate-spin rounded-full h-12 w-12 border-b-2 border-primary\"></div>\n      </div>\n    );\n  }\n\n  return <>{children}</>;\n}","size":1556}}
+import { useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { routes } from '@/routes';
+
+interface RouteGuardProps {
+  children: React.ReactNode;
+}
+
+// System-level public routes (no need to register in routes.tsx)
+const SYSTEM_PUBLIC_ROUTES = ['/login', '/403', '/404'];
+
+// Derived from routes.tsx: all routes marked with public: true
+const routePublicPaths = routes.filter(r => r.public).map(r => r.path);
+
+const PUBLIC_ROUTES = [...SYSTEM_PUBLIC_ROUTES, ...routePublicPaths];
+
+function matchPublicRoute(path: string, patterns: string[]) {
+  return patterns.some(pattern => {
+    if (pattern.includes('*')) {
+      const regex = new RegExp('^' + pattern.replace('*', '.*') + '$');
+      return regex.test(path);
+    }
+    return path === pattern;
+  });
+}
+
+export function RouteGuard({ children }: RouteGuardProps) {
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (loading) return;
+
+    const isPublic = matchPublicRoute(location.pathname, PUBLIC_ROUTES);
+
+    if (!user && !isPublic) {
+      navigate('/login', { state: { from: location.pathname }, replace: true });
+    }
+  }, [user, loading, location.pathname, navigate]);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  return <>{children}</>;
+}

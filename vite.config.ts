@@ -1,1 +1,25 @@
-{"msg":"","status":0,"trace":"c057cfb36c3a1580ed27e3c395cd976a","data":{"content":"import { defineConfig } from \"vite\";\nimport { miaodaDevPlugin } from \"miaoda-sc-plugin\";\nimport react from \"@vitejs/plugin-react\";\nimport svgr from \"vite-plugin-svgr\";\nimport path from \"path\";\n\n// https://vite.dev/config/\nexport default defineConfig({\n  plugins: [\n    react(),\n    miaodaDevPlugin(),\n    svgr({\n      svgrOptions: {\n        icon: true,\n        exportType: \"named\",\n        namedExport: \"ReactComponent\",\n      },\n    }),\n  ],\n  resolve: {\n    alias: {\n      \"@\": path.resolve(__dirname, \"./src\"),\n    },\n  },\n});\n","size":530}}
+import { defineConfig } from "vite";
+import { miaodaDevPlugin } from "miaoda-sc-plugin";
+import react from "@vitejs/plugin-react";
+import svgr from "vite-plugin-svgr";
+import path from "path";
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    miaodaDevPlugin(),
+    svgr({
+      svgrOptions: {
+        icon: true,
+        exportType: "named",
+        namedExport: "ReactComponent",
+      },
+    }),
+  ],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+});

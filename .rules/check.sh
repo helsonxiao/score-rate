@@ -1,1 +1,41 @@
-{"msg":"","status":0,"trace":"8c19fe7c7c131f80133c519960db07c9","data":{"content":"#!/bin/bash\n\nast-grep scan -r .rules/SelectItem.yml\n\nast-grep scan -r .rules/contrast.yml\n\nast-grep scan -r .rules/supabase-google-sso.yml\n\nast-grep scan -r .rules/toast-hook.yml\n\nast-grep scan -r .rules/slot-nesting.yml\n\nast-grep scan -r .rules/require-button-interaction.yml\n\nast-grep scan -r .rules/supabase-edge-function-get-body.yml\n\nuseauth_output=$(ast-grep scan -r .rules/useAuth.yml 2>/dev/null)\n\nif [ -z \"$useauth_output\" ]; then\n    exit 0\nfi\n\nauthprovider_output=$(ast-grep scan -r .rules/authProvider.yml 2>/dev/null)\n\nif [ -n \"$authprovider_output\" ]; then\n    exit 0\nfi\n\necho \"=== ast-grep scan -r .rules/useAuth.yml output ===\"\necho \"$useauth_output\"\necho \"\"\necho \"=== ast-grep scan -r .rules/authProvider.yml output ===\"\necho \"$authprovider_output\"\necho \"\"\necho \"⚠️  Issue detected:\"\necho \"The code uses useAuth Hook but does not have AuthProvider component wrapping the components.\"\necho \"Please ensure that components using useAuth are wrapped with AuthProvider to provide proper authentication context.\"\necho \"\"\necho \"Suggested fixes:\"\necho \"1. Add AuthProvider wrapper in app.tsx or corresponding root component\"\necho \"2. Ensure all components using useAuth are within AuthProvider scope\"\n","size":1214}}
+#!/bin/bash
+
+ast-grep scan -r .rules/SelectItem.yml
+
+ast-grep scan -r .rules/contrast.yml
+
+ast-grep scan -r .rules/supabase-google-sso.yml
+
+ast-grep scan -r .rules/toast-hook.yml
+
+ast-grep scan -r .rules/slot-nesting.yml
+
+ast-grep scan -r .rules/require-button-interaction.yml
+
+ast-grep scan -r .rules/supabase-edge-function-get-body.yml
+
+useauth_output=$(ast-grep scan -r .rules/useAuth.yml 2>/dev/null)
+
+if [ -z "$useauth_output" ]; then
+    exit 0
+fi
+
+authprovider_output=$(ast-grep scan -r .rules/authProvider.yml 2>/dev/null)
+
+if [ -n "$authprovider_output" ]; then
+    exit 0
+fi
+
+echo "=== ast-grep scan -r .rules/useAuth.yml output ==="
+echo "$useauth_output"
+echo ""
+echo "=== ast-grep scan -r .rules/authProvider.yml output ==="
+echo "$authprovider_output"
+echo ""
+echo "⚠️  Issue detected:"
+echo "The code uses useAuth Hook but does not have AuthProvider component wrapping the components."
+echo "Please ensure that components using useAuth are wrapped with AuthProvider to provide proper authentication context."
+echo ""
+echo "Suggested fixes:"
+echo "1. Add AuthProvider wrapper in app.tsx or corresponding root component"
+echo "2. Ensure all components using useAuth are within AuthProvider scope"

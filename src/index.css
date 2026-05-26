@@ -1,1 +1,131 @@
-{"msg":"","status":0,"trace":"43c140dd5b196396c1d89d8771c3cb57","data":{"content":"/* stylelint-disable */\n@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n/* AI大赛打分系统 - 科技蓝设计系统 */\n\n@layer base {\n  :root {\n    --radius: 0.125rem;\n    /* 主色：科技蓝 #0F62FE → hsl(219 100% 53%) */\n    --primary: 219 100% 53%;\n    --primary-foreground: 0 0% 100%;\n    /* 背景：浅灰 #F4F4F4 */\n    --background: 0 0% 96%;\n    --foreground: 0 0% 8%;\n    /* 卡片：纯白 */\n    --card: 0 0% 100%;\n    --card-foreground: 0 0% 8%;\n    --popover: 0 0% 100%;\n    --popover-foreground: 0 0% 8%;\n    /* 次要色 */\n    --secondary: 219 20% 93%;\n    --secondary-foreground: 219 40% 20%;\n    /* 柔和 */\n    --muted: 0 0% 93%;\n    --muted-foreground: 0 0% 32%;\n    /* 强调：极浅蓝 */\n    --accent: 219 60% 94%;\n    --accent-foreground: 219 80% 30%;\n    /* 危险 */\n    --destructive: 0 72% 51%;\n    --destructive-foreground: 0 0% 100%;\n    /* 边框与输入 */\n    --border: 0 0% 87%;\n    --input: 0 0% 87%;\n    --ring: 219 100% 53%;\n    /* 成功/警告/信息 */\n    --success: 142 71% 45%;\n    --warning: 38 92% 50%;\n    --info: 199 89% 48%;\n    /* 图表色 */\n    --chart-1: 219 100% 53%;\n    --chart-2: 142 71% 45%;\n    --chart-3: 38 92% 50%;\n    --chart-4: 280 65% 60%;\n    --chart-5: 340 75% 55%;\n    /* 侧边栏 */\n    --sidebar-background: 219 30% 16%;\n    --sidebar-foreground: 0 0% 95%;\n    --sidebar-primary: 219 100% 63%;\n    --sidebar-primary-foreground: 0 0% 100%;\n    --sidebar-accent: 219 30% 24%;\n    --sidebar-accent-foreground: 0 0% 95%;\n    --sidebar-border: 219 25% 22%;\n    --sidebar-ring: 219 100% 53%;\n    /* 阴影 */\n    --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);\n    --shadow-hover: 0 8px 24px hsl(219 100% 53% / 0.18);\n    --shadow-overlay: 0 16px 48px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.10);\n    --gradient-primary: linear-gradient(135deg, hsl(219 100% 53%) 0%, hsl(219 100% 40%) 100%);\n  }\n\n  .dark {\n    --background: 219 30% 10%;\n    --foreground: 0 0% 92%;\n    --card: 219 25% 14%;\n    --card-foreground: 0 0% 92%;\n    --popover: 219 25% 14%;\n    --popover-foreground: 0 0% 92%;\n    --primary: 219 100% 60%;\n    --primary-foreground: 0 0% 100%;\n    --secondary: 219 20% 22%;\n    --secondary-foreground: 0 0% 92%;\n    --muted: 219 20% 18%;\n    --muted-foreground: 0 0% 60%;\n    --accent: 219 30% 12%;\n    --accent-foreground: 219 80% 75%;\n    --destructive: 0 62% 40%;\n    --destructive-foreground: 0 0% 100%;\n    --border: 219 20% 22%;\n    --input: 219 20% 22%;\n    --ring: 219 100% 60%;\n    --success: 142 60% 40%;\n    --warning: 38 85% 45%;\n    --info: 199 80% 43%;\n    --chart-1: 219 100% 60%;\n    --chart-2: 142 60% 40%;\n    --chart-3: 38 85% 50%;\n    --chart-4: 280 55% 60%;\n    --chart-5: 340 65% 55%;\n    --sidebar-background: 219 30% 8%;\n    --sidebar-foreground: 0 0% 90%;\n    --sidebar-primary: 219 100% 63%;\n    --sidebar-primary-foreground: 0 0% 100%;\n    --sidebar-accent: 219 30% 15%;\n    --sidebar-accent-foreground: 0 0% 90%;\n    --sidebar-border: 219 25% 15%;\n    --sidebar-ring: 219 100% 60%;\n    --shadow-card: 0 1px 3px rgba(0,0,0,0.30), 0 1px 2px rgba(0,0,0,0.20);\n    --shadow-hover: 0 8px 24px hsl(219 100% 53% / 0.25);\n    --shadow-overlay: 0 16px 48px rgba(0,0,0,0.40), 0 4px 16px rgba(0,0,0,0.30);\n    --gradient-primary: linear-gradient(135deg, hsl(219 100% 60%) 0%, hsl(219 100% 45%) 100%);\n  }\n}\n\n@layer base {\n  * {\n    @apply border-border;\n  }\n\n  body {\n    @apply bg-background text-foreground;\n  }\n}\n\n/* 打印样式：隐藏操作栏，只保留内容区 */\n@media print {\n  .no-print {\n    display: none !important;\n  }\n\n  body {\n    background: white !important;\n    color: black !important;\n  }\n\n  .print-area {\n    padding: 0 !important;\n  }\n}\n","size":3706}}
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AI大赛打分系统 - 科技蓝设计系统 */
+
+@layer base {
+  :root {
+    --radius: 0.125rem;
+    /* 主色：科技蓝 #0F62FE → hsl(219 100% 53%) */
+    --primary: 219 100% 53%;
+    --primary-foreground: 0 0% 100%;
+    /* 背景：浅灰 #F4F4F4 */
+    --background: 0 0% 96%;
+    --foreground: 0 0% 8%;
+    /* 卡片：纯白 */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+    /* 次要色 */
+    --secondary: 219 20% 93%;
+    --secondary-foreground: 219 40% 20%;
+    /* 柔和 */
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 32%;
+    /* 强调：极浅蓝 */
+    --accent: 219 60% 94%;
+    --accent-foreground: 219 80% 30%;
+    /* 危险 */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    /* 边框与输入 */
+    --border: 0 0% 87%;
+    --input: 0 0% 87%;
+    --ring: 219 100% 53%;
+    /* 成功/警告/信息 */
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+    --info: 199 89% 48%;
+    /* 图表色 */
+    --chart-1: 219 100% 53%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    /* 侧边栏 */
+    --sidebar-background: 219 30% 16%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 219 100% 63%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 219 30% 24%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 219 25% 22%;
+    --sidebar-ring: 219 100% 53%;
+    /* 阴影 */
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-hover: 0 8px 24px hsl(219 100% 53% / 0.18);
+    --shadow-overlay: 0 16px 48px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.10);
+    --gradient-primary: linear-gradient(135deg, hsl(219 100% 53%) 0%, hsl(219 100% 40%) 100%);
+  }
+
+  .dark {
+    --background: 219 30% 10%;
+    --foreground: 0 0% 92%;
+    --card: 219 25% 14%;
+    --card-foreground: 0 0% 92%;
+    --popover: 219 25% 14%;
+    --popover-foreground: 0 0% 92%;
+    --primary: 219 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 219 20% 22%;
+    --secondary-foreground: 0 0% 92%;
+    --muted: 219 20% 18%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 219 30% 12%;
+    --accent-foreground: 219 80% 75%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 219 20% 22%;
+    --input: 219 20% 22%;
+    --ring: 219 100% 60%;
+    --success: 142 60% 40%;
+    --warning: 38 85% 45%;
+    --info: 199 80% 43%;
+    --chart-1: 219 100% 60%;
+    --chart-2: 142 60% 40%;
+    --chart-3: 38 85% 50%;
+    --chart-4: 280 55% 60%;
+    --chart-5: 340 65% 55%;
+    --sidebar-background: 219 30% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 219 100% 63%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 219 30% 15%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 219 25% 15%;
+    --sidebar-ring: 219 100% 60%;
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.30), 0 1px 2px rgba(0,0,0,0.20);
+    --shadow-hover: 0 8px 24px hsl(219 100% 53% / 0.25);
+    --shadow-overlay: 0 16px 48px rgba(0,0,0,0.40), 0 4px 16px rgba(0,0,0,0.30);
+    --gradient-primary: linear-gradient(135deg, hsl(219 100% 60%) 0%, hsl(219 100% 45%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* 打印样式：隐藏操作栏，只保留内容区 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print-area {
+    padding: 0 !important;
+  }
+}
