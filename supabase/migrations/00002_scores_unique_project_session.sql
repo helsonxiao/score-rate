@@ -1,0 +1,1 @@
+{"msg":"","status":0,"trace":"ea1771a08d951af30662947716bd1fe8","data":{"content":"ALTER TABLE scores ADD CONSTRAINT scores_project_session_unique UNIQUE (project_id, session_id);","size":96}}

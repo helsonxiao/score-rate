@@ -1,0 +1,1 @@
+{"msg":"","status":0,"trace":"9adbf2dacd156b6a2693283be7731974","data":{"content":"CREATE UNIQUE INDEX scores_project_judge_unique ON public.scores (project_id, judge_id)\n  WHERE scorer_type = 'judge' AND judge_id IS NOT NULL;","size":143}}

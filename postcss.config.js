@@ -1,0 +1,1 @@
+{"msg":"","status":0,"trace":"8804be308bd3a79691572ecd509da03a","data":{"content":"export default {\n  plugins: {\n    tailwindcss: {},\n    autoprefixer: {},\n  },\n};\n","size":81}}

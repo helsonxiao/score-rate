@@ -1,0 +1,1 @@
+{"msg":"","status":0,"trace":"2ed67bd1e0a6ebcdc81aa25d2c209719","data":{"content":"declare module \"*.svg?react\" {\n  import React = require(\"react\");\n  export const ReactComponent: React.FC<React.SVGProps<SVGSVGElement>>;\n  const src: string;\n  export default src;\n}\n","size":183}}

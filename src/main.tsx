@@ -1,0 +1,1 @@
+{"msg":"","status":0,"trace":"86e5eb67e41e6b38bbe1d86d07d2e604","data":{"content":"import { createRoot } from \"react-dom/client\";\nimport \"./index.css\";\nimport App from \"./App.tsx\";\nimport { AppWrapper } from \"./components/common/PageMeta.tsx\";\n\ncreateRoot(document.getElementById(\"root\")!).render(\n  <AppWrapper>\n    <App />\n  </AppWrapper>\n);\n","size":261}}

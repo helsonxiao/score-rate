@@ -1,0 +1,4462 @@
+{
+    "msg": "",
+    "status": 0,
+    "trace": "c3be8f58a75a2655f0e0e426f1d50c5c",
+    "data": {
+        "files": [
+            {
+                "name": "00001_create_scoring_system_tables.sql",
+                "path": "/workspace/app-bah7gvt5qznl/supabase/migrations/00001_create_scoring_system_tables.sql",
+                "type": "file",
+                "size": 2453,
+                "modifiedAt": "2026-04-29T06:42:09Z"
+            },
+            {
+                "name": "00002_scores_unique_project_session.sql",
+                "path": "/workspace/app-bah7gvt5qznl/supabase/migrations/00002_scores_unique_project_session.sql",
+                "type": "file",
+                "size": 96,
+                "modifiedAt": "2026-05-06T05:25:51Z"
+            },
+            {
+                "name": "00003_allow_delete_scores_by_session.sql",
+                "path": "/workspace/app-bah7gvt5qznl/supabase/migrations/00003_allow_delete_scores_by_session.sql",
+                "type": "file",
+                "size": 184,
+                "modifiedAt": "2026-05-20T06:18:12Z"
+            },
+            {
+                "name": "00004_add_judge_max_votes.sql",
+                "path": "/workspace/app-bah7gvt5qznl/supabase/migrations/00004_add_judge_max_votes.sql",
+                "type": "file",
+                "size": 124,
+                "modifiedAt": "2026-05-22T15:33:50Z"
+            },
+            {
+                "name": "00005_add_scores_judge_unique_index.sql",
+                "path": "/workspace/app-bah7gvt5qznl/supabase/migrations/00005_add_scores_judge_unique_index.sql",
+                "type": "file",
+                "size": 143,
+                "modifiedAt": "2026-05-22T15:33:50Z"
+            },
+            {
+                "name": "00006_fix_scores_judge_unique_index.sql",
+                "path": "/workspace/app-bah7gvt5qznl/supabase/migrations/00006_fix_scores_judge_unique_index.sql",
+                "type": "file",
+                "size": 167,
+                "modifiedAt": "2026-05-22T15:37:06Z"
+            },
+            {
+                "name": "00007_fix_scores_judge_index_no_partial.sql",
+                "path": "/workspace/app-bah7gvt5qznl/supabase/migrations/00007_fix_scores_judge_index_no_partial.sql",
+                "type": "file",
+                "size": 138,
+                "modifiedAt": "2026-05-22T15:37:22Z"
+            },
+            {
+                "name": "AdminLayout.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/layouts/AdminLayout.tsx",
+                "type": "file",
+                "size": 5631,
+                "modifiedAt": "2026-05-19T06:26:58Z"
+            },
+            {
+                "name": "App.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/App.tsx",
+                "type": "file",
+                "size": 714,
+                "modifiedAt": "2026-04-29T06:49:41Z"
+            },
+            {
+                "name": "AudienceEntryPage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/score/AudienceEntryPage.tsx",
+                "type": "file",
+                "size": 3726,
+                "modifiedAt": "2026-05-22T16:13:39Z"
+            },
+            {
+                "name": "AuthContext.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/contexts/AuthContext.tsx",
+                "type": "file",
+                "size": 3588,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "EventsPage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/admin/EventsPage.tsx",
+                "type": "file",
+                "size": 23977,
+                "modifiedAt": "2026-05-22T04:46:56Z"
+            },
+            {
+                "name": "ExportPage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/admin/ExportPage.tsx",
+                "type": "file",
+                "size": 10825,
+                "modifiedAt": "2026-05-09T07:27:40Z"
+            },
+            {
+                "name": "ISO-IEC29500-4_2016",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "ISO-IEC29500-4_2016",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "IntersectObserver.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/common/IntersectObserver.tsx",
+                "type": "file",
+                "size": 583,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "JudgeEntryPage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/score/JudgeEntryPage.tsx",
+                "type": "file",
+                "size": 11095,
+                "modifiedAt": "2026-05-22T16:38:11Z"
+            },
+            {
+                "name": "LICENSE.txt",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/LICENSE.txt",
+                "type": "file",
+                "size": 1467,
+                "modifiedAt": "2026-05-12T07:11:19Z"
+            },
+            {
+                "name": "LICENSE.txt",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/LICENSE.txt",
+                "type": "file",
+                "size": 1467,
+                "modifiedAt": "2026-05-12T07:11:32Z"
+            },
+            {
+                "name": "LICENSE.txt",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/LICENSE.txt",
+                "type": "file",
+                "size": 11357,
+                "modifiedAt": "2026-05-12T07:11:42Z"
+            },
+            {
+                "name": "NotFound.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/NotFound.tsx",
+                "type": "file",
+                "size": 1612,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "PageMeta.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/common/PageMeta.tsx",
+                "type": "file",
+                "size": 533,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "PrintAudiencePage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/admin/PrintAudiencePage.tsx",
+                "type": "file",
+                "size": 3290,
+                "modifiedAt": "2026-05-20T06:26:24Z"
+            },
+            {
+                "name": "PrintJudgePage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/admin/PrintJudgePage.tsx",
+                "type": "file",
+                "size": 6043,
+                "modifiedAt": "2026-05-22T15:33:50Z"
+            },
+            {
+                "name": "ProjectListPage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/score/ProjectListPage.tsx",
+                "type": "file",
+                "size": 15721,
+                "modifiedAt": "2026-05-22T16:13:39Z"
+            },
+            {
+                "name": "README.md",
+                "path": "/workspace/app-bah7gvt5qznl/README.md",
+                "type": "file",
+                "size": 3504,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "RouteGuard.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/common/RouteGuard.tsx",
+                "type": "file",
+                "size": 1556,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/precious-metal-kline/SKILL.md",
+                "type": "file",
+                "size": 3610,
+                "modifiedAt": "2026-05-12T07:11:09Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/accurate-ocr/SKILL.md",
+                "type": "file",
+                "size": 1805,
+                "modifiedAt": "2026-05-12T07:10:50Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/short-text-tts/SKILL.md",
+                "type": "file",
+                "size": 2781,
+                "modifiedAt": "2026-05-12T07:10:37Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-geocoding/SKILL.md",
+                "type": "file",
+                "size": 2847,
+                "modifiedAt": "2026-05-12T07:10:43Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/driving-exam-questions/SKILL.md",
+                "type": "file",
+                "size": 11141,
+                "modifiedAt": "2026-05-12T07:11:08Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/enterprise-three-factor-auth/SKILL.md",
+                "type": "file",
+                "size": 8955,
+                "modifiedAt": "2026-05-12T07:10:37Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-comparison/SKILL.md",
+                "type": "file",
+                "size": 2226,
+                "modifiedAt": "2026-05-12T07:10:46Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/short-speech-recognition/SKILL.md",
+                "type": "file",
+                "size": 2853,
+                "modifiedAt": "2026-05-12T07:10:45Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-ip-geolocation/SKILL.md",
+                "type": "file",
+                "size": 9286,
+                "modifiedAt": "2026-05-12T07:11:11Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/sms-verification/SKILL.md",
+                "type": "file",
+                "size": 3021,
+                "modifiedAt": "2026-05-12T07:10:52Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-poi-detail/SKILL.md",
+                "type": "file",
+                "size": 2896,
+                "modifiedAt": "2026-05-12T07:11:04Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-encyclopedia/SKILL.md",
+                "type": "file",
+                "size": 2979,
+                "modifiedAt": "2026-05-12T07:10:38Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/sora-video-generation/SKILL.md",
+                "type": "file",
+                "size": 6566,
+                "modifiedAt": "2026-05-12T07:11:06Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/SKILL.md",
+                "type": "file",
+                "size": 4473,
+                "modifiedAt": "2026-05-12T07:10:40Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/taxi-receipt-ocr/SKILL.md",
+                "type": "file",
+                "size": 3803,
+                "modifiedAt": "2026-05-12T07:10:49Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/text-to-video/SKILL.md",
+                "type": "file",
+                "size": 6608,
+                "modifiedAt": "2026-05-12T07:10:39Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-poi-multidim-search/SKILL.md",
+                "type": "file",
+                "size": 14142,
+                "modifiedAt": "2026-05-12T07:11:15Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/text-translation/SKILL.md",
+                "type": "file",
+                "size": 8885,
+                "modifiedAt": "2026-05-12T07:10:51Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-region-search/SKILL.md",
+                "type": "file",
+                "size": 10893,
+                "modifiedAt": "2026-05-12T07:11:14Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/train-ticket-ocr/SKILL.md",
+                "type": "file",
+                "size": 2021,
+                "modifiedAt": "2026-05-12T07:10:49Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-search/SKILL.md",
+                "type": "file",
+                "size": 2073,
+                "modifiedAt": "2026-05-12T07:10:43Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/train-ticket-query/SKILL.md",
+                "type": "file",
+                "size": 3513,
+                "modifiedAt": "2026-05-12T07:10:58Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-recognition/SKILL.md",
+                "type": "file",
+                "size": 2657,
+                "modifiedAt": "2026-05-12T07:10:46Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-ai-search/SKILL.md",
+                "type": "file",
+                "size": 2617,
+                "modifiedAt": "2026-05-12T07:10:45Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-seo-keyword-ranking/SKILL.md",
+                "type": "file",
+                "size": 9382,
+                "modifiedAt": "2026-05-12T07:11:15Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/weather-forecast/SKILL.md",
+                "type": "file",
+                "size": 3230,
+                "modifiedAt": "2026-05-12T07:10:42Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-traffic-condition/SKILL.md",
+                "type": "file",
+                "size": 3869,
+                "modifiedAt": "2026-05-12T07:11:13Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/vertical-trending-list/SKILL.md",
+                "type": "file",
+                "size": 2762,
+                "modifiedAt": "2026-05-12T07:10:53Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/web-reader/SKILL.md",
+                "type": "file",
+                "size": 16915,
+                "modifiedAt": "2026-05-12T07:11:18Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/webpage-summarizer/SKILL.md",
+                "type": "file",
+                "size": 9443,
+                "modifiedAt": "2026-05-12T07:10:44Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/route-planning/SKILL.md",
+                "type": "file",
+                "size": 3876,
+                "modifiedAt": "2026-05-12T07:11:05Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/wenxin-text-generation/SKILL.md",
+                "type": "file",
+                "size": 2734,
+                "modifiedAt": "2026-05-12T07:10:40Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/rideshare-receipt-ocr/SKILL.md",
+                "type": "file",
+                "size": 3045,
+                "modifiedAt": "2026-05-12T07:10:48Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-weather-query/SKILL.md",
+                "type": "file",
+                "size": 4211,
+                "modifiedAt": "2026-05-12T07:11:12Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/realtime-express-tracking/SKILL.md",
+                "type": "file",
+                "size": 2033,
+                "modifiedAt": "2026-05-12T07:10:38Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/long-text-tts/SKILL.md",
+                "type": "file",
+                "size": 6270,
+                "modifiedAt": "2026-05-12T07:10:45Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/lottery-draw-query/SKILL.md",
+                "type": "file",
+                "size": 2462,
+                "modifiedAt": "2026-05-12T07:11:10Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/gemini-image-editing/SKILL.md",
+                "type": "file",
+                "size": 3675,
+                "modifiedAt": "2026-05-20T09:18:37Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/bus-ticket-ocr/SKILL.md",
+                "type": "file",
+                "size": 1932,
+                "modifiedAt": "2026-05-12T07:10:48Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ai-ppt-generator/SKILL.md",
+                "type": "file",
+                "size": 1923,
+                "modifiedAt": "2026-05-12T07:10:56Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/id-card-ocr/SKILL.md",
+                "type": "file",
+                "size": 2356,
+                "modifiedAt": "2026-05-12T07:10:50Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-chat/SKILL.md",
+                "type": "file",
+                "size": 2628,
+                "modifiedAt": "2026-05-12T07:11:04Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/company-hiring-data/SKILL.md",
+                "type": "file",
+                "size": 2067,
+                "modifiedAt": "2026-05-12T07:10:59Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/trending-list/SKILL.md",
+                "type": "file",
+                "size": 10217,
+                "modifiedAt": "2026-05-12T07:10:55Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/id-card-two-factor-auth/SKILL.md",
+                "type": "file",
+                "size": 10562,
+                "modifiedAt": "2026-05-12T07:10:39Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-image-to-image/SKILL.md",
+                "type": "file",
+                "size": 3071,
+                "modifiedAt": "2026-05-12T07:11:00Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-image-to-video/SKILL.md",
+                "type": "file",
+                "size": 11106,
+                "modifiedAt": "2026-05-12T07:11:02Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/company-info-lookup/SKILL.md",
+                "type": "file",
+                "size": 2298,
+                "modifiedAt": "2026-05-12T07:10:55Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-subject-to-video/SKILL.md",
+                "type": "file",
+                "size": 7714,
+                "modifiedAt": "2026-05-12T07:11:03Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-generation-advanced/SKILL.md",
+                "type": "file",
+                "size": 5348,
+                "modifiedAt": "2026-05-12T07:10:56Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-text-to-image/SKILL.md",
+                "type": "file",
+                "size": 3325,
+                "modifiedAt": "2026-05-12T07:10:59Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/currency-exchange-rate/SKILL.md",
+                "type": "file",
+                "size": 9457,
+                "modifiedAt": "2026-05-12T07:10:54Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-video-generation/SKILL.md",
+                "type": "file",
+                "size": 6542,
+                "modifiedAt": "2026-05-12T07:11:17Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-text-to-video/SKILL.md",
+                "type": "file",
+                "size": 7997,
+                "modifiedAt": "2026-05-12T07:11:01Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-tts/SKILL.md",
+                "type": "file",
+                "size": 4096,
+                "modifiedAt": "2026-05-12T07:10:58Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/vehicle-traffic-restriction/SKILL.md",
+                "type": "file",
+                "size": 2235,
+                "modifiedAt": "2026-05-12T07:11:07Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-generation-super/SKILL.md",
+                "type": "file",
+                "size": 8590,
+                "modifiedAt": "2026-05-21T06:13:45Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/multimodal-llm/SKILL.md",
+                "type": "file",
+                "size": 2631,
+                "modifiedAt": "2026-05-12T07:10:39Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-to-video/SKILL.md",
+                "type": "file",
+                "size": 5996,
+                "modifiedAt": "2026-05-12T07:10:44Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/phone-location-lookup/SKILL.md",
+                "type": "file",
+                "size": 8013,
+                "modifiedAt": "2026-05-12T07:10:54Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-understanding/SKILL.md",
+                "type": "file",
+                "size": 4659,
+                "modifiedAt": "2026-05-12T07:10:51Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/isbn-lookup/SKILL.md",
+                "type": "file",
+                "size": 8501,
+                "modifiedAt": "2026-05-12T07:10:54Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-omni-image-generation/SKILL.md",
+                "type": "file",
+                "size": 4869,
+                "modifiedAt": "2026-05-12T07:11:16Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-image-expand/SKILL.md",
+                "type": "file",
+                "size": 5322,
+                "modifiedAt": "2026-05-12T07:11:17Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/object-scene-recognition/SKILL.md",
+                "type": "file",
+                "size": 2599,
+                "modifiedAt": "2026-05-12T07:10:50Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/document-format-conversion/SKILL.md",
+                "type": "file",
+                "size": 6086,
+                "modifiedAt": "2026-05-12T07:10:43Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/air-ticket-ocr/SKILL.md",
+                "type": "file",
+                "size": 2032,
+                "modifiedAt": "2026-05-12T07:10:48Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/patent-search/SKILL.md",
+                "type": "file",
+                "size": 2267,
+                "modifiedAt": "2026-05-12T07:10:53Z"
+            },
+            {
+                "name": "SKILL.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-image-to-video/SKILL.md",
+                "type": "file",
+                "size": 4359,
+                "modifiedAt": "2026-05-12T07:10:57Z"
+            },
+            {
+                "name": "SamplePage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/SamplePage.tsx",
+                "type": "file",
+                "size": 284,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "ScoreLayout.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/layouts/ScoreLayout.tsx",
+                "type": "file",
+                "size": 2705,
+                "modifiedAt": "2026-05-22T16:38:11Z"
+            },
+            {
+                "name": "ScorePage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/score/ScorePage.tsx",
+                "type": "file",
+                "size": 25699,
+                "modifiedAt": "2026-05-22T16:38:11Z"
+            },
+            {
+                "name": "ScoringControlPage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/admin/ScoringControlPage.tsx",
+                "type": "file",
+                "size": 9953,
+                "modifiedAt": "2026-05-20T06:27:26Z"
+            },
+            {
+                "name": "SelectItem.yml",
+                "path": "/workspace/app-bah7gvt5qznl/.rules/SelectItem.yml",
+                "type": "file",
+                "size": 771,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "StatsPage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/admin/StatsPage.tsx",
+                "type": "file",
+                "size": 19386,
+                "modifiedAt": "2026-05-22T15:33:50Z"
+            },
+            {
+                "name": "WeightsPage.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/admin/WeightsPage.tsx",
+                "type": "file",
+                "size": 14096,
+                "modifiedAt": "2026-05-22T15:33:50Z"
+            },
+            {
+                "name": "__init__.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/__init__.py",
+                "type": "file",
+                "size": 0,
+                "modifiedAt": "2026-05-12T07:11:24Z"
+            },
+            {
+                "name": "__init__.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/scripts/__init__.py",
+                "type": "file",
+                "size": 75,
+                "modifiedAt": "2026-05-12T07:11:40Z"
+            },
+            {
+                "name": "__init__.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/validators/__init__.py",
+                "type": "file",
+                "size": 336,
+                "modifiedAt": "2026-05-12T07:11:31Z"
+            },
+            {
+                "name": "__init__.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/scripts/__init__.py",
+                "type": "file",
+                "size": 0,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "__init__.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/scripts/validation/__init__.py",
+                "type": "file",
+                "size": 336,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "__init__.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/helpers/__init__.py",
+                "type": "file",
+                "size": 0,
+                "modifiedAt": "2026-05-12T07:11:25Z"
+            },
+            {
+                "name": "accordion.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/accordion.tsx",
+                "type": "file",
+                "size": 2001,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "accurate-basic-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/accurate-ocr/references/accurate-basic-api.md",
+                "type": "file",
+                "size": 15256,
+                "modifiedAt": "2026-05-12T07:10:50Z"
+            },
+            {
+                "name": "accurate-ocr",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/accurate-ocr",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "add_slide.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/add_slide.py",
+                "type": "file",
+                "size": 7099,
+                "modifiedAt": "2026-05-12T07:11:24Z"
+            },
+            {
+                "name": "admin",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/admin",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "advanced-general-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/object-scene-recognition/references/advanced-general-api.md",
+                "type": "file",
+                "size": 12125,
+                "modifiedAt": "2026-05-12T07:10:50Z"
+            },
+            {
+                "name": "agents",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/agents",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "aggregate_benchmark.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/scripts/aggregate_benchmark.py",
+                "type": "file",
+                "size": 14712,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "ai-ppt-generator",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ai-ppt-generator",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "ai-search-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-search/references/ai-search-api.md",
+                "type": "file",
+                "size": 11863,
+                "modifiedAt": "2026-05-12T07:10:43Z"
+            },
+            {
+                "name": "ai-search-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-ai-search/references/ai-search-api.md",
+                "type": "file",
+                "size": 26202,
+                "modifiedAt": "2026-05-12T07:10:45Z"
+            },
+            {
+                "name": "air-ticket-ocr",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/air-ticket-ocr",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "air-ticket-ocr-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/air-ticket-ocr/references/air-ticket-ocr-api.md",
+                "type": "file",
+                "size": 14020,
+                "modifiedAt": "2026-05-12T07:10:49Z"
+            },
+            {
+                "name": "alert-dialog.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/alert-dialog.tsx",
+                "type": "file",
+                "size": 4419,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "alert.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/alert.tsx",
+                "type": "file",
+                "size": 1598,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "analyzer.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/agents/analyzer.md",
+                "type": "file",
+                "size": 10376,
+                "modifiedAt": "2026-05-12T07:11:43Z"
+            },
+            {
+                "name": "api-skill-template.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/references/api-skill-template.md",
+                "type": "file",
+                "size": 23396,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/deepresearch/references/api.md",
+                "type": "file",
+                "size": 7362,
+                "modifiedAt": "2026-05-12T07:11:46Z"
+            },
+            {
+                "name": "app.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/login/references/app.md",
+                "type": "file",
+                "size": 13761,
+                "modifiedAt": "2026-05-12T07:22:43Z"
+            },
+            {
+                "name": "around-search-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-poi-detail/references/around-search-api.md",
+                "type": "file",
+                "size": 10320,
+                "modifiedAt": "2026-05-12T07:11:04Z"
+            },
+            {
+                "name": "aspect-ratio.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/aspect-ratio.tsx",
+                "type": "file",
+                "size": 140,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "assets",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/assets",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "avatar.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/avatar.tsx",
+                "type": "file",
+                "size": 1419,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "badge.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/badge.tsx",
+                "type": "file",
+                "size": 1140,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "baidu-ai-search",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-ai-search",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "baidu-encyclopedia",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-encyclopedia",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "baidu-geocoding",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-geocoding",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "baidu-ip-geolocation",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-ip-geolocation",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "baidu-poi-detail",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-poi-detail",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "baidu-poi-multidim-search",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-poi-multidim-search",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "baidu-region-search",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-region-search",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "baidu-search",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-search",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "baidu-seo-keyword-ranking",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-seo-keyword-ranking",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "baidu-traffic-condition",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-traffic-condition",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "baidu-weather-query",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-weather-query",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "baike-lemma-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-encyclopedia/references/baike-lemma-api.md",
+                "type": "file",
+                "size": 9718,
+                "modifiedAt": "2026-05-12T07:10:38Z"
+            },
+            {
+                "name": "base.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/scripts/validation/base.py",
+                "type": "file",
+                "size": 40056,
+                "modifiedAt": "2026-05-12T07:11:40Z"
+            },
+            {
+                "name": "base.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/validators/base.py",
+                "type": "file",
+                "size": 33163,
+                "modifiedAt": "2026-05-12T07:11:31Z"
+            },
+            {
+                "name": "biome.json",
+                "path": "/workspace/app-bah7gvt5qznl/biome.json",
+                "type": "file",
+                "size": 861,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "blocklist-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/references/blocklist-api.md",
+                "type": "file",
+                "size": 6873,
+                "modifiedAt": "2026-05-12T07:10:41Z"
+            },
+            {
+                "name": "blockrank-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/references/blockrank-api.md",
+                "type": "file",
+                "size": 7962,
+                "modifiedAt": "2026-05-12T07:10:41Z"
+            },
+            {
+                "name": "breadcrumb.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/breadcrumb.tsx",
+                "type": "file",
+                "size": 2712,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "bus-ticket-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/bus-ticket-ocr/references/bus-ticket-api.md",
+                "type": "file",
+                "size": 12312,
+                "modifiedAt": "2026-05-12T07:10:48Z"
+            },
+            {
+                "name": "bus-ticket-ocr",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/bus-ticket-ocr",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "business4-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/company-info-lookup/references/business4-api.md",
+                "type": "file",
+                "size": 19231,
+                "modifiedAt": "2026-05-12T07:10:55Z"
+            },
+            {
+                "name": "button.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/button.tsx",
+                "type": "file",
+                "size": 1902,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "caipiao-class-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/lottery-draw-query/references/caipiao-class-api.md",
+                "type": "file",
+                "size": 6405,
+                "modifiedAt": "2026-05-12T07:11:10Z"
+            },
+            {
+                "name": "caipiao-history-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/lottery-draw-query/references/caipiao-history-api.md",
+                "type": "file",
+                "size": 9462,
+                "modifiedAt": "2026-05-12T07:11:10Z"
+            },
+            {
+                "name": "caipiao-query-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/lottery-draw-query/references/caipiao-query-api.md",
+                "type": "file",
+                "size": 8211,
+                "modifiedAt": "2026-05-12T07:11:10Z"
+            },
+            {
+                "name": "caipiao-winning-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/lottery-draw-query/references/caipiao-winning-api.md",
+                "type": "file",
+                "size": 9731,
+                "modifiedAt": "2026-05-12T07:11:11Z"
+            },
+            {
+                "name": "calendar.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/calendar.tsx",
+                "type": "file",
+                "size": 7555,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "card.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/card.tsx",
+                "type": "file",
+                "size": 1828,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "carousel.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/carousel.tsx",
+                "type": "file",
+                "size": 6210,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "chart.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/chart.tsx",
+                "type": "file",
+                "size": 10763,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "chat-completions-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/multimodal-llm/references/chat-completions-api.md",
+                "type": "file",
+                "size": 30344,
+                "modifiedAt": "2026-05-12T07:10:40Z"
+            },
+            {
+                "name": "chat-completions-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/wenxin-text-generation/references/chat-completions-api.md",
+                "type": "file",
+                "size": 23275,
+                "modifiedAt": "2026-05-12T07:10:40Z"
+            },
+            {
+                "name": "chatcompletion-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-chat/references/chatcompletion-api.md",
+                "type": "file",
+                "size": 20861,
+                "modifiedAt": "2026-05-12T07:11:04Z"
+            },
+            {
+                "name": "check.sh",
+                "path": "/workspace/app-bah7gvt5qznl/.rules/check.sh",
+                "type": "file",
+                "size": 1214,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "check_bounding_boxes.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/scripts/check_bounding_boxes.py",
+                "type": "file",
+                "size": 3506,
+                "modifiedAt": "2026-05-12T07:11:20Z"
+            },
+            {
+                "name": "check_bounding_boxes_test.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/scripts/check_bounding_boxes_test.py",
+                "type": "file",
+                "size": 8890,
+                "modifiedAt": "2026-05-12T07:11:20Z"
+            },
+            {
+                "name": "check_fillable_fields.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/scripts/check_fillable_fields.py",
+                "type": "file",
+                "size": 338,
+                "modifiedAt": "2026-05-12T07:11:20Z"
+            },
+            {
+                "name": "checkbox.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/checkbox.tsx",
+                "type": "file",
+                "size": 1045,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "clean.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/clean.py",
+                "type": "file",
+                "size": 9682,
+                "modifiedAt": "2026-05-12T07:11:24Z"
+            },
+            {
+                "name": "collapsible.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/collapsible.tsx",
+                "type": "file",
+                "size": 315,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "command-ppt-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ai-ppt-generator/references/command-ppt-api.md",
+                "type": "file",
+                "size": 18747,
+                "modifiedAt": "2026-05-12T07:10:56Z"
+            },
+            {
+                "name": "command.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/command.tsx",
+                "type": "file",
+                "size": 4887,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "comments.xml",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/scripts/templates/comments.xml",
+                "type": "file",
+                "size": 2635,
+                "modifiedAt": "2026-05-12T07:11:41Z"
+            },
+            {
+                "name": "commentsExtended.xml",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/scripts/templates/commentsExtended.xml",
+                "type": "file",
+                "size": 2643,
+                "modifiedAt": "2026-05-12T07:11:41Z"
+            },
+            {
+                "name": "commentsExtensible.xml",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/scripts/templates/commentsExtensible.xml",
+                "type": "file",
+                "size": 2739,
+                "modifiedAt": "2026-05-12T07:11:41Z"
+            },
+            {
+                "name": "commentsIds.xml",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/scripts/templates/commentsIds.xml",
+                "type": "file",
+                "size": 2651,
+                "modifiedAt": "2026-05-12T07:11:41Z"
+            },
+            {
+                "name": "common",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/common",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "company-hiring-data",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/company-hiring-data",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "company-info-lookup",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/company-info-lookup",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "comparator.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/agents/comparator.md",
+                "type": "file",
+                "size": 7287,
+                "modifiedAt": "2026-05-12T07:11:43Z"
+            },
+            {
+                "name": "components",
+                "path": "/workspace/app-bah7gvt5qznl/src/components",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "components.json",
+                "path": "/workspace/app-bah7gvt5qznl/components.json",
+                "type": "file",
+                "size": 442,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "context-menu.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/context-menu.tsx",
+                "type": "file",
+                "size": 7420,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "contexts",
+                "path": "/workspace/app-bah7gvt5qznl/src/contexts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:28Z"
+            },
+            {
+                "name": "contrast.yml",
+                "path": "/workspace/app-bah7gvt5qznl/.rules/contrast.yml",
+                "type": "file",
+                "size": 3066,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "convert_pdf_to_images.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/scripts/convert_pdf_to_images.py",
+                "type": "file",
+                "size": 1218,
+                "modifiedAt": "2026-05-12T07:11:21Z"
+            },
+            {
+                "name": "create-task-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-to-video/references/create-task-api.md",
+                "type": "file",
+                "size": 10912,
+                "modifiedAt": "2026-05-12T07:10:44Z"
+            },
+            {
+                "name": "create_validation_image.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/scripts/create_validation_image.py",
+                "type": "file",
+                "size": 1629,
+                "modifiedAt": "2026-05-12T07:11:21Z"
+            },
+            {
+                "name": "currency-exchange-rate",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/currency-exchange-rate",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "data-analysis",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/data-analysis",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "db",
+                "path": "/workspace/app-bah7gvt5qznl/src/db",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:28Z"
+            },
+            {
+                "name": "deepresearch",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/deepresearch",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "deepresearch.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/deepresearch/scripts/deepresearch.py",
+                "type": "file",
+                "size": 16862,
+                "modifiedAt": "2026-05-12T07:11:46Z"
+            },
+            {
+                "name": "design-system.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/references/design-system.md",
+                "type": "file",
+                "size": 15043,
+                "modifiedAt": "2026-05-12T07:11:23Z"
+            },
+            {
+                "name": "detail-search-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-poi-detail/references/detail-search-api.md",
+                "type": "file",
+                "size": 10174,
+                "modifiedAt": "2026-05-12T07:11:04Z"
+            },
+            {
+                "name": "dialog.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/dialog.tsx",
+                "type": "file",
+                "size": 3835,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "direction-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/route-planning/references/direction-api.md",
+                "type": "file",
+                "size": 11851,
+                "modifiedAt": "2026-05-12T07:11:05Z"
+            },
+            {
+                "name": "district-weather-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-weather-query/references/district-weather-api.md",
+                "type": "file",
+                "size": 9290,
+                "modifiedAt": "2026-05-12T07:11:12Z"
+            },
+            {
+                "name": "dml-chart.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+                "type": "file",
+                "size": 74984,
+                "modifiedAt": "2026-05-12T07:11:34Z"
+            },
+            {
+                "name": "dml-chart.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+                "type": "file",
+                "size": 74984,
+                "modifiedAt": "2026-05-12T07:11:25Z"
+            },
+            {
+                "name": "dml-chartDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+                "type": "file",
+                "size": 6956,
+                "modifiedAt": "2026-05-12T07:11:34Z"
+            },
+            {
+                "name": "dml-chartDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+                "type": "file",
+                "size": 6956,
+                "modifiedAt": "2026-05-12T07:11:25Z"
+            },
+            {
+                "name": "dml-diagram.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+                "type": "file",
+                "size": 51302,
+                "modifiedAt": "2026-05-12T07:11:34Z"
+            },
+            {
+                "name": "dml-diagram.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+                "type": "file",
+                "size": 51302,
+                "modifiedAt": "2026-05-12T07:11:25Z"
+            },
+            {
+                "name": "dml-lockedCanvas.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+                "type": "file",
+                "size": 624,
+                "modifiedAt": "2026-05-12T07:11:34Z"
+            },
+            {
+                "name": "dml-lockedCanvas.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+                "type": "file",
+                "size": 624,
+                "modifiedAt": "2026-05-12T07:11:25Z"
+            },
+            {
+                "name": "dml-main.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+                "type": "file",
+                "size": 152039,
+                "modifiedAt": "2026-05-12T07:11:34Z"
+            },
+            {
+                "name": "dml-main.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+                "type": "file",
+                "size": 152039,
+                "modifiedAt": "2026-05-12T07:11:26Z"
+            },
+            {
+                "name": "dml-picture.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+                "type": "file",
+                "size": 1231,
+                "modifiedAt": "2026-05-12T07:11:35Z"
+            },
+            {
+                "name": "dml-picture.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+                "type": "file",
+                "size": 1231,
+                "modifiedAt": "2026-05-12T07:11:26Z"
+            },
+            {
+                "name": "dml-spreadsheetDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+                "type": "file",
+                "size": 8862,
+                "modifiedAt": "2026-05-12T07:11:35Z"
+            },
+            {
+                "name": "dml-spreadsheetDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+                "type": "file",
+                "size": 8862,
+                "modifiedAt": "2026-05-12T07:11:26Z"
+            },
+            {
+                "name": "dml-wordprocessingDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+                "type": "file",
+                "size": 14795,
+                "modifiedAt": "2026-05-12T07:11:35Z"
+            },
+            {
+                "name": "dml-wordprocessingDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+                "type": "file",
+                "size": 14795,
+                "modifiedAt": "2026-05-12T07:11:26Z"
+            },
+            {
+                "name": "doc-convert-query-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/document-format-conversion/references/doc-convert-query-api.md",
+                "type": "file",
+                "size": 9964,
+                "modifiedAt": "2026-05-12T07:10:43Z"
+            },
+            {
+                "name": "doc-convert-submit-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/document-format-conversion/references/doc-convert-submit-api.md",
+                "type": "file",
+                "size": 9396,
+                "modifiedAt": "2026-05-12T07:10:44Z"
+            },
+            {
+                "name": "docs",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/docs",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "docs",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/docs",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "docs",
+                "path": "/workspace/app-bah7gvt5qznl/docs",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:28Z"
+            },
+            {
+                "name": "document-format-conversion",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/document-format-conversion",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "document.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/scripts/document.py",
+                "type": "file",
+                "size": 50504,
+                "modifiedAt": "2026-05-12T07:11:40Z"
+            },
+            {
+                "name": "docx",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "docx-js.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/docx-js.md",
+                "type": "file",
+                "size": 16509,
+                "modifiedAt": "2026-05-12T07:11:33Z"
+            },
+            {
+                "name": "docx.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/validators/docx.py",
+                "type": "file",
+                "size": 16381,
+                "modifiedAt": "2026-05-12T07:11:31Z"
+            },
+            {
+                "name": "docx.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/scripts/validation/docx.py",
+                "type": "file",
+                "size": 10036,
+                "modifiedAt": "2026-05-12T07:11:40Z"
+            },
+            {
+                "name": "drawer.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/drawer.tsx",
+                "type": "file",
+                "size": 3007,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "driving-exam-questions",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/driving-exam-questions",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "dropdown-menu.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/dropdown-menu.tsx",
+                "type": "file",
+                "size": 7606,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "dropzone.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/dropzone.tsx",
+                "type": "file",
+                "size": 7615,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "ecma",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ecma",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "ecma",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ecma",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "editing.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/references/editing.md",
+                "type": "file",
+                "size": 8433,
+                "modifiedAt": "2026-05-12T07:11:23Z"
+            },
+            {
+                "name": "enterprise-three-factor-auth",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/enterprise-three-factor-auth",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "eval-viewer",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/eval-viewer",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "eval_review.html",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/assets/eval_review.html",
+                "type": "file",
+                "size": 7058,
+                "modifiedAt": "2026-05-12T07:11:43Z"
+            },
+            {
+                "name": "evaluation-by-skill-flywheel.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/docs/evaluation-by-skill-flywheel.md",
+                "type": "file",
+                "size": 13842,
+                "modifiedAt": "2026-05-12T07:11:33Z"
+            },
+            {
+                "name": "evaluation-by-skill-flywheel.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/docs/evaluation-by-skill-flywheel.md",
+                "type": "file",
+                "size": 10630,
+                "modifiedAt": "2026-05-12T07:11:20Z"
+            },
+            {
+                "name": "extract_form_field_info.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/scripts/extract_form_field_info.py",
+                "type": "file",
+                "size": 6189,
+                "modifiedAt": "2026-05-12T07:11:21Z"
+            },
+            {
+                "name": "face-comparison",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-comparison",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "face-comparison-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-comparison/references/face-comparison-api.md",
+                "type": "file",
+                "size": 12518,
+                "modifiedAt": "2026-05-12T07:10:46Z"
+            },
+            {
+                "name": "face-recognition",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-recognition",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "face-search-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-recognition/references/face-search-api.md",
+                "type": "file",
+                "size": 8814,
+                "modifiedAt": "2026-05-12T07:10:46Z"
+            },
+            {
+                "name": "fill_fillable_fields.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/scripts/fill_fillable_fields.py",
+                "type": "file",
+                "size": 5389,
+                "modifiedAt": "2026-05-12T07:11:21Z"
+            },
+            {
+                "name": "fill_pdf_form_with_annotations.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/scripts/fill_pdf_form_with_annotations.py",
+                "type": "file",
+                "size": 3680,
+                "modifiedAt": "2026-05-12T07:11:21Z"
+            },
+            {
+                "name": "form.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/form.tsx",
+                "type": "file",
+                "size": 4189,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "forms.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/forms.md",
+                "type": "file",
+                "size": 9438,
+                "modifiedAt": "2026-05-12T07:11:20Z"
+            },
+            {
+                "name": "fouth-edition",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ecma/fouth-edition",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "fouth-edition",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ecma/fouth-edition",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "gemini-image-edit-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/gemini-image-editing/references/gemini-image-edit-api.md",
+                "type": "file",
+                "size": 17472,
+                "modifiedAt": "2026-05-20T09:18:37Z"
+            },
+            {
+                "name": "gemini-image-editing",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/gemini-image-editing",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "generate_report.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/scripts/generate_report.py",
+                "type": "file",
+                "size": 13248,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "generate_review.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/eval-viewer/generate_review.py",
+                "type": "file",
+                "size": 16776,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "geocoding-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-geocoding/references/geocoding-api.md",
+                "type": "file",
+                "size": 9773,
+                "modifiedAt": "2026-05-12T07:10:43Z"
+            },
+            {
+                "name": "get-express-list-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/realtime-express-tracking/references/get-express-list-api.md",
+                "type": "file",
+                "size": 8456,
+                "modifiedAt": "2026-05-12T07:10:38Z"
+            },
+            {
+                "name": "global.d.ts",
+                "path": "/workspace/app-bah7gvt5qznl/src/global.d.ts",
+                "type": "file",
+                "size": 92,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "grader.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/agents/grader.md",
+                "type": "file",
+                "size": 9049,
+                "modifiedAt": "2026-05-12T07:11:43Z"
+            },
+            {
+                "name": "group-getusers-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-recognition/references/group-getusers-api.md",
+                "type": "file",
+                "size": 5540,
+                "modifiedAt": "2026-05-12T07:10:47Z"
+            },
+            {
+                "name": "helloworld.sh",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/wenxin-text-generation/scripts/helloworld.sh",
+                "type": "file",
+                "size": 3734,
+                "modifiedAt": "2026-05-12T07:10:40Z"
+            },
+            {
+                "name": "helpers",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/helpers",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "hire-overview-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/company-hiring-data/references/hire-overview-api.md",
+                "type": "file",
+                "size": 8469,
+                "modifiedAt": "2026-05-12T07:10:59Z"
+            },
+            {
+                "name": "hire-statistics-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/company-hiring-data/references/hire-statistics-api.md",
+                "type": "file",
+                "size": 10127,
+                "modifiedAt": "2026-05-12T07:10:59Z"
+            },
+            {
+                "name": "hooks",
+                "path": "/workspace/app-bah7gvt5qznl/src/hooks",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:28Z"
+            },
+            {
+                "name": "hover-card.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/hover-card.tsx",
+                "type": "file",
+                "size": 1237,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "id-card-ocr",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/id-card-ocr",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "id-card-two-factor-auth",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/id-card-two-factor-auth",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "id-card-two-factor-auth-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/id-card-two-factor-auth/references/id-card-two-factor-auth-api.md",
+                "type": "file",
+                "size": 4734,
+                "modifiedAt": "2026-05-12T07:10:39Z"
+            },
+            {
+                "name": "idcard-ocr-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/id-card-ocr/references/idcard-ocr-api.md",
+                "type": "file",
+                "size": 15110,
+                "modifiedAt": "2026-05-12T07:10:50Z"
+            },
+            {
+                "name": "image-edits-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-generation-super/references/image-edits-api.md",
+                "type": "file",
+                "size": 11050,
+                "modifiedAt": "2026-05-21T06:13:45Z"
+            },
+            {
+                "name": "image-generation-advanced",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-generation-advanced",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "image-generation-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-text-to-image/references/image-generation-api.md",
+                "type": "file",
+                "size": 18381,
+                "modifiedAt": "2026-05-12T07:10:59Z"
+            },
+            {
+                "name": "image-generation-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-generation-advanced/references/image-generation-api.md",
+                "type": "file",
+                "size": 36009,
+                "modifiedAt": "2026-05-12T07:10:56Z"
+            },
+            {
+                "name": "image-generation-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-image-to-image/references/image-generation-api.md",
+                "type": "file",
+                "size": 17986,
+                "modifiedAt": "2026-05-12T07:11:00Z"
+            },
+            {
+                "name": "image-generation-super",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-generation-super",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "image-generations-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-generation-super/references/image-generations-api.md",
+                "type": "file",
+                "size": 9819,
+                "modifiedAt": "2026-05-21T06:13:45Z"
+            },
+            {
+                "name": "image-to-video",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-to-video",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "image-understanding",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-understanding",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "image-understanding-request-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-understanding/references/image-understanding-request-api.md",
+                "type": "file",
+                "size": 11308,
+                "modifiedAt": "2026-05-12T07:10:51Z"
+            },
+            {
+                "name": "image-understanding-result-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-understanding/references/image-understanding-result-api.md",
+                "type": "file",
+                "size": 9747,
+                "modifiedAt": "2026-05-12T07:10:51Z"
+            },
+            {
+                "name": "image-upload",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-upload",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "image2video-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-image-to-video/references/image2video-api.md",
+                "type": "file",
+                "size": 29144,
+                "modifiedAt": "2026-05-12T07:10:57Z"
+            },
+            {
+                "name": "improve_description.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/scripts/improve_description.py",
+                "type": "file",
+                "size": 10919,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "index.css",
+                "path": "/workspace/app-bah7gvt5qznl/src/index.css",
+                "type": "file",
+                "size": 3706,
+                "modifiedAt": "2026-05-20T06:27:42Z"
+            },
+            {
+                "name": "index.html",
+                "path": "/workspace/app-bah7gvt5qznl/index.html",
+                "type": "file",
+                "size": 332,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "index.ts",
+                "path": "/workspace/app-bah7gvt5qznl/src/types/index.ts",
+                "type": "file",
+                "size": 1414,
+                "modifiedAt": "2026-05-22T15:33:50Z"
+            },
+            {
+                "name": "input-otp.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/input-otp.tsx",
+                "type": "file",
+                "size": 2143,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "input.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/input.tsx",
+                "type": "file",
+                "size": 768,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "isbn-lookup",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/isbn-lookup",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "kbd.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/kbd.tsx",
+                "type": "file",
+                "size": 862,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "kdi-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/realtime-express-tracking/references/kdi-api.md",
+                "type": "file",
+                "size": 15466,
+                "modifiedAt": "2026-05-12T07:10:38Z"
+            },
+            {
+                "name": "kline-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/references/kline-api.md",
+                "type": "file",
+                "size": 7097,
+                "modifiedAt": "2026-05-12T07:10:41Z"
+            },
+            {
+                "name": "kling-image-expand",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-image-expand",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "kling-image-expand-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-image-expand/references/kling-image-expand-api.md",
+                "type": "file",
+                "size": 27197,
+                "modifiedAt": "2026-05-12T07:11:17Z"
+            },
+            {
+                "name": "kling-image-to-video",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-image-to-video",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "kling-omni-image-generation",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-omni-image-generation",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "kling-video-generation",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-video-generation",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "label.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/label.tsx",
+                "type": "file",
+                "size": 724,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "layouts",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/layouts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "lib",
+                "path": "/workspace/app-bah7gvt5qznl/src/lib",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:28Z"
+            },
+            {
+                "name": "location-weather-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-weather-query/references/location-weather-api.md",
+                "type": "file",
+                "size": 12390,
+                "modifiedAt": "2026-05-12T07:11:12Z"
+            },
+            {
+                "name": "login",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/login",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "long-text-tts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/long-text-tts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "lottery-draw-query",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/lottery-draw-query",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "main.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/main.tsx",
+                "type": "file",
+                "size": 261,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "mc.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/mce/mc.xsd",
+                "type": "file",
+                "size": 3127,
+                "modifiedAt": "2026-05-12T07:11:30Z"
+            },
+            {
+                "name": "mc.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/mce/mc.xsd",
+                "type": "file",
+                "size": 3127,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "mce",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/mce",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "mce",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/mce",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "menubar.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/menubar.tsx",
+                "type": "file",
+                "size": 8608,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "merge_runs.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/helpers/merge_runs.py",
+                "type": "file",
+                "size": 5559,
+                "modifiedAt": "2026-05-12T07:11:25Z"
+            },
+            {
+                "name": "microsoft",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/microsoft",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "microsoft",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/microsoft",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "migrations",
+                "path": "/workspace/app-bah7gvt5qznl/supabase/migrations",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:28Z"
+            },
+            {
+                "name": "minimax-chat",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-chat",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "minimax-image-to-image",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-image-to-image",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "minimax-image-to-video",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-image-to-video",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "minimax-subject-to-video",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-subject-to-video",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "minimax-text-to-image",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-text-to-image",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "minimax-text-to-video",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-text-to-video",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "minimax-tts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-tts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "miniprogram.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/payment-wechat/references/miniprogram.md",
+                "type": "file",
+                "size": 15747,
+                "modifiedAt": "2026-05-12T07:21:45Z"
+            },
+            {
+                "name": "miniprogram.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-upload/references/miniprogram.md",
+                "type": "file",
+                "size": 4035,
+                "modifiedAt": "2026-05-21T13:15:59Z"
+            },
+            {
+                "name": "miniprogram.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/login/references/miniprogram.md",
+                "type": "file",
+                "size": 17745,
+                "modifiedAt": "2026-05-12T07:22:43Z"
+            },
+            {
+                "name": "mink-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/references/mink-api.md",
+                "type": "file",
+                "size": 6809,
+                "modifiedAt": "2026-05-12T07:10:41Z"
+            },
+            {
+                "name": "monitor.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/deepresearch/scripts/monitor.py",
+                "type": "file",
+                "size": 3582,
+                "modifiedAt": "2026-05-12T07:11:47Z"
+            },
+            {
+                "name": "multi-select.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/multi-select.tsx",
+                "type": "file",
+                "size": 7459,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "multimodal-llm",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/multimodal-llm",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "navigation-menu.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/navigation-menu.tsx",
+                "type": "file",
+                "size": 5124,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "object-scene-recognition",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/object-scene-recognition",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "office",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "omni-image-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-omni-image-generation/references/omni-image-api.md",
+                "type": "file",
+                "size": 34553,
+                "modifiedAt": "2026-05-12T07:11:16Z"
+            },
+            {
+                "name": "omni-video-create-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-video-generation/references/omni-video-create-api.md",
+                "type": "file",
+                "size": 14461,
+                "modifiedAt": "2026-05-12T07:11:17Z"
+            },
+            {
+                "name": "omni-video-query-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-video-generation/references/omni-video-query-api.md",
+                "type": "file",
+                "size": 17584,
+                "modifiedAt": "2026-05-12T07:11:18Z"
+            },
+            {
+                "name": "online-taxi-itinerary-ocr-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/rideshare-receipt-ocr/references/online-taxi-itinerary-ocr-api.md",
+                "type": "file",
+                "size": 11396,
+                "modifiedAt": "2026-05-12T07:10:48Z"
+            },
+            {
+                "name": "ooxml",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "ooxml.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml.md",
+                "type": "file",
+                "size": 23573,
+                "modifiedAt": "2026-05-12T07:11:33Z"
+            },
+            {
+                "name": "opc-contentTypes.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+                "type": "file",
+                "size": 1963,
+                "modifiedAt": "2026-05-12T07:11:29Z"
+            },
+            {
+                "name": "opc-contentTypes.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+                "type": "file",
+                "size": 1960,
+                "modifiedAt": "2026-05-12T07:11:38Z"
+            },
+            {
+                "name": "opc-coreProperties.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+                "type": "file",
+                "size": 2515,
+                "modifiedAt": "2026-05-12T07:11:29Z"
+            },
+            {
+                "name": "opc-coreProperties.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+                "type": "file",
+                "size": 2512,
+                "modifiedAt": "2026-05-12T07:11:38Z"
+            },
+            {
+                "name": "opc-digSig.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ecma/fouth-edition/opc-digSig.xsd",
+                "type": "file",
+                "size": 2856,
+                "modifiedAt": "2026-05-12T07:11:38Z"
+            },
+            {
+                "name": "opc-digSig.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+                "type": "file",
+                "size": 2856,
+                "modifiedAt": "2026-05-12T07:11:29Z"
+            },
+            {
+                "name": "opc-relationships.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ecma/fouth-edition/opc-relationships.xsd",
+                "type": "file",
+                "size": 1341,
+                "modifiedAt": "2026-05-12T07:11:38Z"
+            },
+            {
+                "name": "opc-relationships.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+                "type": "file",
+                "size": 1344,
+                "modifiedAt": "2026-05-12T07:11:29Z"
+            },
+            {
+                "name": "overview-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/references/overview-api.md",
+                "type": "file",
+                "size": 5297,
+                "modifiedAt": "2026-05-12T07:10:41Z"
+            },
+            {
+                "name": "pack.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/scripts/pack.py",
+                "type": "file",
+                "size": 5596,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "pack.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/pack.py",
+                "type": "file",
+                "size": 5035,
+                "modifiedAt": "2026-05-12T07:11:25Z"
+            },
+            {
+                "name": "package.json",
+                "path": "/workspace/app-bah7gvt5qznl/package.json",
+                "type": "file",
+                "size": 3308,
+                "modifiedAt": "2026-04-29T06:42:50Z"
+            },
+            {
+                "name": "package_skill.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/scripts/package_skill.py",
+                "type": "file",
+                "size": 4304,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "pages",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "pagination.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/pagination.tsx",
+                "type": "file",
+                "size": 2751,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "patent-detail-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/patent-search/references/patent-detail-api.md",
+                "type": "file",
+                "size": 10277,
+                "modifiedAt": "2026-05-12T07:10:53Z"
+            },
+            {
+                "name": "patent-list-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/patent-search/references/patent-list-api.md",
+                "type": "file",
+                "size": 9144,
+                "modifiedAt": "2026-05-12T07:10:53Z"
+            },
+            {
+                "name": "patent-search",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/patent-search",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "payment-wechat",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/payment-wechat",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "pdf",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "people.xml",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/scripts/templates/people.xml",
+                "type": "file",
+                "size": 147,
+                "modifiedAt": "2026-05-12T07:11:41Z"
+            },
+            {
+                "name": "phone-location-lookup",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/phone-location-lookup",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "pitfalls.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/references/pitfalls.md",
+                "type": "file",
+                "size": 20668,
+                "modifiedAt": "2026-05-12T07:11:23Z"
+            },
+            {
+                "name": "pml.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/pml.xsd",
+                "type": "file",
+                "size": 83612,
+                "modifiedAt": "2026-05-12T07:11:35Z"
+            },
+            {
+                "name": "pml.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+                "type": "file",
+                "size": 83612,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "pnpm-workspace.yaml",
+                "path": "/workspace/app-bah7gvt5qznl/pnpm-workspace.yaml",
+                "type": "file",
+                "size": 192,
+                "modifiedAt": "2026-05-26T12:55:32Z"
+            },
+            {
+                "name": "popover.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/popover.tsx",
+                "type": "file",
+                "size": 1342,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "postcss.config.js",
+                "path": "/workspace/app-bah7gvt5qznl/postcss.config.js",
+                "type": "file",
+                "size": 81,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "ppt-generator",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "pptx.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/validators/pptx.py",
+                "type": "file",
+                "size": 9808,
+                "modifiedAt": "2026-05-12T07:11:31Z"
+            },
+            {
+                "name": "pptx.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/scripts/validation/pptx.py",
+                "type": "file",
+                "size": 12379,
+                "modifiedAt": "2026-05-12T07:11:40Z"
+            },
+            {
+                "name": "pptxgenjs.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/references/pptxgenjs.md",
+                "type": "file",
+                "size": 12566,
+                "modifiedAt": "2026-05-12T07:11:24Z"
+            },
+            {
+                "name": "prd.md",
+                "path": "/workspace/app-bah7gvt5qznl/docs/prd.md",
+                "type": "file",
+                "size": 15110,
+                "modifiedAt": "2026-05-19T06:26:58Z"
+            },
+            {
+                "name": "precious-metal-domestic-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/precious-metal-kline/references/precious-metal-domestic-api.md",
+                "type": "file",
+                "size": 16106,
+                "modifiedAt": "2026-05-12T07:11:09Z"
+            },
+            {
+                "name": "precious-metal-inter-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/precious-metal-kline/references/precious-metal-inter-api.md",
+                "type": "file",
+                "size": 15875,
+                "modifiedAt": "2026-05-12T07:11:09Z"
+            },
+            {
+                "name": "precious-metal-kline",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/precious-metal-kline",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "profile_data.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/data-analysis/scripts/profile_data.py",
+                "type": "file",
+                "size": 4595,
+                "modifiedAt": "2026-05-12T07:11:22Z"
+            },
+            {
+                "name": "progress.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/progress.tsx",
+                "type": "file",
+                "size": 792,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "qrcodedataurl.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/qrcodedataurl.tsx",
+                "type": "file",
+                "size": 2078,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "query-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/text-to-video/references/query-api.md",
+                "type": "file",
+                "size": 13038,
+                "modifiedAt": "2026-05-12T07:10:39Z"
+            },
+            {
+                "name": "query-task-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-to-video/references/query-task-api.md",
+                "type": "file",
+                "size": 12899,
+                "modifiedAt": "2026-05-12T07:10:44Z"
+            },
+            {
+                "name": "query-video-generation-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-subject-to-video/references/query-video-generation-api.md",
+                "type": "file",
+                "size": 8105,
+                "modifiedAt": "2026-05-12T07:11:03Z"
+            },
+            {
+                "name": "quick_validate.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/scripts/quick_validate.py",
+                "type": "file",
+                "size": 3972,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "radio-group.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/radio-group.tsx",
+                "type": "file",
+                "size": 1410,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "realtime-express-tracking",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/realtime-express-tracking",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "redlining.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/scripts/validation/redlining.py",
+                "type": "file",
+                "size": 11179,
+                "modifiedAt": "2026-05-12T07:11:40Z"
+            },
+            {
+                "name": "redlining.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/validators/redlining.py",
+                "type": "file",
+                "size": 8911,
+                "modifiedAt": "2026-05-12T07:11:31Z"
+            },
+            {
+                "name": "reference.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/reference.md",
+                "type": "file",
+                "size": 16692,
+                "modifiedAt": "2026-05-12T07:11:20Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/web-reader/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/multimodal-llm/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/wenxin-text-generation/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/precious-metal-kline/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/gemini-image-editing/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-image-expand/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/accurate-ocr/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/lottery-draw-query/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/realtime-express-tracking/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/payment-wechat/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-upload/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/weather-forecast/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-understanding/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/rideshare-receipt-ocr/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/patent-search/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/vertical-trending-list/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/vehicle-traffic-restriction/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/route-planning/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-recognition/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-image-to-video/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-comparison/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/short-speech-recognition/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/object-scene-recognition/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/document-format-conversion/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/train-ticket-query/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/short-text-tts/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ai-ppt-generator/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-to-video/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/deepresearch/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/air-ticket-ocr/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/train-ticket-ocr/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/data-analysis/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-ai-search/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-encyclopedia/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/company-info-lookup/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-geocoding/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/id-card-ocr/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-omni-image-generation/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-poi-detail/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/company-hiring-data/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/bus-ticket-ocr/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-tts/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/id-card-two-factor-auth/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-generation-advanced/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/text-to-video/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-text-to-video/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-search/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-text-to-image/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/kling-video-generation/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-traffic-condition/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/long-text-tts/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/taxi-receipt-ocr/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/sms-verification/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-subject-to-video/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-chat/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/login/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-image-to-image/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/sora-video-generation/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-image-to-video/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-weather-query/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-generation-super/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "references",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/references",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "region-search-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-poi-detail/references/region-search-api.md",
+                "type": "file",
+                "size": 10040,
+                "modifiedAt": "2026-05-12T07:11:05Z"
+            },
+            {
+                "name": "require-button-interaction.yml",
+                "path": "/workspace/app-bah7gvt5qznl/.rules/require-button-interaction.yml",
+                "type": "file",
+                "size": 1836,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "resizable.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/resizable.tsx",
+                "type": "file",
+                "size": 1723,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "retrieve-file-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-subject-to-video/references/retrieve-file-api.md",
+                "type": "file",
+                "size": 8274,
+                "modifiedAt": "2026-05-12T07:11:03Z"
+            },
+            {
+                "name": "reverse-geocoding-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-geocoding/references/reverse-geocoding-api.md",
+                "type": "file",
+                "size": 13530,
+                "modifiedAt": "2026-05-12T07:10:43Z"
+            },
+            {
+                "name": "rideshare-receipt-ocr",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/rideshare-receipt-ocr",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "route-planning",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/route-planning",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "routematrix-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/route-planning/references/routematrix-api.md",
+                "type": "file",
+                "size": 13901,
+                "modifiedAt": "2026-05-12T07:11:05Z"
+            },
+            {
+                "name": "routes.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/routes.tsx",
+                "type": "file",
+                "size": 2528,
+                "modifiedAt": "2026-05-20T06:27:00Z"
+            },
+            {
+                "name": "run_eval.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/scripts/run_eval.py",
+                "type": "file",
+                "size": 11543,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "run_loop.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/scripts/run_loop.py",
+                "type": "file",
+                "size": 14230,
+                "modifiedAt": "2026-05-12T07:11:45Z"
+            },
+            {
+                "name": "schemas",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "schemas",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "schemas.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/references/schemas.md",
+                "type": "file",
+                "size": 12061,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "score",
+                "path": "/workspace/app-bah7gvt5qznl/src/pages/score",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "scripts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/scripts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "scripts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/wenxin-text-generation/scripts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "scripts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "scripts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/pdf/scripts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "scripts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/scripts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "scripts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/scripts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "scripts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/data-analysis/scripts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "scripts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/deepresearch/scripts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "scroll-area.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/scroll-area.tsx",
+                "type": "file",
+                "size": 1642,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "select.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/select.tsx",
+                "type": "file",
+                "size": 5745,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "send-message-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/sms-verification/references/send-message-api.md",
+                "type": "file",
+                "size": 7740,
+                "modifiedAt": "2026-05-12T07:10:52Z"
+            },
+            {
+                "name": "separator.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/separator.tsx",
+                "type": "file",
+                "size": 756,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "server-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/short-speech-recognition/references/server-api.md",
+                "type": "file",
+                "size": 14168,
+                "modifiedAt": "2026-05-12T07:10:45Z"
+            },
+            {
+                "name": "services",
+                "path": "/workspace/app-bah7gvt5qznl/src/services",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:28Z"
+            },
+            {
+                "name": "sgconfig.yml",
+                "path": "/workspace/app-bah7gvt5qznl/sgconfig.yml",
+                "type": "file",
+                "size": 74,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "shared-additionalCharacteristics.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+                "type": "file",
+                "size": 1269,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "shared-additionalCharacteristics.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+                "type": "file",
+                "size": 1269,
+                "modifiedAt": "2026-05-12T07:11:35Z"
+            },
+            {
+                "name": "shared-bibliography.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+                "type": "file",
+                "size": 7328,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "shared-bibliography.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+                "type": "file",
+                "size": 7328,
+                "modifiedAt": "2026-05-12T07:11:35Z"
+            },
+            {
+                "name": "shared-commonSimpleTypes.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+                "type": "file",
+                "size": 6382,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "shared-commonSimpleTypes.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+                "type": "file",
+                "size": 6382,
+                "modifiedAt": "2026-05-12T07:11:35Z"
+            },
+            {
+                "name": "shared-customXmlDataProperties.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+                "type": "file",
+                "size": 1248,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "shared-customXmlDataProperties.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+                "type": "file",
+                "size": 1248,
+                "modifiedAt": "2026-05-12T07:11:35Z"
+            },
+            {
+                "name": "shared-customXmlSchemaProperties.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+                "type": "file",
+                "size": 880,
+                "modifiedAt": "2026-05-12T07:11:35Z"
+            },
+            {
+                "name": "shared-customXmlSchemaProperties.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+                "type": "file",
+                "size": 880,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "shared-documentPropertiesCustom.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+                "type": "file",
+                "size": 2608,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "shared-documentPropertiesCustom.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+                "type": "file",
+                "size": 2608,
+                "modifiedAt": "2026-05-12T07:11:36Z"
+            },
+            {
+                "name": "shared-documentPropertiesExtended.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+                "type": "file",
+                "size": 3507,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "shared-documentPropertiesExtended.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+                "type": "file",
+                "size": 3507,
+                "modifiedAt": "2026-05-12T07:11:36Z"
+            },
+            {
+                "name": "shared-documentPropertiesVariantTypes.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+                "type": "file",
+                "size": 7507,
+                "modifiedAt": "2026-05-12T07:11:36Z"
+            },
+            {
+                "name": "shared-documentPropertiesVariantTypes.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+                "type": "file",
+                "size": 7507,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "shared-math.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+                "type": "file",
+                "size": 23313,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "shared-math.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+                "type": "file",
+                "size": 23313,
+                "modifiedAt": "2026-05-12T07:11:36Z"
+            },
+            {
+                "name": "shared-relationshipReference.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+                "type": "file",
+                "size": 1367,
+                "modifiedAt": "2026-05-12T07:11:27Z"
+            },
+            {
+                "name": "shared-relationshipReference.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+                "type": "file",
+                "size": 1367,
+                "modifiedAt": "2026-05-12T07:11:36Z"
+            },
+            {
+                "name": "sheet.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/sheet.tsx",
+                "type": "file",
+                "size": 4280,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "short-speech-recognition",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/short-speech-recognition",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "short-text-tts",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/short-text-tts",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "sidebar.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/sidebar.tsx",
+                "type": "file",
+                "size": 23572,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "simplify_redlines.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/helpers/simplify_redlines.py",
+                "type": "file",
+                "size": 5781,
+                "modifiedAt": "2026-05-12T07:11:25Z"
+            },
+            {
+                "name": "skeleton.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/skeleton.tsx",
+                "type": "file",
+                "size": 266,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "skill-creator",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "slide-types.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/references/slide-types.md",
+                "type": "file",
+                "size": 15114,
+                "modifiedAt": "2026-05-12T07:11:24Z"
+            },
+            {
+                "name": "slider.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/slider.tsx",
+                "type": "file",
+                "size": 1037,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "slot-nesting.yml",
+                "path": "/workspace/app-bah7gvt5qznl/.rules/slot-nesting.yml",
+                "type": "file",
+                "size": 1502,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "sml.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+                "type": "file",
+                "size": 242277,
+                "modifiedAt": "2026-05-12T07:11:28Z"
+            },
+            {
+                "name": "sml.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/sml.xsd",
+                "type": "file",
+                "size": 242277,
+                "modifiedAt": "2026-05-12T07:11:36Z"
+            },
+            {
+                "name": "sms-verification",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/sms-verification",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "sonner.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/sonner.tsx",
+                "type": "file",
+                "size": 894,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "sora-video-generation",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/sora-video-generation",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "sora-video-generation-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/sora-video-generation/references/sora-video-generation-api.md",
+                "type": "file",
+                "size": 35193,
+                "modifiedAt": "2026-05-12T07:11:06Z"
+            },
+            {
+                "name": "src",
+                "path": "/workspace/app-bah7gvt5qznl/src",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:28Z"
+            },
+            {
+                "name": "statistical-tests-guide.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/data-analysis/references/statistical-tests-guide.md",
+                "type": "file",
+                "size": 4128,
+                "modifiedAt": "2026-05-12T07:11:22Z"
+            },
+            {
+                "name": "stock-info-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/references/stock-info-api.md",
+                "type": "file",
+                "size": 7621,
+                "modifiedAt": "2026-05-12T07:10:41Z"
+            },
+            {
+                "name": "stock-rank-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/references/stock-rank-api.md",
+                "type": "file",
+                "size": 7378,
+                "modifiedAt": "2026-05-12T07:10:41Z"
+            },
+            {
+                "name": "stock-realtime-quote",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "stop-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/references/stop-api.md",
+                "type": "file",
+                "size": 5295,
+                "modifiedAt": "2026-05-12T07:10:41Z"
+            },
+            {
+                "name": "submit-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/text-to-video/references/submit-api.md",
+                "type": "file",
+                "size": 8547,
+                "modifiedAt": "2026-05-12T07:10:39Z"
+            },
+            {
+                "name": "supabase",
+                "path": "/workspace/app-bah7gvt5qznl/supabase",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:28Z"
+            },
+            {
+                "name": "supabase-edge-function-get-body.yml",
+                "path": "/workspace/app-bah7gvt5qznl/.rules/supabase-edge-function-get-body.yml",
+                "type": "file",
+                "size": 1241,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "supabase-google-sso.yml",
+                "path": "/workspace/app-bah7gvt5qznl/.rules/supabase-google-sso.yml",
+                "type": "file",
+                "size": 533,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "supabase.ts",
+                "path": "/workspace/app-bah7gvt5qznl/src/db/supabase.ts",
+                "type": "file",
+                "size": 304,
+                "modifiedAt": "2026-04-29T06:41:19Z"
+            },
+            {
+                "name": "svg.d.ts",
+                "path": "/workspace/app-bah7gvt5qznl/src/svg.d.ts",
+                "type": "file",
+                "size": 183,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "switch.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/switch.tsx",
+                "type": "file",
+                "size": 1148,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "t2a-v2-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-tts/references/t2a-v2-api.md",
+                "type": "file",
+                "size": 23304,
+                "modifiedAt": "2026-05-12T07:10:58Z"
+            },
+            {
+                "name": "table.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/table.tsx",
+                "type": "file",
+                "size": 2859,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "tabs.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/tabs.tsx",
+                "type": "file",
+                "size": 1877,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "tailwind.config.js",
+                "path": "/workspace/app-bah7gvt5qznl/tailwind.config.js",
+                "type": "file",
+                "size": 6581,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "tasks",
+                "path": "/workspace/app-bah7gvt5qznl/tasks",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:31Z"
+            },
+            {
+                "name": "taxi-receipt-ocr",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/taxi-receipt-ocr",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "taxi-receipt-ocr-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/taxi-receipt-ocr/references/taxi-receipt-ocr-api.md",
+                "type": "file",
+                "size": 14113,
+                "modifiedAt": "2026-05-12T07:10:49Z"
+            },
+            {
+                "name": "templates",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/scripts/templates",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "testBuild.sh",
+                "path": "/workspace/app-bah7gvt5qznl/.rules/testBuild.sh",
+                "type": "file",
+                "size": 358,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "text-to-video",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/text-to-video",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "text-translation",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/text-translation",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "text2audio-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/short-text-tts/references/text2audio-api.md",
+                "type": "file",
+                "size": 19008,
+                "modifiedAt": "2026-05-12T07:10:37Z"
+            },
+            {
+                "name": "textarea.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/textarea.tsx",
+                "type": "file",
+                "size": 649,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "tick-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/stock-realtime-quote/references/tick-api.md",
+                "type": "file",
+                "size": 5689,
+                "modifiedAt": "2026-05-12T07:10:42Z"
+            },
+            {
+                "name": "toast-hook.yml",
+                "path": "/workspace/app-bah7gvt5qznl/.rules/toast-hook.yml",
+                "type": "file",
+                "size": 358,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "toggle-group.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/toggle-group.tsx",
+                "type": "file",
+                "size": 1753,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "toggle.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/toggle.tsx",
+                "type": "file",
+                "size": 1486,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "tooltip.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/tooltip.tsx",
+                "type": "file",
+                "size": 1267,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "traffic-around-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-traffic-condition/references/traffic-around-api.md",
+                "type": "file",
+                "size": 8603,
+                "modifiedAt": "2026-05-12T07:11:13Z"
+            },
+            {
+                "name": "traffic-bound-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-traffic-condition/references/traffic-bound-api.md",
+                "type": "file",
+                "size": 8288,
+                "modifiedAt": "2026-05-12T07:11:13Z"
+            },
+            {
+                "name": "traffic-polygon-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-traffic-condition/references/traffic-polygon-api.md",
+                "type": "file",
+                "size": 8417,
+                "modifiedAt": "2026-05-12T07:11:13Z"
+            },
+            {
+                "name": "traffic-road-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/baidu-traffic-condition/references/traffic-road-api.md",
+                "type": "file",
+                "size": 7646,
+                "modifiedAt": "2026-05-12T07:11:13Z"
+            },
+            {
+                "name": "train-line-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/train-ticket-query/references/train-line-api.md",
+                "type": "file",
+                "size": 10022,
+                "modifiedAt": "2026-05-12T07:10:58Z"
+            },
+            {
+                "name": "train-station2s-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/train-ticket-query/references/train-station2s-api.md",
+                "type": "file",
+                "size": 10836,
+                "modifiedAt": "2026-05-12T07:10:58Z"
+            },
+            {
+                "name": "train-ticket-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/train-ticket-query/references/train-ticket-api.md",
+                "type": "file",
+                "size": 9876,
+                "modifiedAt": "2026-05-12T07:10:58Z"
+            },
+            {
+                "name": "train-ticket-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/train-ticket-ocr/references/train-ticket-api.md",
+                "type": "file",
+                "size": 14199,
+                "modifiedAt": "2026-05-12T07:10:49Z"
+            },
+            {
+                "name": "train-ticket-ocr",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/train-ticket-ocr",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "train-ticket-query",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/train-ticket-query",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "trending-list",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/trending-list",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "tsconfig.app.json",
+                "path": "/workspace/app-bah7gvt5qznl/tsconfig.app.json",
+                "type": "file",
+                "size": 834,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "tsconfig.check.json",
+                "path": "/workspace/app-bah7gvt5qznl/tsconfig.check.json",
+                "type": "file",
+                "size": 452,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "tsconfig.json",
+                "path": "/workspace/app-bah7gvt5qznl/tsconfig.json",
+                "type": "file",
+                "size": 370,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "tsconfig.node.json",
+                "path": "/workspace/app-bah7gvt5qznl/tsconfig.node.json",
+                "type": "file",
+                "size": 593,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "tts-create-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/long-text-tts/references/tts-create-api.md",
+                "type": "file",
+                "size": 8046,
+                "modifiedAt": "2026-05-12T07:10:45Z"
+            },
+            {
+                "name": "tts-query-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/long-text-tts/references/tts-query-api.md",
+                "type": "file",
+                "size": 19473,
+                "modifiedAt": "2026-05-12T07:10:45Z"
+            },
+            {
+                "name": "types",
+                "path": "/workspace/app-bah7gvt5qznl/src/types",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:28Z"
+            },
+            {
+                "name": "ui",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "unpack.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/unpack.py",
+                "type": "file",
+                "size": 4041,
+                "modifiedAt": "2026-05-12T07:11:31Z"
+            },
+            {
+                "name": "unpack.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/scripts/unpack.py",
+                "type": "file",
+                "size": 1037,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "use-debounce.ts",
+                "path": "/workspace/app-bah7gvt5qznl/src/hooks/use-debounce.ts",
+                "type": "file",
+                "size": 374,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "use-go-back.ts",
+                "path": "/workspace/app-bah7gvt5qznl/src/hooks/use-go-back.ts",
+                "type": "file",
+                "size": 385,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "use-mobile.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/hooks/use-mobile.tsx",
+                "type": "file",
+                "size": 565,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "use-supabase-upload.ts",
+                "path": "/workspace/app-bah7gvt5qznl/src/hooks/use-supabase-upload.ts",
+                "type": "file",
+                "size": 6003,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "user-add-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-recognition/references/user-add-api.md",
+                "type": "file",
+                "size": 8367,
+                "modifiedAt": "2026-05-12T07:10:47Z"
+            },
+            {
+                "name": "user-delete-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-recognition/references/user-delete-api.md",
+                "type": "file",
+                "size": 5236,
+                "modifiedAt": "2026-05-12T07:10:47Z"
+            },
+            {
+                "name": "user-get-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/face-recognition/references/user-get-api.md",
+                "type": "file",
+                "size": 5375,
+                "modifiedAt": "2026-05-12T07:10:47Z"
+            },
+            {
+                "name": "utilities.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/scripts/utilities.py",
+                "type": "file",
+                "size": 13694,
+                "modifiedAt": "2026-05-12T07:11:41Z"
+            },
+            {
+                "name": "utils.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/scripts/utils.py",
+                "type": "file",
+                "size": 1686,
+                "modifiedAt": "2026-05-12T07:11:45Z"
+            },
+            {
+                "name": "utils.ts",
+                "path": "/workspace/app-bah7gvt5qznl/src/lib/utils.ts",
+                "type": "file",
+                "size": 974,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "validate.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/validate.py",
+                "type": "file",
+                "size": 3906,
+                "modifiedAt": "2026-05-12T07:11:31Z"
+            },
+            {
+                "name": "validate.py",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/scripts/validate.py",
+                "type": "file",
+                "size": 1959,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "validation",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/scripts/validation",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "validators",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/validators",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "vehicle-traffic-restriction",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/vehicle-traffic-restriction",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "vehiclelimit-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/vehicle-traffic-restriction/references/vehiclelimit-api.md",
+                "type": "file",
+                "size": 12589,
+                "modifiedAt": "2026-05-12T07:11:07Z"
+            },
+            {
+                "name": "verify-message-code-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/sms-verification/references/verify-message-code-api.md",
+                "type": "file",
+                "size": 7805,
+                "modifiedAt": "2026-05-12T07:10:53Z"
+            },
+            {
+                "name": "vertical-trending-list",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/vertical-trending-list",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "vertical-trending-list-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/vertical-trending-list/references/vertical-trending-list-api.md",
+                "type": "file",
+                "size": 11194,
+                "modifiedAt": "2026-05-12T07:10:53Z"
+            },
+            {
+                "name": "video-generation-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-image-to-video/references/video-generation-api.md",
+                "type": "file",
+                "size": 12822,
+                "modifiedAt": "2026-05-12T07:11:02Z"
+            },
+            {
+                "name": "video-generation-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-text-to-video/references/video-generation-api.md",
+                "type": "file",
+                "size": 22634,
+                "modifiedAt": "2026-05-12T07:11:01Z"
+            },
+            {
+                "name": "video-generation-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-subject-to-video/references/video-generation-api.md",
+                "type": "file",
+                "size": 10224,
+                "modifiedAt": "2026-05-12T07:11:03Z"
+            },
+            {
+                "name": "video-query-retrieve-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/minimax-image-to-video/references/video-query-retrieve-api.md",
+                "type": "file",
+                "size": 18514,
+                "modifiedAt": "2026-05-12T07:11:02Z"
+            },
+            {
+                "name": "video.tsx",
+                "path": "/workspace/app-bah7gvt5qznl/src/components/ui/video.tsx",
+                "type": "file",
+                "size": 3592,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "viewer.html",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/skill-creator/eval-viewer/viewer.html",
+                "type": "file",
+                "size": 44998,
+                "modifiedAt": "2026-05-12T07:11:44Z"
+            },
+            {
+                "name": "vite-env.d.ts",
+                "path": "/workspace/app-bah7gvt5qznl/src/vite-env.d.ts",
+                "type": "file",
+                "size": 38,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "vite.config.dev.ts",
+                "path": "/workspace/app-bah7gvt5qznl/vite.config.dev.ts",
+                "type": "file",
+                "size": 4149,
+                "modifiedAt": "2026-05-26T12:55:32Z"
+            },
+            {
+                "name": "vite.config.ts",
+                "path": "/workspace/app-bah7gvt5qznl/vite.config.ts",
+                "type": "file",
+                "size": 530,
+                "modifiedAt": "2026-04-28T13:52:19Z"
+            },
+            {
+                "name": "vml-main.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+                "type": "file",
+                "size": 26148,
+                "modifiedAt": "2026-05-12T07:11:37Z"
+            },
+            {
+                "name": "vml-main.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+                "type": "file",
+                "size": 26148,
+                "modifiedAt": "2026-05-12T07:11:28Z"
+            },
+            {
+                "name": "vml-officeDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+                "type": "file",
+                "size": 25279,
+                "modifiedAt": "2026-05-12T07:11:37Z"
+            },
+            {
+                "name": "vml-officeDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+                "type": "file",
+                "size": 25279,
+                "modifiedAt": "2026-05-12T07:11:28Z"
+            },
+            {
+                "name": "vml-presentationDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+                "type": "file",
+                "size": 535,
+                "modifiedAt": "2026-05-12T07:11:28Z"
+            },
+            {
+                "name": "vml-presentationDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+                "type": "file",
+                "size": 535,
+                "modifiedAt": "2026-05-12T07:11:37Z"
+            },
+            {
+                "name": "vml-spreadsheetDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+                "type": "file",
+                "size": 5712,
+                "modifiedAt": "2026-05-12T07:11:29Z"
+            },
+            {
+                "name": "vml-spreadsheetDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+                "type": "file",
+                "size": 5712,
+                "modifiedAt": "2026-05-12T07:11:37Z"
+            },
+            {
+                "name": "vml-wordprocessingDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+                "type": "file",
+                "size": 4010,
+                "modifiedAt": "2026-05-12T07:11:29Z"
+            },
+            {
+                "name": "vml-wordprocessingDrawing.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+                "type": "file",
+                "size": 4010,
+                "modifiedAt": "2026-05-12T07:11:37Z"
+            },
+            {
+                "name": "weather-forecast",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/weather-forecast",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "weather15d-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/weather-forecast/references/weather15d-api.md",
+                "type": "file",
+                "size": 8931,
+                "modifiedAt": "2026-05-12T07:10:42Z"
+            },
+            {
+                "name": "weather1d-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/weather-forecast/references/weather1d-api.md",
+                "type": "file",
+                "size": 10528,
+                "modifiedAt": "2026-05-12T07:10:42Z"
+            },
+            {
+                "name": "weather7d-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/weather-forecast/references/weather7d-api.md",
+                "type": "file",
+                "size": 10469,
+                "modifiedAt": "2026-05-12T07:10:42Z"
+            },
+            {
+                "name": "web-reader",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/web-reader",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:30Z"
+            },
+            {
+                "name": "web-reader-api.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/web-reader/references/web-reader-api.md",
+                "type": "file",
+                "size": 7813,
+                "modifiedAt": "2026-05-12T07:11:18Z"
+            },
+            {
+                "name": "web.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/payment-wechat/references/web.md",
+                "type": "file",
+                "size": 11725,
+                "modifiedAt": "2026-05-12T07:21:46Z"
+            },
+            {
+                "name": "web.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/image-upload/references/web.md",
+                "type": "file",
+                "size": 2806,
+                "modifiedAt": "2026-05-21T13:16:00Z"
+            },
+            {
+                "name": "web.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/login/references/web.md",
+                "type": "file",
+                "size": 11578,
+                "modifiedAt": "2026-05-12T07:22:43Z"
+            },
+            {
+                "name": "webpage-summarizer",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/webpage-summarizer",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "wenxin-text-generation",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/wenxin-text-generation",
+                "type": "directory",
+                "size": 4096,
+                "modifiedAt": "2026-05-26T12:55:29Z"
+            },
+            {
+                "name": "wml-2010.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/microsoft/wml-2010.xsd",
+                "type": "file",
+                "size": 26549,
+                "modifiedAt": "2026-05-12T07:11:30Z"
+            },
+            {
+                "name": "wml-2010.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/microsoft/wml-2010.xsd",
+                "type": "file",
+                "size": 26549,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "wml-2012.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/microsoft/wml-2012.xsd",
+                "type": "file",
+                "size": 3745,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "wml-2012.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/microsoft/wml-2012.xsd",
+                "type": "file",
+                "size": 3745,
+                "modifiedAt": "2026-05-12T07:11:30Z"
+            },
+            {
+                "name": "wml-2018.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/microsoft/wml-2018.xsd",
+                "type": "file",
+                "size": 901,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "wml-2018.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/microsoft/wml-2018.xsd",
+                "type": "file",
+                "size": 901,
+                "modifiedAt": "2026-05-12T07:11:30Z"
+            },
+            {
+                "name": "wml-cex-2018.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+                "type": "file",
+                "size": 1778,
+                "modifiedAt": "2026-05-12T07:11:30Z"
+            },
+            {
+                "name": "wml-cex-2018.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/microsoft/wml-cex-2018.xsd",
+                "type": "file",
+                "size": 1778,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "wml-cid-2016.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+                "type": "file",
+                "size": 1002,
+                "modifiedAt": "2026-05-12T07:11:30Z"
+            },
+            {
+                "name": "wml-cid-2016.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/microsoft/wml-cid-2016.xsd",
+                "type": "file",
+                "size": 1002,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "wml-sdtdatahash-2020.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+                "type": "file",
+                "size": 600,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "wml-sdtdatahash-2020.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+                "type": "file",
+                "size": 600,
+                "modifiedAt": "2026-05-12T07:11:31Z"
+            },
+            {
+                "name": "wml-symex-2015.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+                "type": "file",
+                "size": 745,
+                "modifiedAt": "2026-05-12T07:11:31Z"
+            },
+            {
+                "name": "wml-symex-2015.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/microsoft/wml-symex-2015.xsd",
+                "type": "file",
+                "size": 745,
+                "modifiedAt": "2026-05-12T07:11:39Z"
+            },
+            {
+                "name": "wml.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/wml.xsd",
+                "type": "file",
+                "size": 171367,
+                "modifiedAt": "2026-05-12T07:11:37Z"
+            },
+            {
+                "name": "wml.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+                "type": "file",
+                "size": 171367,
+                "modifiedAt": "2026-05-12T07:11:29Z"
+            },
+            {
+                "name": "workflow.md",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/deepresearch/references/workflow.md",
+                "type": "file",
+                "size": 11210,
+                "modifiedAt": "2026-05-12T07:11:46Z"
+            },
+            {
+                "name": "xml.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/docx/ooxml/schemas/ISO-IEC29500-4_2016/xml.xsd",
+                "type": "file",
+                "size": 4646,
+                "modifiedAt": "2026-05-12T07:11:37Z"
+            },
+            {
+                "name": "xml.xsd",
+                "path": "/workspace/app-bah7gvt5qznl/.skills/ppt-generator/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+                "type": "file",
+                "size": 4646,
+                "modifiedAt": "2026-05-12T07:11:29Z"
+            }
+        ],
+        "count": 636
+    }
+}

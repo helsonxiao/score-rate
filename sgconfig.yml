@@ -1,0 +1,1 @@
+{"msg":"","status":0,"trace":"f69da5ace86e99e551a1360b4961be41","data":{"content":"ruleDirs:\n- .rules\nlanguageGlobs:\n  TypeScript: [\"*.ts\"]\n  Tsx: [\"*.tsx\"]\n","size":74}}

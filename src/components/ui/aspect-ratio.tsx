@@ -1,0 +1,1 @@
+{"msg":"","status":0,"trace":"ef6bf821c8c3851557648f999d970657","data":{"content":"import * as AspectRatioPrimitive from \"@radix-ui/react-aspect-ratio\"\n\nconst AspectRatio = AspectRatioPrimitive.Root\n\nexport { AspectRatio }\n","size":140}}
