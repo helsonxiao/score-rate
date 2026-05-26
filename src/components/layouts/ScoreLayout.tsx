@@ -31,7 +31,7 @@ export default function ScoreLayout({ children }: { children: React.ReactNode })
             <p>③ 扫描会场投票二维码</p>
           </div>
           <p className="mt-8 text-[10px] text-muted-foreground/40 font-light tracking-wider">
-            本系统由新辰科创提供技术支持
+            本系统由XXXX提供技术支持
           </p>
         </div>
       </div>
@@ -52,7 +52,7 @@ export default function ScoreLayout({ children }: { children: React.ReactNode })
       <main className="flex-1 flex flex-col">{children}</main>
       <footer className="py-4 text-center shrink-0">
         <p className="text-[10px] text-muted-foreground/40 font-light tracking-wider">
-          本系统由新辰科创提供技术支持
+          本系统由XXXX提供技术支持
         </p>
       </footer>
     </div>
